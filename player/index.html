@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de Física</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/erewhon.css">
+<style>
+/* VOICE: mesa de trabalho de um autor de livro técnico; calma, precisa, sem enfeite.
+   IDEA: a prova de gráfica sobre a mesa: cada item é uma tira de papel que recebe a decisão do autor.
+   PICTURE: a própria lista de trabalho (inventário, questões, pedidos) ocupa a tela; nada desenhado em volta.
+   COLOUR: papel branco, tinta preta, um laranja de revisão para o que pede ação; sem azul.
+   TYPE: Space Grotesk na interface; Erewhon no conteúdo de Física. LAYOUT: índice à esquerda, trabalho à direita. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#141416);--papel:light-dark(#ffffff,#1b1b1e);--ink:light-dark(#17171c,#ececef);
+  --suave:light-dark(#62626b,#a2a2ab);--linha:light-dark(#e4e4e8,#2e2e33);--fundo:light-dark(#f4f4f6,#202024);
+  --acento:light-dark(#d9480f,#ff7a45);--acento-fundo:light-dark(#fff1ea,#3a2117)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:14px max(3vw,16px);border-bottom:1px solid var(--linha);position:sticky;top:0;background:var(--bg);z-index:5}
+header h1{font-size:18px;font-weight:600;margin:0}
+nav.abas{display:flex;gap:4px}
+nav.abas button{border:0;background:none;padding:10px 14px;border-radius:8px;min-height:44px;color:var(--suave)}
+nav.abas button[aria-selected=true]{background:var(--fundo);color:var(--ink);font-weight:600}
+#estado{margin-left:auto;font-size:13px;color:var(--suave)}
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:calc(100vh - 73px)}
+aside{border-right:1px solid var(--linha);padding:12px 8px 40px;overflow:auto;max-height:calc(100vh - 73px);position:sticky;top:73px}
+aside h3{font-size:12px;font-weight:600;color:var(--suave);margin:14px 10px 4px}
+aside button{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:6px;font-size:14px}
+aside button .n{color:var(--suave);width:22px;flex:none;text-align:right}
+aside button .marca{margin-left:auto;font-size:12px;color:var(--acento)}
+aside button[aria-current=true]{background:var(--fundo);font-weight:600}
+aside button.nacional .t{color:var(--suave)}
+#escolhaCap{display:none}
+main{padding:24px max(3vw,16px) 80px;max-width:980px}
+.topo h2{font-size:30px;line-height:1.1;margin:0 0 6px;font-weight:600;text-wrap:balance}
+.topo p{margin:0 0 4px;color:var(--suave)}
+.resumo{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:18px 0 8px;padding:12px 14px;background:var(--fundo);border-radius:10px}
+.resumo b{font-weight:600}
+.resumo .acao{margin-left:auto}
+.btn{border:1px solid var(--linha);background:var(--papel);padding:9px 14px;border-radius:8px;min-height:40px}
+.btn.forte{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:default}
+h3.secao{font-size:15px;font-weight:600;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--linha)}
+.item{border:1px solid var(--linha);border-radius:12px;padding:16px 16px 14px;margin:0 0 12px;background:var(--papel)}
+.item.decidido{border-color:light-dark(#cfcfd6,#3a3a40)}
+.item.fora{opacity:.6}
+.item h4{margin:0 0 6px;font-size:16px;font-weight:600}
+.item .desc{font-family:"Erewhon Texto",Georgia,serif;font-size:17px;line-height:1.45;margin:0 0 10px}
+.fontes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.fontes li{font-size:12.5px;padding:3px 8px;border-radius:999px;background:var(--fundo);color:var(--suave)}
+.sug{font-size:13.5px;color:var(--suave);margin:0 0 12px}
+.sug b{color:var(--ink);font-weight:600}
+.decisao{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.decisao button{border:1px solid var(--linha);background:none;border-radius:8px;padding:8px 12px;min-height:40px;font-size:14px}
+.decisao button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.decisao button.sugerido:not([aria-pressed=true]){border-color:var(--acento);color:var(--acento)}
+.decisao select{border:1px solid var(--linha);border-radius:8px;padding:8px;min-height:40px;background:var(--papel);max-width:260px}
+.pedido{margin-top:10px}
+.pedido summary{cursor:pointer;font-size:13.5px;color:var(--suave);padding:4px 0}
+.pedido textarea{width:100%;min-height:70px;border:1px solid var(--linha);border-radius:8px;padding:10px;background:var(--papel);font-size:16px;margin-top:6px}
+.pedido .linha{display:flex;gap:8px;align-items:center;margin-top:6px}
+.pedido .ok{font-size:13px;color:var(--suave)}
+.vazio{padding:40px 20px;text-align:center;color:var(--suave);border:1px dashed var(--linha);border-radius:12px}
+.lista-pedidos .item{display:grid;gap:6px}
+.lista-pedidos .meta{font-size:13px;color:var(--suave)}
+.etq{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--acento-fundo);color:var(--acento)}
+mjx-container{font-size:100%}
+@media(max-width:820px){.app{display:block}aside{display:none}#escolhaCap{display:block;width:100%;margin:0 0 16px;padding:10px;border:1px solid var(--linha);border-radius:8px;min-height:44px;background:var(--papel);font-size:16px}#estado{width:100%;margin:0}}
+@media(prefers-reduced-motion:no-preference){.item{transition:border-color .2s,opacity .2s}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Banco de Física</h1>
+  <nav class="abas" role="tablist">
+    <button role="tab" data-aba="inventario" aria-selected="true">Inventário</button>
+    <button role="tab" data-aba="questoes" aria-selected="false">Questões</button>
+    <button role="tab" data-aba="pedidos" aria-selected="false">Pedidos</button>
+  </nav>
+  <span id="estado">Carregando…</span>
+</header>
+<div class="app">
+  <aside id="indice" aria-label="Capítulos"></aside>
+  <main id="principal">
+    <select id="escolhaCap" aria-label="Capítulo"></select>
+    <div id="conteudo"></div>
+  </main>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ROTULO = {nucleo:"Núcleo", aprof:"Aprofundamento", fora:"Fora", mover:"Mover"};
+let CAPS = [], INV = {}, QUESTOES = [], db = null;
+let decisoes = {}, pedidos = [], aprovacoes = {};
+let aba = "inventario", capAtual = 0;
+const salvando = new Set();
+
+function estado(t){ $("estado").textContent = t; }
+function rotuloSug(s){
+  if (s.startsWith("mover:")){ const d = s.slice(6); return d === "apendice" ? "Mover para o apêndice" : "Mover para o cap. " + d; }
+  return ROTULO[s];
+}
+
+/* ---------- índice ---------- */
+function montarIndice(){
+  let html = "", assunto = "";
+  for (const c of CAPS){
+    if (c.assunto !== assunto){ assunto = c.assunto; html += `<h3>${esc(assunto)}</h3>`; }
+    const temInv = INV[c.n] ? (aprovacoes["c" + c.n] ? "aprovado" : "inventário") : "";
+    html += `<button data-cap="${c.n}" class="${c.perfil === "nacional" ? "nacional" : ""}" aria-current="${c.n === capAtual}"><span class="n">${c.n}</span><span class="t">${esc(c.titulo.replace(/\s*\(.*\)$/, ""))}</span><span class="marca">${temInv}</span></button>`;
+  }
+  $("indice").innerHTML = html;
+  $("escolhaCap").innerHTML = CAPS.map(c => `<option value="${c.n}" ${c.n === capAtual ? "selected" : ""}>${c.n}. ${esc(c.titulo)}</option>`).join("");
+}
+
+/* ---------- inventário ---------- */
+function chave(a){ return "c" + capAtual + "-" + a.id; }
+function desenharInventario(){
+  const c = CAPS.find(x => x.n === capAtual), inv = INV[capAtual];
+  let html = `<div class="topo"><h2>${c.n}. ${esc(c.titulo)}</h2><p>${esc(c.assunto)} · perfil ${esc(c.perfil)}</p></div>`;
+  if (!inv){ $("conteudo").innerHTML = html + `<div class="vazio">O inventário deste capítulo ainda não foi feito.</div>`; return; }
+  const arqs = inv.arquetipos;
+  const decididos = arqs.filter(a => decisoes[chave(a)]).length;
+  const cont = {nucleo:0, aprof:0, fora:0, mover:0};
+  for (const a of arqs){ const d = decisoes[chave(a)]; if (d) cont[d.estado]++; }
+  const aprovado = aprovacoes["c" + capAtual];
+  html += `<p>${Object.values(inv.fontes_lidas).map(esc).join("<br>")}</p>
+  <div class="resumo"><span><b>${decididos}</b> de ${arqs.length} decididos</span>
+    <span>Núcleo <b>${cont.nucleo}</b></span><span>Aprofundamento <b>${cont.aprof}</b></span><span>Fora <b>${cont.fora}</b></span><span>Mover <b>${cont.mover}</b></span>
+    <span class="acao">${aprovado ? `<span class="etq">Inventário aprovado</span> <button class="btn" data-acao="desaprovar">Reabrir</button>`
+      : `<button class="btn" data-acao="aceitar-sugestoes" ${decididos === arqs.length || !db ? "disabled" : ""}>Aceitar as sugestões restantes</button> <button class="btn forte" data-acao="aprovar" ${decididos < arqs.length || !db ? "disabled" : ""}>Aprovar inventário</button>`}</span></div>`;
+  for (const s of inv.secoes){
+    html += `<h3 class="secao">${esc(s.titulo)}</h3>`;
+    for (const a of arqs.filter(x => x.secao === s.id)) html += cartao(a);
+  }
+  $("conteudo").innerHTML = html;
+  tipografar($("conteudo"));
+}
+function cartao(a){
+  const d = decisoes[chave(a)], sugBase = a.sugestao.split(":")[0];
+  const est = d ? d.estado : null;
+  const destino = d && d.destino ? d.destino : (a.sugestao.startsWith("mover:") ? a.sugestao.slice(6) : "");
+  const meus = pedidos.filter(p => p.alvo === chave(a) && p.status !== "feito");
+  const botoes = ["nucleo","aprof","fora","mover"].map(k =>
+    `<button data-acao="decidir" data-arq="${a.id}" data-estado="${k}" aria-pressed="${est === k}" class="${sugBase === k ? "sugerido" : ""}">${ROTULO[k]}</button>`).join("");
+  const opcoes = `<option value="apendice" ${destino === "apendice" ? "selected" : ""}>Apêndice</option>` + CAPS.filter(c => c.n !== capAtual).map(c => `<option value="${c.n}" ${String(c.n) === destino ? "selected" : ""}>Cap. ${c.n}: ${esc(c.titulo.replace(/\s*\(.*\)$/, ""))}</option>`).join("");
+  return `<article class="item ${est ? "decidido" : ""} ${est === "fora" ? "fora" : ""}" id="arq-${a.id}">
+    <h4>${esc(a.titulo)}</h4>
+    <p class="desc tex">${esc(a.descricao)}</p>
+    <ul class="fontes">${a.fontes.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+    <p class="sug">Sugestão: <b>${esc(rotuloSug(a.sugestao))}</b>${a.nota ? " · " + esc(a.nota) : ""}</p>
+    <div class="decisao">${botoes}${est === "mover" ? `<select data-acao="destino" data-arq="${a.id}" aria-label="Destino">${opcoes}</select>` : ""}</div>
+    <details class="pedido" ${meus.length ? "open" : ""}><summary>Pedido para o Claude${meus.length ? ` (${meus.length} aberto${meus.length > 1 ? "s" : ""})` : ""}</summary>
+      ${meus.map(p => `<p class="ok">• ${esc(p.texto)}</p>`).join("")}
+      <textarea data-pedido="${a.id}" placeholder="Ex.: troque o contexto por um do cotidiano de Caxias; quero uma figura da balança."></textarea>
+      <div class="linha"><button class="btn" data-acao="pedir" data-arq="${a.id}" ${db ? "" : "disabled"}>Enviar pedido</button></div>
+    </details>
+  </article>`;
+}
+
+/* ---------- questões e pedidos ---------- */
+function desenharQuestoes(){
+  const c = CAPS.find(x => x.n === capAtual), qs = QUESTOES.filter(q => q.capitulo === capAtual);
+  $("conteudo").innerHTML = `<div class="topo"><h2>${c.n}. ${esc(c.titulo)}</h2><p>Questões do banco neste capítulo</p></div>` +
+    (qs.length ? qs.map(q => `<article class="item"><h4>${esc(q.id)}</h4><div class="desc tex">${esc(q.enunciado)}</div></article>`).join("")
+      : `<div class="vazio">Nenhuma questão neste capítulo ainda. Elas entram depois que o inventário for aprovado.</div>`);
+  tipografar($("conteudo"));
+}
+function desenharPedidos(){
+  const abertos = pedidos.filter(p => p.status !== "feito"), feitos = pedidos.filter(p => p.status === "feito");
+  const linha = p => `<article class="item"><div class="meta">${esc(p.alvo)} · ${esc(new Date(p.em).toLocaleString("pt-BR"))}${p.status === "feito" ? " · feito" : ""}</div><div>${esc(p.texto)}</div>${p.resposta ? `<div class="meta">Claude: ${esc(p.resposta)}</div>` : ""}</article>`;
+  $("conteudo").innerHTML = `<div class="topo"><h2>Pedidos</h2><p>O que você pediu e ainda não foi feito aparece primeiro. Eu leio esta lista no começo de cada sessão.</p></div>
+    <div class="lista-pedidos">${abertos.length ? abertos.map(linha).join("") : `<div class="vazio">Nenhum pedido aberto.</div>`}
+    ${feitos.length ? `<h3 class="secao">Feitos</h3>` + feitos.map(linha).join("") : ""}</div>`;
+}
+function desenhar(){
+  document.querySelectorAll("nav.abas button").forEach(b => b.setAttribute("aria-selected", b.dataset.aba === aba));
+  $("indice").style.visibility = aba === "pedidos" ? "hidden" : "";
+  $("escolhaCap").style.display = aba === "pedidos" ? "none" : "";
+  montarIndice();
+  if (aba === "inventario") desenharInventario(); else if (aba === "questoes") desenharQuestoes(); else desenharPedidos();
+}
+
+/* ---------- gravação ---------- */
+async function gravar(caminho, corpo){
+  if (!db) return;
+  salvando.add(caminho); estado("Salvando…");
+  try { await db.doc(caminho).set(corpo); estado("Salvo"); }
+  catch(e){ estado(e && e.code === "quota_exceeded" ? "Banco cheio: não salvou" : "Não salvou; tente de novo"); }
+  finally { salvando.delete(caminho); }
+}
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-acao],[data-cap],[data-aba]"); if (!t) return;
+  if (t.dataset.aba){ aba = t.dataset.aba; desenhar(); return; }
+  if (t.dataset.cap){ capAtual = +t.dataset.cap; desenhar(); window.scrollTo(0,0); return; }
+  const inv = INV[capAtual], acao = t.dataset.acao;
+  if (acao === "decidir"){
+    const a = inv.arquetipos.find(x => x.id === t.dataset.arq), est = t.dataset.estado, k = chave(a);
+    const destino = est === "mover" ? (a.sugestao.startsWith("mover:") ? a.sugestao.slice(6) : "apendice") : null;
+    decisoes[k] = {cap: capAtual, arq: a.id, estado: est, destino, em: Date.now()};
+    desenhar(); await gravar("decisoes/" + k, decisoes[k]);
+  } else if (acao === "aceitar-sugestoes"){
+    const novos = inv.arquetipos.filter(a => !decisoes[chave(a)]);
+    for (const a of novos){ const [est, dest] = a.sugestao.split(":"); decisoes[chave(a)] = {cap: capAtual, arq: a.id, estado: est, destino: dest || null, em: Date.now()}; }
+    desenhar(); for (const a of novos) await gravar("decisoes/" + chave(a), decisoes[chave(a)]);
+  } else if (acao === "aprovar" || acao === "desaprovar"){
+    aprovacoes["c" + capAtual] = acao === "aprovar" ? {em: Date.now()} : null;
+    desenhar(); await gravar("capitulos/c" + capAtual, {inventarioAprovado: acao === "aprovar", em: Date.now()});
+  } else if (acao === "pedir"){
+    const ta = document.querySelector(`textarea[data-pedido="${t.dataset.arq}"]`), texto = ta.value.trim(); if (!texto) return;
+    const p = {alvo: "c" + capAtual + "-" + t.dataset.arq, texto, em: Date.now(), status: "aberto"};
+    ta.value = ""; estado("Enviando…");
+    try { await db.collection("pedidos").add(p); estado("Pedido enviado"); } catch(_){ estado("Não enviou; tente de novo"); ta.value = texto; }
+  }
+});
+document.addEventListener("change", async e => {
+  if (e.target.id === "escolhaCap"){ capAtual = +e.target.value; desenhar(); return; }
+  if (e.target.dataset.acao === "destino"){
+    const k = "c" + capAtual + "-" + e.target.dataset.arq; if (!decisoes[k]) return;
+    decisoes[k] = {...decisoes[k], destino: e.target.value, em: Date.now()}; await gravar("decisoes/" + k, decisoes[k]);
+  }
+});
+
+/* ---------- equações (MathJax 4 + Erewhon, só quando houver $...$) ---------- */
+let mj = null;
+function carregarMathJax(){
+  if (mj) return mj;
+  mj = new Promise((ok, falha) => {
+    window.MathJax = {loader:{load:[]}, output:{font:"mathjax-stix2"},
+      options:{enableSpeech:false,enableBraille:false,enableEnrichment:false,enableExplorer:false,enableMenu:false,a11y:{speech:false,braille:false}},
+      svg:{fontCache:"none",scale:1,mtextInheritFont:false},
+      startup:{typeset:false, ready(){ MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => { aplicarErewhon(MathJax.startup.output.font); ok(); }); }}};
+    const f = document.createElement("script"); f.src = "assets/fonte-mj.js";
+    f.onload = () => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-svg-nofont.js"; s.onerror = falha; document.head.appendChild(s); };
+    f.onerror = falha; document.head.appendChild(f);
+  });
+  return mj;
+}
+function aplicarErewhon(font){
+  const F = window.FONTE_MJ; Object.assign(font.params, F.params);
+  const nossos = {};
+  for (const [v, chars] of Object.entries(F.chars)){ if (!font.variant[v]) continue; const c = {}; for (const [k, d] of Object.entries(chars)) c[+k] = d; nossos[v] = c; }
+  const defChars = font.defineChars.bind(font);
+  font.defineChars = (nome, chars) => { const n = nossos[nome]; if (n) for (const k of Object.keys(chars)) if (n[k]) chars[k] = n[k]; defChars(nome, chars); };
+  for (const [v, c] of Object.entries(nossos)) defChars(v, c);
+  const delims = {};
+  for (const [k, d] of Object.entries(F.delimiters)){ const novo = Object.assign({}, font.delimiters[+k] || {}, d); if (!d.variants) delete novo.variants; delete novo.fullExt; delims[+k] = novo; }
+  const defDelims = font.defineDelimiters.bind(font);
+  font.defineDelimiters = ds => { for (const k of Object.keys(ds)) if (delims[k]) ds[k] = delims[k]; defDelims(ds); };
+  defDelims(delims);
+}
+let filaMj = Promise.resolve();
+function tipografar(raiz){
+  const alvos = [...raiz.querySelectorAll(".tex")].filter(el => el.textContent.includes("$"));
+  if (!alvos.length) return;
+  carregarMathJax().then(() => {
+    for (const el of alvos){
+      const partes = el.textContent.split(/(\$[^$]+\$)/); el.textContent = "";
+      for (const p of partes){
+        if (p.startsWith("$") && p.endsWith("$") && p.length > 2){
+          const s = document.createElement("span"); el.appendChild(s);
+          filaMj = filaMj.then(() => MathJax.tex2svgPromise(p.slice(1, -1), {display:false})).then(n => s.replaceChildren(n), () => { s.textContent = p; });
+        } else el.appendChild(document.createTextNode(p));
+      }
+    }
+  }, () => estado("Equações indisponíveis (não carregou o MathJax)"));
+}
+
+/* ---------- partida ---------- */
+async function iniciar(){
+  try {
+    [CAPS, INV, QUESTOES] = await Promise.all(["capitulos","inventario","questoes"].map(n => fetch("data/" + n + ".json").then(r => r.json())));
+  } catch(_){ estado("Não consegui ler os dados do banco"); return; }
+  desenhar();
+  db = await (window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null)).catch(() => null);
+  if (!db){ estado("Sem gravação nesta visualização: as decisões não serão salvas"); desenhar(); return; }
+  let carregou = false;
+  const relogio = setTimeout(() => { if (!carregou) estado("Ainda não consegui ler suas decisões salvas"); }, 10000);
+  const pronto = () => { if (!carregou){ carregou = true; clearTimeout(relogio); estado("Tudo salvo"); } };
+  db.collection("decisoes").onSnapshot(s => { if (salvando.size) return; decisoes = {}; for (const d of s.docs) decisoes[d.id] = d.data(); if (!s.metadata.fromCache) pronto(); if (aba === "inventario" && !document.activeElement?.matches("textarea")) desenhar(); }, () => estado("Perdi a conexão com o banco"));
+  db.collection("pedidos").onSnapshot(s => { pedidos = s.docs.map(d => d.data()).sort((a, b) => b.em - a.em); if (!document.activeElement?.matches("textarea")) desenhar(); }, () => {});
+  db.collection("capitulos").onSnapshot(s => { aprovacoes = {}; for (const d of s.docs){ const v = d.data(); if (v.inventarioAprovado) aprovacoes[d.id] = v; } if (!document.activeElement?.matches("textarea")) desenhar(); }, () => {});
+  desenhar();
+}
+iniciar();
+}
+</script>
+</body>
+</html>
