@@ -1,0 +1,61 @@
+% Estilo padrão das figuras técnicas — Prof. Matheus Almeida
+% Para trocar a fonte de todas as figuras, altere apenas as duas linhas \setmainfont e \setmathfont abaixo.
+\usepackage{fontspec}\usepackage{unicode-math}\usepackage{tikz}\usepackage{xcolor}
+\setmainfont{Erewhon-Texto}[Path=../fontes/,Extension=.otf,UprightFont=*_normal_400,ItalicFont=*_italic_400,BoldFont=*_normal_700,BoldItalicFont=*_italic_700]
+\setmathfont{Erewhon-Math_n_n.ttf}[Path=../fontes/]
+\usetikzlibrary{patterns.meta,decorations.pathmorphing,decorations.markings,arrows.meta,calc,positioning,angles,quotes,3d}
+\tikzset{
+  every picture/.style={font=\fontsize{11}{13}\selectfont},
+  princ/.style={line width=1.15pt,draw=\ink,line join=round},
+  sec/.style={line width=0.4pt,draw=\ink},
+  oculta/.style={line width=0.5pt,draw=\ink,dash pattern=on 3pt off 2pt},
+  cota/.style={line width=0.4pt,draw=\ink,{Latex[length=5pt,width=2.6pt]}-{Latex[length=5pt,width=2.6pt]}},
+  vetor/.style={line width=1.15pt,draw=\ink,-{Latex[length=7pt,width=4.2pt]}},
+  seta/.style={line width=0.7pt,draw=\ink,-{Latex[length=5.5pt,width=3.2pt]}},
+  hach/.style={path picture={\preenche{1}}},
+  hachinv/.style={path picture={\preenche{-1}}},
+  pontos/.style={path picture={\preenchepontos}},
+  agua/.style={},  % líquido sem hachura (pedido do professor); a superfície é desenhada pela própria figura
+  angulo/.style={line width=0.75pt,draw=\ink,{Latex[length=4pt,width=2.4pt]}-{Latex[length=4pt,width=2.4pt]}},
+}
+
+% Preenchimentos desenhados como um único traço recortado (SVG leve), sempre na mesma inclinação da página
+\makeatletter
+\newcommand\preenche[1]{%
+  \pgfpointanchor{path picture bounding box}{south west}\pgfgetlastxy{\xa}{\ya}%
+  \pgfpointanchor{path picture bounding box}{north east}\pgfgetlastxy{\xb}{\yb}%
+  \ifnum#1=0
+    \pgfmathsetmacro\ka{floor(\ya/3.6)}\pgfmathsetmacro\kb{ceil(\yb/3.6)}%
+    \draw[line width=0.35pt,draw=\ink] foreach \k in {\ka,...,\kb}{(\xa,\k*3.6pt)--(\xb,\k*3.6pt)};%
+  \else
+    \pgfmathsetmacro\passo{3.2*1.41421356}%
+    \ifnum#1=1
+      \pgfmathsetmacro\ka{floor((\ya-\xb)/\passo)}\pgfmathsetmacro\kb{ceil((\yb-\xa)/\passo)}%
+      \draw[line width=0.4pt,draw=\ink] foreach \k in {\ka,...,\kb}{(\xa,\xa+\k*\passo pt)--(\xb,\xb+\k*\passo pt)};%
+    \else
+      \pgfmathsetmacro\ka{floor((\ya+\xa)/\passo)}\pgfmathsetmacro\kb{ceil((\yb+\xb)/\passo)}%
+      \draw[line width=0.4pt,draw=\ink] foreach \k in {\ka,...,\kb}{(\xa,-\xa+\k*\passo pt)--(\xb,-\xb+\k*\passo pt)};%
+    \fi
+  \fi}
+\newcommand\preenchepontos{%
+  \pgfpointanchor{path picture bounding box}{south west}\pgfgetlastxy{\xa}{\ya}%
+  \pgfpointanchor{path picture bounding box}{north east}\pgfgetlastxy{\xb}{\yb}%
+  \pgfmathsetmacro\ia{floor(\xa/3.6)}\pgfmathsetmacro\ib{ceil(\xb/3.6)}%
+  \pgfmathsetmacro\ja{floor(\ya/3.6)}\pgfmathsetmacro\jb{ceil(\yb/3.6)}%
+  \draw[\ink,line width=1.0pt,line cap=round] foreach \i in {\ia,...,\ib}{foreach \j in {\ja,...,\jb}{({(\i+0.5*mod(\j,2))*3.6pt},{\j*3.6pt}) -- ++(0.01pt,0)}};}
+\makeatother
+% Gráficos: grade fina, eixos e curva grossos; grandeza em itálico, unidade entre parênteses em fonte normal
+\tikzset{
+  grade/.style={line width=0.3pt,draw=\ink,opacity=0.45},
+  eixo/.style={line width=1.15pt,draw=\ink,-{Latex[length=6pt,width=3.6pt]}},
+  curva/.style={line width=1.6pt,draw=\ink,line join=round,line cap=round},
+  marca/.style={line width=0.6pt,draw=\ink},
+}
+% Gráfico com grade: \grafgrade{x máx}{y máx}{passo x}{passo y}{nome x}{nome y}; numeração feita no próprio desenho
+\newcommand\grafgrade[6]{%
+  \pgfmathtruncatemacro\gnx{round((#1)/(#3))}\pgfmathtruncatemacro\gny{round((#2)/(#4))}%
+  \foreach \gi in {1,...,\gnx}{\draw[grade] ({\gi*(#3)},0) -- ({\gi*(#3)},#2);}%
+  \foreach \gi in {1,...,\gny}{\draw[grade] (0,{\gi*(#4)}) -- (#1,{\gi*(#4)});}%
+  \draw[eixo] (0,0) -- ($(#1,0)+(7mm,0)$) node[right=1pt] {#5};%
+  \draw[eixo] (0,0) -- ($(0,#2)+(0,7mm)$) node[above=1pt] {#6};%
+  \node[below left=1pt] at (0,0) {0};}

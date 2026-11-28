@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc031",
+ "capitulo": 2,
+ "arquetipo": "a12",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 31",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Dois trens percorrem linhas paralelas e retilíneas, em movimento uniforme e em sentidos opostos. Um deles tem comprimento $L$ e velocidade de módulo $v$; o outro tem comprimento $2L$ e velocidade de módulo $2v$. O cruzamento entre eles dura",
+ "alternativas": [
+  {
+   "texto": "$\\dfrac{2L}{v}$",
+   "comentario": "Com distância relativa $3L$ e velocidade relativa $3v$, o tempo é $\\dfrac{L}{v}$."
+  },
+  {
+   "texto": "$\\dfrac{3L}{2v}$",
+   "comentario": "A velocidade relativa é $v + 2v = 3v$, e não $2v$."
+  },
+  {
+   "texto": "$\\dfrac{L}{3v}$",
+   "comentario": "A distância relativa é a soma dos comprimentos, $3L$, e não apenas $L$."
+  },
+  {
+   "texto": "$\\dfrac{L}{v}$",
+   "comentario": null
+  },
+  {
+   "texto": "$\\dfrac{3L}{v}$",
+   "comentario": "Em sentidos opostos, a velocidade relativa é a soma, $3v$."
+  }
+ ],
+ "gabarito": "D",
+ "resolucao": "Em sentidos opostos, o módulo da velocidade relativa é a soma dos módulos:\n\n$$|v_{\\text{rel}}| = v + 2v = 3v$$\n\nO cruzamento vai do encontro das frentes até a separação das traseiras; em relação a um dos trens, um ponto do outro percorre a soma dos comprimentos:\n\n$$\\Delta s_{\\text{rel}} = L + 2L = 3L$$\n\nMovimento relativo uniforme:\n\n$$\\Delta t = \\frac{\\Delta s_{\\text{rel}}}{v_{\\text{rel}}}$$\n\n$$\\Delta t = \\frac{3L}{3v} = \\frac{L}{v}$$\n\nResposta: $\\dfrac{L}{v}$.",
+ "atencao": null
+}

@@ -1,0 +1,15 @@
+% Vol. 1, cap. 4 — duas bicicletas A e B a 400 m uma da outra, ambas movendo-se para a esquerda
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[princ] (-1.5,0) -- (7.5,0);
+\def\bici#1#2#3{\begin{scope}[shift={(#1,0)}]
+  \draw[princ,fill=\fundo] (-0.38,0.22) circle (0.22); \draw[princ,fill=\fundo] (0.38,0.22) circle (0.22);
+  \draw[princ] (-0.38,0.22) -- (-0.05,0.55) -- (0.3,0.55) -- (0.38,0.22); \draw[princ] (-0.05,0.55) -- (0.05,0.22) -- (0.3,0.55);
+  \draw[princ] (-0.1,0.55) -- (-0.15,0.7) (0.3,0.55) -- (0.33,0.75);
+  \node[above=12pt] at (0,0.55) {$#2$};
+  \draw[vetor] (0.2,1.45) -- (-0.8,1.45) node[above=1pt,pos=0.5] {#3};
+\end{scope}}
+\bici{0}{A}{3,0 m/s}
+\bici{6}{B}{5,0 m/s}
+\draw[cota] (0,-0.45) -- (6,-0.45) node[midway,below=1pt] {400 m};
+\draw[sec] (0,-0.1) -- ++(0,-0.5); \draw[sec] (6,-0.1) -- ++(0,-0.5);
+\end{tikzpicture}

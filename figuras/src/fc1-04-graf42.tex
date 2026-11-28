@@ -1,0 +1,8 @@
+% Vol. 1, cap. 4 — gráfico s × t: reta de (0; 6) a (5; 21)
+\begin{tikzpicture}[x=0.7cm,y=0.13cm]
+\grafgrade{5}{24}{1}{3}{$t$ (s)}{$s$ (m)}
+\foreach \x in {1,...,5}{\node[below=2pt] at (\x,0) {\x};}
+\foreach \y in {6,12}{\node[left=2pt] at (0,\y) {\y};}
+\draw[curva] (0,6) -- (5,21);
+\draw[oculta] (5,0) -- (5,21) -- (0,21); \node[left=2pt] at (0,21) {21};
+\end{tikzpicture}

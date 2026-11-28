@@ -1,0 +1,7 @@
+% Vol. 1, cap. 4 — Fuvest: posição × tempo de uma pessoa caminhando durante 400 s
+\begin{tikzpicture}[x=0.014cm,y=0.026cm]
+\grafgrade{400}{100}{100}{20}{$t$ (s)}{$s$ (m)}
+\foreach \x in {100,200,300,400}{\node[below=2pt] at (\x,0) {\x};}
+\foreach \y in {20,40,...,100}{\node[left=2pt] at (0,\y) {\y};}
+\draw[curva] (0,0) -- (100,100) -- (300,100) -- (400,80);
+\end{tikzpicture}

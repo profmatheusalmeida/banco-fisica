@@ -1,0 +1,38 @@
+{
+ "id": "c02-fc035",
+ "capitulo": 2,
+ "arquetipo": "a10",
+ "tipo": "alternativas",
+ "secao": "vestibular",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 35",
+ "fonte_impressa": "AFA-SP",
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "(AFA-SP) Considere dois veículos deslocando-se em sentidos opostos, numa mesma rodovia. Um tem velocidade escalar de $60\\,\\text{km/h}$ e o outro de $90\\,\\text{km/h}$, em valor absoluto. Um passageiro, viajando no veículo mais lento, resolve cronometrar o tempo decorrido até que os veículos se cruzem e encontra o intervalo de $30$ segundos. A distância, em $\\text{km}$, de separação dos veículos, no início da cronometragem, era de:",
+ "alternativas": [
+  {
+   "texto": "$0{,}25$",
+   "comentario": "Essa seria a distância com velocidade relativa de $30\\,\\text{km/h}$ (mesmo sentido). Em sentidos opostos, é $150\\,\\text{km/h}$."
+  },
+  {
+   "texto": "$1{,}25$",
+   "comentario": null
+  },
+  {
+   "texto": "$2{,}0$",
+   "comentario": "Com $150\\,\\text{km/h}$ durante $\\dfrac{1}{120}\\,\\text{h}$, a distância é $1{,}25\\,\\text{km}$."
+  },
+  {
+   "texto": "$2{,}5$",
+   "comentario": "$30\\,\\text{s}$ equivalem a $\\dfrac{1}{120}\\,\\text{h}$, e não a $\\dfrac{1}{60}\\,\\text{h}$."
+  }
+ ],
+ "gabarito": "B",
+ "resolucao": "Em sentidos opostos, o módulo da velocidade relativa é a soma dos módulos:\n\n$$|v_{\\text{rel}}| = 60 + 90 = 150\\,\\text{km/h}$$\n\nO tempo medido precisa estar em horas:\n\n$$30\\,\\text{s} = \\frac{30}{3\\,600}\\,\\text{h} = \\frac{1}{120}\\,\\text{h}$$\n\nPara o passageiro, o outro veículo vem ao seu encontro com a velocidade relativa e percorre a distância inicial de separação no tempo cronometrado:\n\n$$d = v_{\\text{rel}}\\cdot\\Delta t$$\n\n$$d = 150\\cdot\\frac{1}{120} = \\frac{150}{120} = 1{,}25\\,\\text{km}$$\n\nResposta: $1{,}25$.",
+ "atencao": null
+}

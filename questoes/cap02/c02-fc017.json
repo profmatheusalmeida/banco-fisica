@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc017",
+ "capitulo": 2,
+ "arquetipo": "a01",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 17",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "A equação horária de um ponto material é $s = 30 - 6{,}0t$, em unidades do SI. O instante em que ele passa pela origem e o instante em que alcança a posição $s = -90\\,\\text{m}$ são, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$5{,}0\\,\\text{s}$ e $15\\,\\text{s}$.",
+   "comentario": "$-90 = 30 - 6{,}0t \\Rightarrow t = 20\\,\\text{s}$."
+  },
+  {
+   "texto": "$5{,}0\\,\\text{s}$ e $20\\,\\text{s}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$0{,}2\\,\\text{s}$ e $20\\,\\text{s}$.",
+   "comentario": "Na origem, $30 - 6{,}0t = 0$: $t = 30/6{,}0 = 5{,}0\\,\\text{s}$."
+  },
+  {
+   "texto": "$5{,}0\\,\\text{s}$ e $-10\\,\\text{s}$.",
+   "comentario": "Tempo negativo indicaria um instante anterior a $t = 0$. Com $-90 = 30 - 6{,}0t$, $t = 20\\,\\text{s}$."
+  },
+  {
+   "texto": "$5{,}0\\,\\text{s}$ e $10\\,\\text{s}$.",
+   "comentario": "Com $-90 = 30 - 6{,}0t$: $6{,}0t = 120$, $t = 20\\,\\text{s}$."
+  }
+ ],
+ "gabarito": "B",
+ "resolucao": "A equação $s = 30 - 6{,}0t$ tem a forma $s = s_0 + v\\cdot t$, com $s_0 = 30\\,\\text{m}$ e $v = -6{,}0\\,\\text{m/s}$ (movimento retrógrado).\n\nPassagem pela origem ($s = 0$):\n\n$$0 = 30 - 6{,}0t$$\n\n$$6{,}0t = 30 \\;\\Rightarrow\\; t = \\frac{30}{6{,}0} = 5{,}0\\,\\text{s}$$\n\nChegada à posição $s = -90\\,\\text{m}$:\n\n$$-90 = 30 - 6{,}0t$$\n\n$$6{,}0t = 30 + 90 = 120 \\;\\Rightarrow\\; t = \\frac{120}{6{,}0} = 20\\,\\text{s}$$\n\nFaz sentido: como a velocidade é negativa, o ponto passa primeiro pela origem e só depois chega à posição negativa.\n\nResposta: $5{,}0\\,\\text{s}$ e $20\\,\\text{s}$.",
+ "atencao": null
+}

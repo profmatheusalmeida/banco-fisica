@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc044",
+ "capitulo": 2,
+ "arquetipo": "a18",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 44",
+ "fonte_impressa": null,
+ "figura": "fc1-04-graf44",
+ "figura_desc": "Gráfico de posição s, em metros, por tempo t, em segundos: reta crescente de (0; 6) a (8; 30).",
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "O gráfico representa a posição $s$ de um atleta em função do tempo $t$. Assinale a opção correta.",
+ "alternativas": [
+  {
+   "texto": "A distância percorrida pelo atleta, de $0$ a $8\\,\\text{s}$, vale $30\\,\\text{m}$.",
+   "comentario": "$30\\,\\text{m}$ é a posição final. O atleta percorreu $30 - 6 = 24\\,\\text{m}$."
+  },
+  {
+   "texto": "A trajetória do atleta é retilínea.",
+   "comentario": "O gráfico $s \\times t$ não informa a forma da trajetória."
+  },
+  {
+   "texto": "A velocidade escalar do atleta, no instante $t = 4\\,\\text{s}$, vale $3\\,\\text{m/s}$.",
+   "comentario": null
+  },
+  {
+   "texto": "A velocidade escalar do atleta é crescente.",
+   "comentario": "O gráfico é uma reta: a velocidade é constante."
+  },
+  {
+   "texto": "O atleta partiu da origem das posições.",
+   "comentario": "Em $t = 0$, a posição é $6\\,\\text{m}$."
+  }
+ ],
+ "gabarito": "C",
+ "resolucao": "Leitura do gráfico: a posição vai de $6\\,\\text{m}$ (em $t = 0$) a $30\\,\\text{m}$ (em $t = 8\\,\\text{s}$), ao longo de uma reta.\n\nComo o gráfico $s \\times t$ é uma reta, o movimento é uniforme: a velocidade escalar é constante e igual à inclinação da reta:\n\n$$v = \\frac{\\Delta s}{\\Delta t} = \\frac{s_2 - s_1}{t_2 - t_1}$$\n\n$$v = \\frac{30\\,\\text{m} - 6\\,\\text{m}}{8\\,\\text{s} - 0} = \\frac{24\\,\\text{m}}{8\\,\\text{s}} = 3\\,\\text{m/s}$$\n\nEsse valor vale em qualquer instante, inclusive em $t = 4\\,\\text{s}$.\n\nAnálise das outras afirmações:\n\n• o gráfico $s \\times t$ não informa a forma da trajetória;\n\n• a velocidade não é crescente, é constante (reta);\n\n• o atleta partiu de $6\\,\\text{m}$, e não da origem;\n\n• a distância percorrida de $0$ a $8\\,\\text{s}$ é $30 - 6 = 24\\,\\text{m}$, e não $30\\,\\text{m}$.\n\nResposta: a velocidade escalar no instante $t = 4\\,\\text{s}$ vale $3\\,\\text{m/s}$.",
+ "atencao": null
+}

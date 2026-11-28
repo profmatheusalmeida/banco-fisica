@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc052",
+ "capitulo": 2,
+ "arquetipo": "a15",
+ "tipo": "alternativas",
+ "secao": "vestibular",
+ "nivel": null,
+ "trilha": "aprofundamento",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 52",
+ "fonte_impressa": "Fuvest-SP",
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "(Fuvest-SP) Dois carros percorrem uma pista circular, de raio $R$, no mesmo sentido, com velocidades de módulos constantes e iguais a $V$ e $3V$. O tempo decorrido entre dois encontros sucessivos vale:",
+ "alternativas": [
+  {
+   "texto": "$\\dfrac{\\pi R}{3V}$",
+   "comentario": "A velocidade relativa é $3V - V = 2V$, e não $6V$."
+  },
+  {
+   "texto": "$\\dfrac{2\\pi R}{3V}$",
+   "comentario": "Esse seria o tempo de uma volta do carro mais rápido. Entre encontros, ele precisa ganhar uma volta sobre o outro."
+  },
+  {
+   "texto": "$\\dfrac{\\pi R}{V}$",
+   "comentario": null
+  },
+  {
+   "texto": "$\\dfrac{2\\pi R}{V}$",
+   "comentario": "Esse é o tempo de uma volta do carro mais lento. A velocidade relativa é $2V$."
+  },
+  {
+   "texto": "$\\dfrac{3\\pi R}{V}$",
+   "comentario": "Entre dois encontros, o mais rápido ganha uma volta ($2\\pi R$) com velocidade relativa $2V$: $\\dfrac{\\pi R}{V}$."
+  }
+ ],
+ "gabarito": "C",
+ "resolucao": "Os carros partem de um encontro. Andando no mesmo sentido, o mais rápido se adianta; o próximo encontro ocorre quando ele tiver dado exatamente uma volta a mais que o outro. Em relação ao carro mais lento, portanto, o mais rápido percorre o comprimento da circunferência:\n\n$$\\Delta s_{\\text{rel}} = 2\\pi R$$\n\nNo mesmo sentido, o módulo da velocidade relativa é a diferença dos módulos:\n\n$$v_{\\text{rel}} = 3V - V = 2V$$\n\nMovimento relativo uniforme:\n\n$$\\Delta t = \\frac{\\Delta s_{\\text{rel}}}{v_{\\text{rel}}}$$\n\n$$\\Delta t = \\frac{2\\pi R}{2V} = \\frac{\\pi R}{V}$$\n\nResposta: $\\dfrac{\\pi R}{V}$.",
+ "atencao": null
+}

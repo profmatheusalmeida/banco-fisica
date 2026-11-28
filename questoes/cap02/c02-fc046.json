@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc046",
+ "capitulo": 2,
+ "arquetipo": "a18",
+ "tipo": "alternativas",
+ "secao": "vestibular",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 46",
+ "fonte_impressa": "Fuvest-SP",
+ "figura": "fc1-04-graf46",
+ "figura_desc": "Gráfico de posição s, em metros, por tempo t, em segundos: reta de (0; 0) a (100; 100), trecho horizontal em 100 m até 300 s e reta decrescente até (400; 80).",
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "(Fuvest-SP) O gráfico ilustra a posição $s$, em função do tempo $t$, de uma pessoa caminhando em linha reta durante $400$ segundos. Assinale a alternativa correta.",
+ "alternativas": [
+  {
+   "texto": "A velocidade escalar no instante $t = 200\\,\\text{s}$ vale $0{,}50\\,\\text{m/s}$.",
+   "comentario": "Entre $100\\,\\text{s}$ e $300\\,\\text{s}$ a posição não muda: a pessoa está parada."
+  },
+  {
+   "texto": "Em nenhum instante a pessoa parou.",
+   "comentario": "Entre $100\\,\\text{s}$ e $300\\,\\text{s}$ a posição é constante: a pessoa ficou parada."
+  },
+  {
+   "texto": "A distância total percorrida durante os $400$ segundos foi $120\\,\\text{m}$.",
+   "comentario": null
+  },
+  {
+   "texto": "O deslocamento escalar durante os $400$ segundos foi $180\\,\\text{m}$.",
+   "comentario": "O deslocamento é $80 - 0 = 80\\,\\text{m}$."
+  },
+  {
+   "texto": "O módulo de sua velocidade escalar no instante $t = 50\\,\\text{s}$ é menor do que no instante $t = 350\\,\\text{s}$.",
+   "comentario": "Em $50\\,\\text{s}$, $|v| = 1{,}0\\,\\text{m/s}$; em $350\\,\\text{s}$, $|v| = 0{,}20\\,\\text{m/s}$."
+  }
+ ],
+ "gabarito": "C",
+ "resolucao": "O gráfico tem três trechos retilíneos; em cada um, a velocidade escalar é a inclinação da reta:\n\n$$v = \\frac{\\Delta s}{\\Delta t}$$\n\nTrecho 1, de $0$ a $100\\,\\text{s}$ (posição de $0$ a $100\\,\\text{m}$):\n\n$$v_1 = \\frac{100 - 0}{100 - 0} = 1{,}0\\,\\text{m/s}$$\n\nTrecho 2, de $100\\,\\text{s}$ a $300\\,\\text{s}$ (posição constante, $100\\,\\text{m}$):\n\n$$v_2 = \\frac{100 - 100}{300 - 100} = 0 \\quad\\text{(pessoa parada)}$$\n\nTrecho 3, de $300\\,\\text{s}$ a $400\\,\\text{s}$ (posição de $100\\,\\text{m}$ a $80\\,\\text{m}$):\n\n$$v_3 = \\frac{80 - 100}{400 - 300} = \\frac{-20}{100} = -0{,}20\\,\\text{m/s}$$\n\nA distância total percorrida é a soma dos módulos dos deslocamentos de cada trecho (no trecho 3 a pessoa volta):\n\n$$d = 100 + 0 + 20 = 120\\,\\text{m}$$\n\nJá o deslocamento escalar total é $\\Delta s = 80 - 0 = 80\\,\\text{m}$. Note ainda que, em $t = 200\\,\\text{s}$, a velocidade é nula, e que $|v|$ em $50\\,\\text{s}$ ($1{,}0\\,\\text{m/s}$) é maior que em $350\\,\\text{s}$ ($0{,}20\\,\\text{m/s}$).\n\nResposta: a distância total percorrida foi $120\\,\\text{m}$.",
+ "atencao": null
+}

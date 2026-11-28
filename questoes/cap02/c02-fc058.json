@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc058",
+ "capitulo": 2,
+ "arquetipo": "a05",
+ "tipo": "alternativas",
+ "secao": "vestibular",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 58",
+ "fonte_impressa": "U. F. São Carlos-SP",
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "(U. F. São Carlos-SP) Um navio é responsável por verificar a energia maremotriz de determinada região da costa. Na coleta de informações, o timoneiro traça uma rota rumo ao continente. Algum tempo depois, na cabine do capitão, um alarme alerta para as leituras feitas automaticamente pelo sonar, que mostram a rápida diminuição da profundidade do leito oceânico: profundidade de $17\\,\\text{m}$ no instante $0$; $15\\,\\text{m}$ em $15\\,\\text{s}$; $13\\,\\text{m}$ em $30\\,\\text{s}$; $11\\,\\text{m}$ em $45\\,\\text{s}$. Supondo que a inclinação do leito oceânico seja constante e sabendo que a quilha da embarcação está $3\\,\\text{m}$ abaixo da linha-d'água, se nenhuma atitude for imediatamente tomada, o encalhe irá ocorrer entre os instantes:",
+ "alternativas": [
+  {
+   "texto": "$1{,}0$ minuto e $1{,}5$ minuto.",
+   "comentario": "A profundidade cai $2\\,\\text{m}$ a cada $15\\,\\text{s}$; chega a $3\\,\\text{m}$ em $105\\,\\text{s} = 1{,}75\\,\\text{min}$."
+  },
+  {
+   "texto": "$1{,}5$ minuto e $2{,}0$ minutos.",
+   "comentario": null
+  },
+  {
+   "texto": "$2{,}0$ minutos e $2{,}5$ minutos.",
+   "comentario": "O encalhe ocorre quando a profundidade chega a $3\\,\\text{m}$, e não a zero: em $105\\,\\text{s}$."
+  },
+  {
+   "texto": "$2{,}5$ minutos e $3{,}0$ minutos.",
+   "comentario": "A profundidade diminui $\\dfrac{2}{15}\\,\\text{m}$ por segundo: de $17$ para $3\\,\\text{m}$ leva $105\\,\\text{s}$."
+  },
+  {
+   "texto": "$3{,}0$ minutos e $3{,}5$ minutos.",
+   "comentario": "A profundidade diminui $\\dfrac{2}{15}\\,\\text{m}$ por segundo: de $17$ para $3\\,\\text{m}$ leva $105\\,\\text{s}$."
+  }
+ ],
+ "gabarito": "B",
+ "resolucao": "Os dados do sonar mostram que a profundidade diminui sempre $2\\,\\text{m}$ a cada $15\\,\\text{s}$: ela varia uniformemente com o tempo (leito com inclinação constante e navio com velocidade constante).\n\nTaxa de variação da profundidade:\n\n$$v_p = \\frac{\\Delta p}{\\Delta t} = \\frac{15 - 17}{15 - 0} = -\\frac{2}{15}\\,\\text{m/s}$$\n\nA profundidade segue uma equação do mesmo tipo da equação horária do movimento uniforme:\n\n$$p = p_0 + v_p\\cdot t$$\n\n$$p = 17 - \\frac{2}{15}t$$\n\nO encalhe ocorre quando a profundidade se iguala à parte do navio abaixo da linha-d'água, $3\\,\\text{m}$:\n\n$$3 = 17 - \\frac{2}{15}t$$\n\n$$\\frac{2}{15}t = 14 \\;\\Rightarrow\\; t = \\frac{14\\cdot15}{2} = 105\\,\\text{s}$$\n\nConvertendo para minutos:\n\n$$t = \\frac{105}{60} = 1{,}75\\,\\text{min}$$\n\nEsse instante está entre $1{,}5$ e $2{,}0$ minutos.\n\nResposta: entre $1{,}5$ minuto e $2{,}0$ minutos.",
+ "atencao": null
+}

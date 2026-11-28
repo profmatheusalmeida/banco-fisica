@@ -1,0 +1,8 @@
+% Vol. 1, cap. 4 — posição × tempo dos carros A e B
+\begin{tikzpicture}[x=0.75cm,y=0.0075cm]
+\grafgrade{5}{600}{1}{100}{tempo (s)}{posição (m)}
+\foreach \x in {1,...,5}{\node[below=2pt] at (\x,0) {\x{,}0};}
+\foreach \y in {100,200,...,600}{\node[left=2pt] at (0,\y) {\y};}
+\draw[curva] (0,600) -- (5,400) node[above right=0pt] {$A$};
+\draw[curva] (0,0) -- (5,100) node[above right=0pt] {$B$};
+\end{tikzpicture}

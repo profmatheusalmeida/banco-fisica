@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc002",
+ "capitulo": 2,
+ "arquetipo": "a01",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 2",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Um carro descreve um movimento uniforme cuja equação horária é $s = 240 - 60t$, com $s$ em quilômetros e $t$ em horas. A posição do carro em $t = 1{,}5\\,\\text{h}$ e o instante em que ele passa pela origem são, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$90\\,\\text{km}$ e $4{,}0\\,\\text{h}$.",
+   "comentario": "$90\\,\\text{km}$ é o quanto o carro andou em $1{,}5\\,\\text{h}$. Sua posição é $240 - 90 = 150\\,\\text{km}$."
+  },
+  {
+   "texto": "$150\\,\\text{km}$ e $0{,}25\\,\\text{h}$.",
+   "comentario": "Na origem, $240 - 60t = 0$: $t = 240/60 = 4{,}0\\,\\text{h}$."
+  },
+  {
+   "texto": "$150\\,\\text{km}$ e $4{,}0\\,\\text{h}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$150\\,\\text{km}$ e nunca passa pela origem.",
+   "comentario": "Com velocidade negativa, a posição diminui até chegar a zero em $t = 4{,}0\\,\\text{h}$."
+  },
+  {
+   "texto": "$330\\,\\text{km}$ e $4{,}0\\,\\text{h}$.",
+   "comentario": "A velocidade é negativa: $s = 240 - 60\\cdot1{,}5 = 150\\,\\text{km}$."
+  }
+ ],
+ "gabarito": "C",
+ "resolucao": "A equação horária do movimento uniforme é:\n\n$$s = s_0 + v\\cdot t$$\n\nComparando com $s = 240 - 60t$: $s_0 = 240\\,\\text{km}$ e $v = -60\\,\\text{km/h}$ (movimento retrógrado).\n\nPosição em $t = 1{,}5\\,\\text{h}$: basta substituir o instante na equação.\n\n$$s = 240 - 60\\cdot1{,}5$$\n\n$$s = 240 - 90 = 150\\,\\text{km}$$\n\nPassagem pela origem: a posição é nula, $s = 0$.\n\n$$0 = 240 - 60t$$\n\n$$60t = 240 \\;\\Rightarrow\\; t = \\frac{240}{60} = 4{,}0\\,\\text{h}$$\n\nResposta: $150\\,\\text{km}$ e $4{,}0\\,\\text{h}$.",
+ "atencao": null
+}

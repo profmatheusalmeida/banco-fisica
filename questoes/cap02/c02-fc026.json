@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc026",
+ "capitulo": 2,
+ "arquetipo": "a11",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 26",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Uma moto de tamanho desprezível, a $108\\,\\text{km/h}$, vai ultrapassar um caminhão de $25\\,\\text{m}$ de comprimento que trafega a $90\\,\\text{km/h}$ no mesmo sentido. A ultrapassagem dura",
+ "alternativas": [
+  {
+   "texto": "$0{,}45\\,\\text{s}$.",
+   "comentario": "Em sentidos iguais a velocidade relativa é a diferença ($18\\,\\text{km/h}$), e não a soma."
+  },
+  {
+   "texto": "$0{,}83\\,\\text{s}$.",
+   "comentario": "Esse seria o tempo da moto percorrer $25\\,\\text{m}$ como se o caminhão estivesse parado."
+  },
+  {
+   "texto": "$1{,}4\\,\\text{s}$.",
+   "comentario": "Foi usada a velocidade em $\\text{km/h}$ sem converter: $18\\,\\text{km/h} = 5{,}0\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$10\\,\\text{s}$.",
+   "comentario": "A moto, de tamanho desprezível, percorre em relação ao caminhão só o comprimento dele, $25\\,\\text{m}$."
+  },
+  {
+   "texto": "$5{,}0\\,\\text{s}$.",
+   "comentario": null
+  }
+ ],
+ "gabarito": "E",
+ "resolucao": "Moto e caminhão andam no mesmo sentido, então a velocidade da moto em relação ao caminhão é a diferença dos módulos:\n\n$$|v_{\\text{rel}}| = |v_M| - |v_C|$$\n\n$$|v_{\\text{rel}}| = 108 - 90 = 18\\,\\text{km/h} = \\frac{18}{3{,}6}\\,\\text{m/s} = 5{,}0\\,\\text{m/s}$$\n\nEm relação ao caminhão, a moto (de tamanho desprezível) começa a ultrapassagem na traseira dele e termina na frente: percorre o comprimento do caminhão, $25\\,\\text{m}$.\n\nNo movimento relativo uniforme:\n\n$$\\Delta t = \\frac{\\Delta s_{\\text{rel}}}{v_{\\text{rel}}}$$\n\n$$\\Delta t = \\frac{25\\,\\text{m}}{5{,}0\\,\\text{m/s}} = 5{,}0\\,\\text{s}$$\n\nResposta: $5{,}0\\,\\text{s}$.",
+ "atencao": null
+}

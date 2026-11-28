@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc020",
+ "capitulo": 2,
+ "arquetipo": "a03",
+ "tipo": "alternativas",
+ "secao": "vestibular",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 20",
+ "fonte_impressa": "U. F. São Carlos-SP",
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "(U. F. São Carlos-SP) O movimento de três corpos sobre a mesma trajetória reta tem as seguintes características:\n\n• Corpo $X$: realiza um movimento progressivo, sendo que sua posição inicial era positiva.\n• Corpo $Y$: realiza um movimento retrógrado, sendo que sua posição inicial tinha abscissa negativa.\n• Corpo $Z$: realiza um movimento progressivo, tendo como posição inicial a origem da trajetória.\n\nDe acordo com as características apresentadas, é correto afirmar que:",
+ "alternativas": [
+  {
+   "texto": "$X$ e $Y$ certamente se encontrarão, independentemente dos módulos das suas velocidades.",
+   "comentario": "$X$ está em posição positiva e se afasta para o lado positivo; $Y$ está em posição negativa e se afasta para o lado negativo: nunca se encontram."
+  },
+  {
+   "texto": "$Y$ e $Z$ certamente se encontrarão, independentemente dos módulos das suas velocidades.",
+   "comentario": "$Y$ vai para o lado negativo e $Z$ parte da origem para o lado positivo: eles se afastam."
+  },
+  {
+   "texto": "$X$ e $Z$ certamente se encontrarão, independentemente dos módulos das suas velocidades.",
+   "comentario": "$Z$ está atrás de $X$, no mesmo sentido: só o alcança se for mais rápido."
+  },
+  {
+   "texto": "$X$ somente encontrará $Z$ se o módulo da sua velocidade for menor que o módulo da velocidade de $Z$.",
+   "comentario": null
+  },
+  {
+   "texto": "$Y$ somente encontrará $Z$ se o módulo da sua velocidade for maior que o módulo da velocidade de $Z$.",
+   "comentario": "$Y$ e $Z$ se movem em sentidos opostos, afastando-se: nunca se encontram."
+  }
+ ],
+ "gabarito": "D",
+ "resolucao": "Representando a trajetória orientada, com a origem $O$, analisa-se onde cada corpo começa e para onde vai:\n\n• $X$: começa no lado positivo e anda no sentido positivo (afasta-se da origem para a frente);\n\n• $Y$: começa no lado negativo e anda no sentido negativo (afasta-se da origem para trás);\n\n• $Z$: começa na origem e anda no sentido positivo.\n\n$X$ e $Y$: estão em lados opostos da origem e cada um se afasta para o seu lado. A distância entre eles só aumenta: nunca se encontram.\n\n$Y$ e $Z$: $Y$ vai para o lado negativo e $Z$ para o positivo, partindo da origem: também se afastam e nunca se encontram.\n\n$X$ e $Z$: os dois andam no sentido positivo, com $Z$ atrás de $X$ (na origem). Para $Z$ alcançar $X$, precisa ser mais rápido que ele:\n\n$$|v_Z| > |v_X| \\quad\\Longleftrightarrow\\quad |v_X| < |v_Z|$$\n\nResposta: $X$ somente encontrará $Z$ se o módulo da sua velocidade for menor que o módulo da velocidade de $Z$.",
+ "atencao": null
+}

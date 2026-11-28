@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc007",
+ "capitulo": 2,
+ "arquetipo": "a02",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 7",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Um estudante observa uma gota de água descendo verticalmente, em movimento uniforme, dentro de um tubo transparente cheio de óleo, graduado em centímetros. Ele anota: em $t = 0$, posição $100\\,\\text{cm}$; em $t = 4\\,\\text{s}$, $80\\,\\text{cm}$; em $t = 8\\,\\text{s}$, $60\\,\\text{cm}$; em $t = 12\\,\\text{s}$, $40\\,\\text{cm}$.\n\nA velocidade da gota e a equação horária de sua posição, em centímetros e segundos, são",
+ "alternativas": [
+  {
+   "texto": "$5\\,\\text{cm/s}$ e $s = 100 + 5t$",
+   "comentario": "A posição diminui com o tempo: a velocidade é negativa."
+  },
+  {
+   "texto": "$-20\\,\\text{cm/s}$ e $s = 100 - 20t$",
+   "comentario": "A posição cai $20\\,\\text{cm}$ a cada $4\\,\\text{s}$: $-5\\,\\text{cm/s}$."
+  },
+  {
+   "texto": "$-5\\,\\text{cm/s}$ e $s = 40 - 5t$",
+   "comentario": "A posição inicial ($t = 0$) é $100\\,\\text{cm}$."
+  },
+  {
+   "texto": "$-0{,}2\\,\\text{cm/s}$ e $s = 100 - 0{,}2t$",
+   "comentario": "A divisão foi invertida: $v = \\dfrac{\\Delta s}{\\Delta t} = \\dfrac{-20}{4} = -5\\,\\text{cm/s}$."
+  },
+  {
+   "texto": "$-5\\,\\text{cm/s}$ e $s = 100 - 5t$",
+   "comentario": null
+  }
+ ],
+ "gabarito": "E",
+ "resolucao": "Os registros mostram que, a cada $4\\,\\text{s}$, a posição diminui sempre $20\\,\\text{cm}$: variações iguais em tempos iguais confirmam o movimento uniforme.\n\nA velocidade escalar é a razão entre a variação de posição e o intervalo de tempo:\n\n$$v = \\frac{\\Delta s}{\\Delta t} = \\frac{s_2 - s_1}{t_2 - t_1}$$\n\nCom os dois primeiros registros:\n\n$$v = \\frac{80\\,\\text{cm} - 100\\,\\text{cm}}{4\\,\\text{s} - 0} = \\frac{-20\\,\\text{cm}}{4\\,\\text{s}} = -5\\,\\text{cm/s}$$\n\nO sinal negativo indica que a posição diminui (movimento retrógrado em relação à graduação do tubo).\n\nA equação horária tem a forma:\n\n$$s = s_0 + v\\cdot t$$\n\nEm $t = 0$, a gota está em $s_0 = 100\\,\\text{cm}$. Substituindo:\n\n$$s = 100 - 5t\\ \\text{(cm, s)}$$\n\nConferindo em $t = 12\\,\\text{s}$: $100 - 5\\cdot12 = 40\\,\\text{cm}$, como na tabela.\n\nResposta: $-5\\,\\text{cm/s}$ e $s = 100 - 5t$.",
+ "atencao": null
+}

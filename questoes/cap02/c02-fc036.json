@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc036",
+ "capitulo": 2,
+ "arquetipo": "a10",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 36",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Dois carros, $A$ e $B$, movem-se no mesmo sentido numa estrada reta, com velocidades constantes $v_A = 110\\,\\text{km/h}$ e $v_B = 90\\,\\text{km/h}$. Num dado instante, $B$ está $800\\,\\text{m}$ à frente de $A$. O módulo da velocidade de $B$ em relação a um observador em $A$ e o tempo até $A$ alcançar $B$ são, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$20\\,\\text{km/h}$ e $24\\,\\text{min}$.",
+   "comentario": "$0{,}04\\,\\text{h}$ equivale a $2{,}4\\,\\text{min}$, e não a $24\\,\\text{min}$."
+  },
+  {
+   "texto": "$20\\,\\text{km/h}$ e $2{,}4\\,\\text{min}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$90\\,\\text{km/h}$ e $32\\,\\text{s}$.",
+   "comentario": "$90\\,\\text{km/h}$ é a velocidade de $B$ em relação à estrada, e não em relação a $A$."
+  },
+  {
+   "texto": "$200\\,\\text{km/h}$ e $14{,}4\\,\\text{s}$.",
+   "comentario": "No mesmo sentido, a velocidade relativa é a diferença, $20\\,\\text{km/h}$."
+  },
+  {
+   "texto": "$20\\,\\text{km/h}$ e $40\\,\\text{h}$.",
+   "comentario": "Os $800\\,\\text{m}$ precisam ser convertidos em $0{,}8\\,\\text{km}$: $\\Delta t = 0{,}04\\,\\text{h}$."
+  }
+ ],
+ "gabarito": "B",
+ "resolucao": "Os carros andam no mesmo sentido. A velocidade de $B$ em relação a $A$ é:\n\n$$v_{BA} = v_B - v_A$$\n\n$$v_{BA} = 90 - 110 = -20\\,\\text{km/h} \\;\\Rightarrow\\; |v_{BA}| = 20\\,\\text{km/h}$$\n\n(o sinal negativo indica que, para quem está em $A$, o carro $B$ se aproxima vindo \"para trás\").\n\nTempo para $A$ eliminar os $800\\,\\text{m} = 0{,}8\\,\\text{km}$ de distância, no movimento relativo uniforme:\n\n$$\\Delta t = \\frac{\\Delta s_{\\text{rel}}}{|v_{\\text{rel}}|}$$\n\n$$\\Delta t = \\frac{0{,}8\\,\\text{km}}{20\\,\\text{km/h}} = 0{,}04\\,\\text{h}$$\n\nConvertendo para minutos:\n\n$$\\Delta t = 0{,}04\\cdot60 = 2{,}4\\,\\text{min}$$\n\nResposta: $20\\,\\text{km/h}$ e $2{,}4\\,\\text{min}$.",
+ "atencao": null
+}

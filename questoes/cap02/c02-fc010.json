@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc010",
+ "capitulo": 2,
+ "arquetipo": "a07",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 10",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Dois móveis, $A$ e $B$, percorrem a mesma trajetória, com posições medidas a partir da mesma origem. Suas equações horárias são $s_A = 10 + 80t$ e $s_B = 40 + 60t$, com $t$ em horas e $s$ em quilômetros. O instante e a posição do encontro são, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$1{,}5\\,\\text{h}$ e $130\\,\\text{km}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$1{,}5\\,\\text{h}$ e $120\\,\\text{km}$.",
+   "comentario": "$s_A = 10 + 80\\cdot1{,}5 = 130\\,\\text{km}$."
+  },
+  {
+   "texto": "Eles nunca se encontram.",
+   "comentario": "$A$ está atrás e é mais rápido: alcança $B$."
+  },
+  {
+   "texto": "$0{,}67\\,\\text{h}$ e $63\\,\\text{km}$.",
+   "comentario": "A razão foi invertida: $20t = 30 \\Rightarrow t = 1{,}5\\,\\text{h}$."
+  },
+  {
+   "texto": "$0{,}21\\,\\text{h}$ e $27\\,\\text{km}$.",
+   "comentario": "Os dois andam no mesmo sentido: as velocidades se subtraem. $80t - 60t = 30$."
+  }
+ ],
+ "gabarito": "A",
+ "resolucao": "Condição de encontro: mesma posição no mesmo instante.\n\n$$s_A = s_B$$\n\n$$10 + 80t = 40 + 60t$$\n\nIsolando $t$:\n\n$$80t - 60t = 40 - 10$$\n\n$$20t = 30 \\;\\Rightarrow\\; t = \\frac{30}{20} = 1{,}5\\,\\text{h}$$\n\nPosição do encontro:\n\n$$s_A = 10 + 80\\cdot1{,}5 = 10 + 120 = 130\\,\\text{km}$$\n\nConferindo: $s_B = 40 + 60\\cdot1{,}5 = 40 + 90 = 130\\,\\text{km}$.\n\nFaz sentido: $A$ parte de trás ($10\\,\\text{km}$) e é mais rápido, por isso alcança $B$.\n\nResposta: $1{,}5\\,\\text{h}$ e $130\\,\\text{km}$.",
+ "atencao": null
+}

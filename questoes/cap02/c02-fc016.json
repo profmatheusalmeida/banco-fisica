@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc016",
+ "capitulo": 2,
+ "arquetipo": "a03",
+ "tipo": "alternativas",
+ "secao": "vestibular",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 16",
+ "fonte_impressa": "PUC-RS",
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "(PUC-RS) A velocidade escalar no movimento uniforme é:",
+ "alternativas": [
+  {
+   "texto": "constante.",
+   "comentario": null
+  },
+  {
+   "texto": "variável.",
+   "comentario": "No movimento uniforme, a velocidade escalar não varia."
+  },
+  {
+   "texto": "constante em módulo, mas de sinal variável.",
+   "comentario": "Se o sinal mudasse, haveria inversão de sentido, e a velocidade não seria constante."
+  },
+  {
+   "texto": "sempre positiva.",
+   "comentario": "No movimento uniforme retrógrado, a velocidade é constante e negativa."
+  },
+  {
+   "texto": "sempre negativa.",
+   "comentario": "No movimento uniforme progressivo, a velocidade é constante e positiva."
+  }
+ ],
+ "gabarito": "A",
+ "resolucao": "Por definição, movimento uniforme é aquele em que a velocidade escalar é constante: o móvel percorre deslocamentos iguais em intervalos de tempo iguais.\n\nAnalisando as demais ideias:\n\n• se a velocidade fosse variável, o movimento seria variado, e não uniforme;\n\n• se o sinal mudasse, o móvel inverteria o sentido do movimento, e a velocidade não seria constante;\n\n• o sinal pode ser positivo (movimento progressivo) ou negativo (movimento retrógrado); o que importa é que ele não muda com o tempo.\n\nResposta: a velocidade escalar é constante.",
+ "atencao": null
+}

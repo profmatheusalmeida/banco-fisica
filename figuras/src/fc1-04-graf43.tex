@@ -1,0 +1,18 @@
+% Vol. 1, cap. 4 — três gráficos s × t (móveis A, B e C)
+\begin{tikzpicture}[x=0.32cm,y=0.07cm]
+\begin{scope}
+\draw[eixo] (0,0) -- (12,0) node[right=1pt] {$t$ (s)}; \draw[eixo] (0,0) -- (0,38) node[above=1pt] {$s$ (m)};
+\node[below left=1pt] at (0,0) {0}; \draw[curva] (0,30) -- (10,0);
+\node[left=2pt] at (0,30) {30}; \node[below=2pt] at (10,0) {10}; \node[above right=0pt] at (5,15) {$A$};
+\end{scope}
+\begin{scope}[shift={(17,0)}]
+\draw[eixo] (0,0) -- (8,0) node[right=1pt] {$t$ (s)}; \draw[eixo] (0,0) -- (0,38) node[above=1pt] {$s$ (m)};
+\node[below left=1pt] at (0,0) {0}; \draw[curva] (0,0) -- (6,24);
+\draw[oculta] (5,0) -- (5,20) -- (0,20); \node[left=2pt] at (0,20) {20}; \node[below=2pt] at (5,0) {5}; \node[above left=0pt] at (6,24) {$B$};
+\end{scope}
+\begin{scope}[shift={(32,0)}]
+\draw[eixo] (0,0) -- (8,0) node[right=1pt] {$t$ (s)}; \draw[eixo] (0,0) -- (0,38) node[above=1pt] {$s$ (m)};
+\node[below left=1pt] at (0,0) {0}; \draw[curva] (0,10) -- (6,34);
+\draw[oculta] (5,0) -- (5,30) -- (0,30); \node[left=2pt] at (0,30) {30}; \node[left=2pt] at (0,10) {10}; \node[below=2pt] at (5,0) {5}; \node[above left=0pt] at (6,34) {$C$};
+\end{scope}
+\end{tikzpicture}

@@ -10,13 +10,13 @@
 <style>
 /* VOICE: mesa de trabalho de um autor de livro técnico; calma, precisa, sem enfeite.
    IDEA: a prova de gráfica sobre a mesa: cada item é uma tira de papel que recebe a decisão do autor.
-   PICTURE: a própria lista de trabalho (inventário, questões, pedidos) ocupa a tela; nada desenhado em volta.
+   PICTURE: a própria lista de trabalho (inventário, questões, teoria, pedidos) ocupa a tela.
    COLOUR: papel branco, tinta preta, um laranja de revisão para o que pede ação; sem azul.
    TYPE: Space Grotesk na interface; Erewhon no conteúdo de Física. LAYOUT: índice à esquerda, trabalho à direita. */
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#141416);--papel:light-dark(#ffffff,#1b1b1e);--ink:light-dark(#17171c,#ececef);
   --suave:light-dark(#62626b,#a2a2ab);--linha:light-dark(#e4e4e8,#2e2e33);--fundo:light-dark(#f4f4f6,#202024);
-  --acento:light-dark(#d9480f,#ff7a45);--acento-fundo:light-dark(#fff1ea,#3a2117)}
+  --acento:light-dark(#d9480f,#ff7a45);--acento-fundo:light-dark(#fff1ea,#3a2117);--certo:light-dark(#1f7a3a,#5fd38a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -25,7 +25,7 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acento);outline-offset:2px}
 header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:14px max(3vw,16px);border-bottom:1px solid var(--linha);position:sticky;top:0;background:var(--bg);z-index:5}
 header h1{font-size:18px;font-weight:600;margin:0}
-nav.abas{display:flex;gap:4px}
+nav.abas{display:flex;flex-wrap:wrap;gap:4px}
 nav.abas button{border:0;background:none;padding:10px 14px;border-radius:8px;min-height:44px;color:var(--suave)}
 nav.abas button[aria-selected=true]{background:var(--fundo);color:var(--ink);font-weight:600}
 #estado{margin-left:auto;font-size:13px;color:var(--suave)}
@@ -34,7 +34,7 @@ aside{border-right:1px solid var(--linha);padding:12px 8px 40px;overflow:auto;ma
 aside h3{font-size:12px;font-weight:600;color:var(--suave);margin:14px 10px 4px}
 aside button{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:6px;font-size:14px}
 aside button .n{color:var(--suave);width:22px;flex:none;text-align:right}
-aside button .marca{margin-left:auto;font-size:12px;color:var(--acento)}
+aside button .marca{margin-left:auto;font-size:12px;color:var(--acento);white-space:nowrap}
 aside button[aria-current=true]{background:var(--fundo);font-weight:600}
 aside button.nacional .t{color:var(--suave)}
 #escolhaCap{display:none}
@@ -43,34 +43,77 @@ main{padding:24px max(3vw,16px) 80px;max-width:980px}
 .topo p{margin:0 0 4px;color:var(--suave)}
 .resumo{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:18px 0 8px;padding:12px 14px;background:var(--fundo);border-radius:10px}
 .resumo b{font-weight:600}
-.resumo .acao{margin-left:auto}
+.resumo .acao{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .btn{border:1px solid var(--linha);background:var(--papel);padding:9px 14px;border-radius:8px;min-height:40px}
 .btn.forte{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn[disabled]{opacity:.45;cursor:default}
+.seg{display:inline-flex;border:1px solid var(--linha);border-radius:9px;padding:2px;gap:2px}
+.seg button{border:0;background:none;border-radius:7px;padding:7px 12px;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select.filtro{border:1px solid var(--linha);border-radius:8px;padding:8px;min-height:40px;background:var(--papel);max-width:100%}
 h3.secao{font-size:15px;font-weight:600;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--linha)}
 .item{border:1px solid var(--linha);border-radius:12px;padding:16px 16px 14px;margin:0 0 12px;background:var(--papel)}
 .item.decidido{border-color:light-dark(#cfcfd6,#3a3a40)}
 .item.fora{opacity:.6}
 .item h4{margin:0 0 6px;font-size:16px;font-weight:600}
-.item .desc{font-family:"Erewhon Texto",Georgia,serif;font-size:17px;line-height:1.45;margin:0 0 10px}
+.desc,.fisica{font-family:"Erewhon Texto",Georgia,serif;font-size:17px;line-height:1.5}
+.desc{margin:0 0 10px}
+.fisica p{margin:0 0 .6em}
 .fontes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
-.fontes li{font-size:12.5px;padding:3px 8px;border-radius:999px;background:var(--fundo);color:var(--suave)}
+.fontes li,.chip{font-size:12.5px;padding:3px 8px;border-radius:999px;background:var(--fundo);color:var(--suave)}
+.chip.ok{color:var(--certo)}
+.chip.alerta{background:var(--acento-fundo);color:var(--acento)}
 .sug{font-size:13.5px;color:var(--suave);margin:0 0 12px}
 .sug b{color:var(--ink);font-weight:600}
-.decisao{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.decisao button{border:1px solid var(--linha);background:none;border-radius:8px;padding:8px 12px;min-height:40px;font-size:14px}
-.decisao button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.decisao,.acoes{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.decisao button,.acoes button{border:1px solid var(--linha);background:none;border-radius:8px;padding:8px 12px;min-height:40px;font-size:14px}
+.decisao button[aria-pressed=true],.acoes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .decisao button.sugerido:not([aria-pressed=true]){border-color:var(--acento);color:var(--acento)}
 .decisao select{border:1px solid var(--linha);border-radius:8px;padding:8px;min-height:40px;background:var(--papel);max-width:260px}
 .pedido{margin-top:10px}
 .pedido summary{cursor:pointer;font-size:13.5px;color:var(--suave);padding:4px 0}
 .pedido textarea{width:100%;min-height:70px;border:1px solid var(--linha);border-radius:8px;padding:10px;background:var(--papel);font-size:16px;margin-top:6px}
 .pedido .linha{display:flex;gap:8px;align-items:center;margin-top:6px}
-.pedido .ok{font-size:13px;color:var(--suave)}
+.pedido .ok{font-size:13px;color:var(--suave);margin:4px 0}
 .vazio{padding:40px 20px;text-align:center;color:var(--suave);border:1px dashed var(--linha);border-radius:12px}
-.lista-pedidos .item{display:grid;gap:6px}
-.lista-pedidos .meta{font-size:13px;color:var(--suave)}
-.etq{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--acento-fundo);color:var(--acento)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;font-size:13px;color:var(--suave)}
+.q figure{margin:10px 0 12px;text-align:center}
+.q figure img{max-width:100%;height:auto}
+.dark-inv{filter:light-dark(none,invert(.92))}
+ol.alts{list-style:none;margin:8px 0 0;padding:0}
+ol.alts li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px;margin:0 0 4px}
+ol.alts li .l{font-family:"Space Grotesk",sans-serif;font-weight:500;color:var(--suave);font-size:15px;padding-top:2px}
+ol.alts li.certa .l{color:var(--certo)}
+ol.alts li .com{grid-column:2;font-size:15px;color:var(--suave);margin:2px 0 6px}
+ul.itens{list-style:none;margin:6px 0 8px;padding:0}
+ul.itens li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:4px;margin:0 0 4px}
+ul.itens li .l{font-family:"Space Grotesk",sans-serif;color:var(--suave)}
+details.res{margin-top:10px;border-top:1px solid var(--linha);padding-top:8px}
+details.res>summary{cursor:pointer;font-size:14px;color:var(--suave);padding:4px 0;min-height:32px}
+.res .gab{font-family:"Space Grotesk",sans-serif;font-size:14px;margin:6px 0}
+.caixa-atencao{border-left:3px solid var(--acento);background:var(--acento-fundo);padding:10px 12px;border-radius:0 8px 8px 0;margin:10px 0}
+.caixa-atencao b{font-family:"Space Grotesk",sans-serif;color:var(--acento);font-size:13px;font-weight:600;display:block;margin-bottom:2px}
+.m.d{display:block;text-align:center;margin:.5em 0;overflow-x:auto}
+/* teoria */
+.folha{background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:clamp(18px,4vw,44px)}
+.folha h3{font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:600;margin:26px 0 10px}
+.folha h3:first-child{margin-top:0}
+.folha .eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin:12px 0}
+.folha .eq .num{font-family:"Erewhon Texto",serif;color:var(--suave)}
+.folha .eq.destaque .corpo{border:1.2px solid var(--ink);border-radius:2px;justify-self:center;padding:8px 22px}
+.folha .resolvido{border-top:1.2px solid var(--ink);border-bottom:1.2px solid var(--ink);padding:12px 0;margin:18px 0}
+.folha .resolvido>b{font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:600;display:block;margin-bottom:4px}
+.lac{border-radius:3px}
+.editando .lac{background:var(--acento-fundo);box-shadow:0 0 0 1px var(--acento);cursor:pointer}
+.editando .lac.off{background:none;box-shadow:0 0 0 1px dashed var(--suave);outline:1px dashed var(--suave);box-shadow:none}
+.caderno .lac:not(.off){color:transparent;border-bottom:1px solid var(--ink);border-radius:0}
+.caderno .lac:not(.off) *{visibility:hidden}
+.caderno .eq.lac:not(.off){color:inherit;border-bottom:0}
+.caderno .eq.lac:not(.off) .num{visibility:visible}
+.caderno .eq.lac:not(.off) .corpo{visibility:visible;border:1.2px solid var(--ink);border-radius:2px;justify-self:center;min-width:50%;min-height:3em}
+.caderno .eq.lac:not(.off) .corpo *{visibility:hidden}
+.caderno .resolucao-resolvido{visibility:hidden}
+#fazerLacuna{position:fixed;z-index:9;display:none}
 mjx-container{font-size:100%}
 @media(max-width:820px){.app{display:block}aside{display:none}#escolhaCap{display:block;width:100%;margin:0 0 16px;padding:10px;border:1px solid var(--linha);border-radius:8px;min-height:44px;background:var(--papel);font-size:16px}#estado{width:100%;margin:0}}
 @media(prefers-reduced-motion:no-preference){.item{transition:border-color .2s,opacity .2s}}
@@ -82,6 +125,7 @@ mjx-container{font-size:100%}
   <nav class="abas" role="tablist">
     <button role="tab" data-aba="inventario" aria-selected="true">Inventário</button>
     <button role="tab" data-aba="questoes" aria-selected="false">Questões</button>
+    <button role="tab" data-aba="teoria" aria-selected="false">Teoria</button>
     <button role="tab" data-aba="pedidos" aria-selected="false">Pedidos</button>
   </nav>
   <span id="estado">Carregando…</span>
@@ -93,144 +137,63 @@ mjx-container{font-size:100%}
     <div id="conteudo"></div>
   </main>
 </div>
+<button id="fazerLacuna" class="btn forte">Fazer lacuna</button>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ROTULO = {nucleo:"Núcleo", aprof:"Aprofundamento", fora:"Fora", mover:"Mover"};
-let CAPS = [], INV = {}, QUESTOES = [], db = null;
-let decisoes = {}, pedidos = [], aprovacoes = {};
-let aba = "inventario", capAtual = 0;
+const TIPO = {alternativas:"Alternativas", vf:"V ou F", afirmativas:"Afirmativas", lacunas:"Lacunas"};
+const SECAO = {resolvido:"Resolvido", proposto:"Proposto", vestibular:"Vestibular"};
+const ROMANO = ["I","II","III","IV","V","VI"];
+let CAPS = [], INV = {}, QUESTOES = [], TEORIA = {}, db = null;
+let decisoes = {}, pedidos = [], aprovacoes = {}, statusQ = {}, lacunas = {}, lacunasNovas = [];
+let aba = "inventario", capAtual = 0, filtroArq = "", filtroStatus = "", modoTeoria = "livro", editandoLac = false;
 const salvando = new Set();
+const estado = t => { $("estado").textContent = t; };
+const tituloCurto = t => t.replace(/\s*\(.*\)$/, "");
 
-function estado(t){ $("estado").textContent = t; }
-function rotuloSug(s){
-  if (s.startsWith("mover:")){ const d = s.slice(6); return d === "apendice" ? "Mover para o apêndice" : "Mover para o cap. " + d; }
-  return ROTULO[s];
-}
-
-/* ---------- índice ---------- */
-function montarIndice(){
-  let html = "", assunto = "";
-  for (const c of CAPS){
-    if (c.assunto !== assunto){ assunto = c.assunto; html += `<h3>${esc(assunto)}</h3>`; }
-    const temInv = INV[c.n] ? (aprovacoes["c" + c.n] ? "aprovado" : "inventário") : "";
-    html += `<button data-cap="${c.n}" class="${c.perfil === "nacional" ? "nacional" : ""}" aria-current="${c.n === capAtual}"><span class="n">${c.n}</span><span class="t">${esc(c.titulo.replace(/\s*\(.*\)$/, ""))}</span><span class="marca">${temInv}</span></button>`;
+/* ---------- texto com equações e lacunas ---------- */
+function partirLacunas(s){   // separa \lacuna{...} respeitando chaves internas
+  const out = []; let i = 0, k;
+  while ((k = s.indexOf("\\lacuna{", i)) >= 0){
+    out.push({t: s.slice(i, k)}); let p = k + 8, prof = 1;
+    while (p < s.length && prof){ if (s[p] === "{") prof++; else if (s[p] === "}") prof--; p++; }
+    out.push({t: s.slice(k + 8, p - 1), lac: true}); i = p;
   }
-  $("indice").innerHTML = html;
-  $("escolhaCap").innerHTML = CAPS.map(c => `<option value="${c.n}" ${c.n === capAtual ? "selected" : ""}>${c.n}. ${esc(c.titulo)}</option>`).join("");
+  out.push({t: s.slice(i)}); return out;
 }
-
-/* ---------- inventário ---------- */
-function chave(a){ return "c" + capAtual + "-" + a.id; }
-function desenharInventario(){
-  const c = CAPS.find(x => x.n === capAtual), inv = INV[capAtual];
-  let html = `<div class="topo"><h2>${c.n}. ${esc(c.titulo)}</h2><p>${esc(c.assunto)} · perfil ${esc(c.perfil)}</p></div>`;
-  if (!inv){ $("conteudo").innerHTML = html + `<div class="vazio">O inventário deste capítulo ainda não foi feito.</div>`; return; }
-  const arqs = inv.arquetipos;
-  const decididos = arqs.filter(a => decisoes[chave(a)]).length;
-  const cont = {nucleo:0, aprof:0, fora:0, mover:0};
-  for (const a of arqs){ const d = decisoes[chave(a)]; if (d) cont[d.estado]++; }
-  const aprovado = aprovacoes["c" + capAtual];
-  html += `<p>${Object.values(inv.fontes_lidas).map(esc).join("<br>")}</p>
-  <div class="resumo"><span><b>${decididos}</b> de ${arqs.length} decididos</span>
-    <span>Núcleo <b>${cont.nucleo}</b></span><span>Aprofundamento <b>${cont.aprof}</b></span><span>Fora <b>${cont.fora}</b></span><span>Mover <b>${cont.mover}</b></span>
-    <span class="acao">${aprovado ? `<span class="etq">Inventário aprovado</span> <button class="btn" data-acao="desaprovar">Reabrir</button>`
-      : `<button class="btn" data-acao="aceitar-sugestoes" ${decididos === arqs.length || !db ? "disabled" : ""}>Aceitar as sugestões restantes</button> <button class="btn forte" data-acao="aprovar" ${decididos < arqs.length || !db ? "disabled" : ""}>Aprovar inventário</button>`}</span></div>`;
-  for (const s of inv.secoes){
-    html += `<h3 class="secao">${esc(s.titulo)}</h3>`;
-    for (const a of arqs.filter(x => x.secao === s.id)) html += cartao(a);
+function mat(s){   // texto puro com $...$ e $$...$$ -> HTML com marcadores de equação
+  return s.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/).map(p => {
+    if (p.startsWith("$$")) return `<span class="m d" data-tex="${esc(p.slice(2, -2))}"></span>`;
+    if (p.length > 2 && p.startsWith("$") && p.endsWith("$")) return `<span class="m" data-tex="${esc(p.slice(1, -1))}"></span>`;
+    return esc(p).replace(/\n/g, "<br>");
+  }).join("");
+}
+function rico(s){ return String(s ?? "").trim().split(/\n\s*\n/).map(par => `<p>${mat(par)}</p>`).join(""); }
+function ricoLacunas(s, bloco){
+  let n = 0;
+  const extras = lacunasNovas.filter(l => l.bloco === bloco);
+  let partes = partirLacunas(s);
+  for (const l of extras){   // lacunas criadas por seleção: primeira ocorrência num trecho sem equação
+    const nova = []; let feito = false;
+    for (const p of partes){
+      const k = !feito && !p.lac ? p.t.indexOf(l.texto) : -1;
+      if (k < 0){ nova.push(p); continue; }
+      nova.push({t: p.t.slice(0, k)}, {t: l.texto, lac: true, nova: l.id}, {t: p.t.slice(k + l.texto.length)}); feito = true;
+    }
+    partes = nova;
   }
-  $("conteudo").innerHTML = html;
-  tipografar($("conteudo"));
-}
-function cartao(a){
-  const d = decisoes[chave(a)], sugBase = a.sugestao.split(":")[0];
-  const est = d ? d.estado : null;
-  const destino = d && d.destino ? d.destino : (a.sugestao.startsWith("mover:") ? a.sugestao.slice(6) : "");
-  const meus = pedidos.filter(p => p.alvo === chave(a) && p.status !== "feito");
-  const botoes = ["nucleo","aprof","fora","mover"].map(k =>
-    `<button data-acao="decidir" data-arq="${a.id}" data-estado="${k}" aria-pressed="${est === k}" class="${sugBase === k ? "sugerido" : ""}">${ROTULO[k]}</button>`).join("");
-  const opcoes = `<option value="apendice" ${destino === "apendice" ? "selected" : ""}>Apêndice</option>` + CAPS.filter(c => c.n !== capAtual).map(c => `<option value="${c.n}" ${String(c.n) === destino ? "selected" : ""}>Cap. ${c.n}: ${esc(c.titulo.replace(/\s*\(.*\)$/, ""))}</option>`).join("");
-  return `<article class="item ${est ? "decidido" : ""} ${est === "fora" ? "fora" : ""}" id="arq-${a.id}">
-    <h4>${esc(a.titulo)}</h4>
-    <p class="desc tex">${esc(a.descricao)}</p>
-    <ul class="fontes">${a.fontes.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-    <p class="sug">Sugestão: <b>${esc(rotuloSug(a.sugestao))}</b>${a.nota ? " · " + esc(a.nota) : ""}</p>
-    <div class="decisao">${botoes}${est === "mover" ? `<select data-acao="destino" data-arq="${a.id}" aria-label="Destino">${opcoes}</select>` : ""}</div>
-    <details class="pedido" ${meus.length ? "open" : ""}><summary>Pedido para o Claude${meus.length ? ` (${meus.length} aberto${meus.length > 1 ? "s" : ""})` : ""}</summary>
-      ${meus.map(p => `<p class="ok">• ${esc(p.texto)}</p>`).join("")}
-      <textarea data-pedido="${a.id}" placeholder="Ex.: troque o contexto por um do cotidiano de Caxias; quero uma figura da balança."></textarea>
-      <div class="linha"><button class="btn" data-acao="pedir" data-arq="${a.id}" ${db ? "" : "disabled"}>Enviar pedido</button></div>
-    </details>
-  </article>`;
+  return partes.map(p => {
+    if (!p.lac) return mat(p.t);
+    const id = p.nova ? "n:" + p.nova : "c" + capAtual + "-" + bloco + ":" + (n++);
+    const off = lacunas[id] && lacunas[id].ativo === false;
+    return `<span class="lac ${off ? "off" : ""}" data-lac="${esc(id)}">${mat(p.t)}</span>`;
+  }).join("");
 }
 
-/* ---------- questões e pedidos ---------- */
-function desenharQuestoes(){
-  const c = CAPS.find(x => x.n === capAtual), qs = QUESTOES.filter(q => q.capitulo === capAtual);
-  $("conteudo").innerHTML = `<div class="topo"><h2>${c.n}. ${esc(c.titulo)}</h2><p>Questões do banco neste capítulo</p></div>` +
-    (qs.length ? qs.map(q => `<article class="item"><h4>${esc(q.id)}</h4><div class="desc tex">${esc(q.enunciado)}</div></article>`).join("")
-      : `<div class="vazio">Nenhuma questão neste capítulo ainda. Elas entram depois que o inventário for aprovado.</div>`);
-  tipografar($("conteudo"));
-}
-function desenharPedidos(){
-  const abertos = pedidos.filter(p => p.status !== "feito"), feitos = pedidos.filter(p => p.status === "feito");
-  const linha = p => `<article class="item"><div class="meta">${esc(p.alvo)} · ${esc(new Date(p.em).toLocaleString("pt-BR"))}${p.status === "feito" ? " · feito" : ""}</div><div>${esc(p.texto)}</div>${p.resposta ? `<div class="meta">Claude: ${esc(p.resposta)}</div>` : ""}</article>`;
-  $("conteudo").innerHTML = `<div class="topo"><h2>Pedidos</h2><p>O que você pediu e ainda não foi feito aparece primeiro. Eu leio esta lista no começo de cada sessão.</p></div>
-    <div class="lista-pedidos">${abertos.length ? abertos.map(linha).join("") : `<div class="vazio">Nenhum pedido aberto.</div>`}
-    ${feitos.length ? `<h3 class="secao">Feitos</h3>` + feitos.map(linha).join("") : ""}</div>`;
-}
-function desenhar(){
-  document.querySelectorAll("nav.abas button").forEach(b => b.setAttribute("aria-selected", b.dataset.aba === aba));
-  $("indice").style.visibility = aba === "pedidos" ? "hidden" : "";
-  $("escolhaCap").style.display = aba === "pedidos" ? "none" : "";
-  montarIndice();
-  if (aba === "inventario") desenharInventario(); else if (aba === "questoes") desenharQuestoes(); else desenharPedidos();
-}
-
-/* ---------- gravação ---------- */
-async function gravar(caminho, corpo){
-  if (!db) return;
-  salvando.add(caminho); estado("Salvando…");
-  try { await db.doc(caminho).set(corpo); estado("Salvo"); }
-  catch(e){ estado(e && e.code === "quota_exceeded" ? "Banco cheio: não salvou" : "Não salvou; tente de novo"); }
-  finally { salvando.delete(caminho); }
-}
-document.addEventListener("click", async e => {
-  const t = e.target.closest("[data-acao],[data-cap],[data-aba]"); if (!t) return;
-  if (t.dataset.aba){ aba = t.dataset.aba; desenhar(); return; }
-  if (t.dataset.cap){ capAtual = +t.dataset.cap; desenhar(); window.scrollTo(0,0); return; }
-  const inv = INV[capAtual], acao = t.dataset.acao;
-  if (acao === "decidir"){
-    const a = inv.arquetipos.find(x => x.id === t.dataset.arq), est = t.dataset.estado, k = chave(a);
-    const destino = est === "mover" ? (a.sugestao.startsWith("mover:") ? a.sugestao.slice(6) : "apendice") : null;
-    decisoes[k] = {cap: capAtual, arq: a.id, estado: est, destino, em: Date.now()};
-    desenhar(); await gravar("decisoes/" + k, decisoes[k]);
-  } else if (acao === "aceitar-sugestoes"){
-    const novos = inv.arquetipos.filter(a => !decisoes[chave(a)]);
-    for (const a of novos){ const [est, dest] = a.sugestao.split(":"); decisoes[chave(a)] = {cap: capAtual, arq: a.id, estado: est, destino: dest || null, em: Date.now()}; }
-    desenhar(); for (const a of novos) await gravar("decisoes/" + chave(a), decisoes[chave(a)]);
-  } else if (acao === "aprovar" || acao === "desaprovar"){
-    aprovacoes["c" + capAtual] = acao === "aprovar" ? {em: Date.now()} : null;
-    desenhar(); await gravar("capitulos/c" + capAtual, {inventarioAprovado: acao === "aprovar", em: Date.now()});
-  } else if (acao === "pedir"){
-    const ta = document.querySelector(`textarea[data-pedido="${t.dataset.arq}"]`), texto = ta.value.trim(); if (!texto) return;
-    const p = {alvo: "c" + capAtual + "-" + t.dataset.arq, texto, em: Date.now(), status: "aberto"};
-    ta.value = ""; estado("Enviando…");
-    try { await db.collection("pedidos").add(p); estado("Pedido enviado"); } catch(_){ estado("Não enviou; tente de novo"); ta.value = texto; }
-  }
-});
-document.addEventListener("change", async e => {
-  if (e.target.id === "escolhaCap"){ capAtual = +e.target.value; desenhar(); return; }
-  if (e.target.dataset.acao === "destino"){
-    const k = "c" + capAtual + "-" + e.target.dataset.arq; if (!decisoes[k]) return;
-    decisoes[k] = {...decisoes[k], destino: e.target.value, em: Date.now()}; await gravar("decisoes/" + k, decisoes[k]);
-  }
-});
-
-/* ---------- equações (MathJax 4 + Erewhon, só quando houver $...$) ---------- */
-let mj = null;
+/* ---------- MathJax 4 + Erewhon, carregado só quando há equação ---------- */
+let mj = null, filaMj = Promise.resolve();
 function carregarMathJax(){
   if (mj) return mj;
   mj = new Promise((ok, falha) => {
@@ -257,38 +220,256 @@ function aplicarErewhon(font){
   font.defineDelimiters = ds => { for (const k of Object.keys(ds)) if (delims[k]) ds[k] = delims[k]; defDelims(ds); };
   defDelims(delims);
 }
-let filaMj = Promise.resolve();
 function tipografar(raiz){
-  const alvos = [...raiz.querySelectorAll(".tex")].filter(el => el.textContent.includes("$"));
+  const alvos = [...raiz.querySelectorAll(".m:not([data-ok])")].filter(el => el.offsetParent !== null || el.closest("details[open]") || !el.closest("details"));
   if (!alvos.length) return;
+  alvos.forEach(el => el.dataset.ok = "1");
   carregarMathJax().then(() => {
     for (const el of alvos){
-      const partes = el.textContent.split(/(\$[^$]+\$)/); el.textContent = "";
-      for (const p of partes){
-        if (p.startsWith("$") && p.endsWith("$") && p.length > 2){
-          const s = document.createElement("span"); el.appendChild(s);
-          filaMj = filaMj.then(() => MathJax.tex2svgPromise(p.slice(1, -1), {display:false})).then(n => s.replaceChildren(n), () => { s.textContent = p; });
-        } else el.appendChild(document.createTextNode(p));
-      }
+      filaMj = filaMj.then(() => MathJax.tex2svgPromise(el.dataset.tex, {display: el.classList.contains("d")}))
+        .then(n => el.replaceChildren(n), () => { el.textContent = el.dataset.tex; el.style.color = "var(--acento)"; });
     }
   }, () => estado("Equações indisponíveis (não carregou o MathJax)"));
 }
+const observador = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting){ tipografar(e.target); observador.unobserve(e.target); } }, {rootMargin: "800px"});
+function tipografarAoAparecer(){ document.querySelectorAll("#conteudo .item, #conteudo .folha").forEach(el => observador.observe(el)); }
+
+/* ---------- índice ---------- */
+function montarIndice(){
+  let html = "", assunto = "";
+  for (const c of CAPS){
+    if (c.assunto !== assunto){ assunto = c.assunto; html += `<h3>${esc(assunto)}</h3>`; }
+    const nq = QUESTOES.filter(q => q.capitulo === c.n).length;
+    const marca = aba === "questoes" ? (nq ? nq + " q." : "") : aba === "teoria" ? (TEORIA[c.n] ? "teoria" : "") : INV[c.n] ? (aprovacoes["c" + c.n] ? "aprovado" : "inventário") : "";
+    html += `<button data-cap="${c.n}" class="${c.perfil === "nacional" ? "nacional" : ""}" aria-current="${c.n === capAtual}"><span class="n">${c.n}</span><span class="t">${esc(tituloCurto(c.titulo))}</span><span class="marca">${marca}</span></button>`;
+  }
+  $("indice").innerHTML = html;
+  $("escolhaCap").innerHTML = CAPS.map(c => `<option value="${c.n}" ${c.n === capAtual ? "selected" : ""}>${c.n}. ${esc(c.titulo)}</option>`).join("");
+}
+function topo(sub){ const c = CAPS.find(x => x.n === capAtual); return `<div class="topo"><h2>${c.n}. ${esc(c.titulo)}</h2><p>${esc(sub || (c.assunto + " · perfil " + c.perfil))}</p></div>`; }
+
+/* ---------- inventário ---------- */
+function chave(a){ return "c" + capAtual + "-" + a.id; }
+function rotuloSug(s){ if (s.startsWith("mover:")){ const d = s.slice(6); return d === "apendice" ? "Mover para o apêndice" : "Mover para o cap. " + d; } return ROTULO[s]; }
+function desenharInventario(){
+  const inv = INV[capAtual];
+  let html = topo();
+  if (!inv){ $("conteudo").innerHTML = html + `<div class="vazio">O inventário deste capítulo ainda não foi feito.</div>`; return; }
+  const arqs = inv.arquetipos, decididos = arqs.filter(a => decisoes[chave(a)]).length;
+  const cont = {nucleo:0, aprof:0, fora:0, mover:0};
+  for (const a of arqs){ const d = decisoes[chave(a)]; if (d) cont[d.estado]++; }
+  const aprovado = aprovacoes["c" + capAtual];
+  html += `<p>${Object.values(inv.fontes_lidas).map(esc).join("<br>")}</p>
+  <div class="resumo"><span><b>${decididos}</b> de ${arqs.length} decididos</span>
+    <span>Núcleo <b>${cont.nucleo}</b></span><span>Aprofundamento <b>${cont.aprof}</b></span><span>Fora <b>${cont.fora}</b></span><span>Mover <b>${cont.mover}</b></span>
+    <span class="acao">${aprovado ? `<span class="chip alerta">Inventário aprovado</span> <button class="btn" data-acao="desaprovar">Reabrir</button>`
+      : `<button class="btn" data-acao="aceitar-sugestoes" ${decididos === arqs.length || !db ? "disabled" : ""}>Aceitar as sugestões restantes</button> <button class="btn forte" data-acao="aprovar" ${decididos < arqs.length || !db ? "disabled" : ""}>Aprovar inventário</button>`}</span></div>`;
+  for (const s of inv.secoes){
+    const doS = arqs.filter(x => x.secao === s.id); if (!doS.length) continue;
+    html += `<h3 class="secao">${esc(s.titulo)}</h3>` + doS.map(cartaoArq).join("");
+  }
+  $("conteudo").innerHTML = html;
+}
+function cartaoArq(a){
+  const d = decisoes[chave(a)], sugBase = a.sugestao.split(":")[0], est = d ? d.estado : null;
+  const destino = d && d.destino ? d.destino : (a.sugestao.startsWith("mover:") ? a.sugestao.slice(6) : "");
+  const nq = QUESTOES.filter(q => q.capitulo === capAtual && q.arquetipo === a.id).length;
+  const botoes = ["nucleo","aprof","fora","mover"].map(k => `<button data-acao="decidir" data-arq="${a.id}" data-estado="${k}" aria-pressed="${est === k}" class="${sugBase === k ? "sugerido" : ""}">${ROTULO[k]}</button>`).join("");
+  const opcoes = `<option value="apendice" ${destino === "apendice" ? "selected" : ""}>Apêndice</option>` + CAPS.filter(c => c.n !== capAtual).map(c => `<option value="${c.n}" ${String(c.n) === destino ? "selected" : ""}>Cap. ${c.n}: ${esc(tituloCurto(c.titulo))}</option>`).join("");
+  return `<article class="item ${est ? "decidido" : ""} ${est === "fora" ? "fora" : ""}" id="arq-${a.id}">
+    <h4>${esc(a.titulo)}</h4>
+    <div class="desc">${mat(a.descricao)}</div>
+    <ul class="fontes">${a.fontes.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+    ${nq ? `<p class="sug"><button class="btn" data-acao="ver-questoes" data-arq="${a.id}">Ver ${nq} questã${nq > 1 ? "ões" : "o"} no banco</button></p>` : (a.no_banco ? `<p class="sug">Nenhuma questão no banco ainda.</p>` : "")}
+    <p class="sug">Sugestão: <b>${esc(rotuloSug(a.sugestao))}</b>${a.nota ? " · " + mat(a.nota) : ""}</p>
+    <div class="decisao">${botoes}${est === "mover" ? `<select data-acao="destino" data-arq="${a.id}" aria-label="Destino">${opcoes}</select>` : ""}</div>
+    ${blocoPedido("c" + capAtual + "-" + a.id, "Ex.: troque o contexto por um do cotidiano; quero uma figura da balança.")}
+  </article>`;
+}
+function blocoPedido(alvo, dica){
+  const meus = pedidos.filter(p => p.alvo === alvo && p.status !== "feito");
+  return `<details class="pedido" ${meus.length ? "open" : ""}><summary>Pedido para o Claude${meus.length ? ` (${meus.length} aberto${meus.length > 1 ? "s" : ""})` : ""}</summary>
+    ${meus.map(p => `<p class="ok">• ${esc(p.texto)}</p>`).join("")}
+    <textarea data-pedido="${esc(alvo)}" placeholder="${esc(dica)}"></textarea>
+    <div class="linha"><button class="btn" data-acao="pedir" data-alvo="${esc(alvo)}" ${db ? "" : "disabled"}>Enviar pedido</button></div></details>`;
+}
+
+/* ---------- questões ---------- */
+function statusDe(q){ return (statusQ[q.id] && statusQ[q.id].status) || q.status; }
+function cartaoQuestao(q, opcoes = {}){
+  const st = statusDe(q), certa = "ABCDE".indexOf(q.gabarito);
+  const itens = q.itens ? `<ul class="itens">${q.itens.map((it, i) => `<li><span class="l">${q.tipo === "vf" ? "(&nbsp;&nbsp;&nbsp;)" : ROMANO[i] + "."}</span><span>${mat(it.texto)}</span></li>`).join("")}</ul>` : "";
+  const alts = `<ol class="alts">${q.alternativas.map((a, i) => `<li data-i="${i}"><span class="l">${"ABCDE"[i]})</span><span>${mat(a.texto)}</span></li>`).join("")}</ol>`;
+  const altsRes = `<ol class="alts">${q.alternativas.map((a, i) => `<li class="${i === certa ? "certa" : ""}"><span class="l">${"ABCDE"[i]})</span><span>${mat(a.texto)}${i === certa ? " ✓" : ""}</span>${a.comentario ? `<span class="com">${mat(a.comentario)}</span>` : ""}</li>`).join("")}</ol>`;
+  const fig = q.figura ? `<figure><img class="dark-inv" src="data/figs/${esc(q.figura)}.svg" alt="${esc(q.figura_desc || "Figura da questão")}" loading="lazy"></figure>` : "";
+  const enun = (q.fonte_impressa && !q.enunciado.trim().startsWith("(") ? `(${esc(q.fonte_impressa)}) ` : "");
+  const resolucao = `<div class="gab">Gabarito: ${esc(q.gabarito)}${q.itens && q.tipo === "vf" ? " (" + q.itens.map(i => i.valor).join(" – ") + ")" : ""}</div><div class="fisica">${altsRes}</div><div class="fisica">${rico(q.resolucao)}</div>${q.atencao ? `<div class="caixa-atencao fisica"><b>Atenção</b>${mat(q.atencao)}</div>` : ""}`;
+  if (opcoes.resolvido) return `<div class="resolvido fisica"><b>Exercício resolvido</b>${enun}${rico(q.enunciado)}${fig}${itens}${alts}<div class="resolucao-resolvido" style="margin-top:10px">${rico(q.resolucao)}</div></div>`;
+  const arq = (INV[q.capitulo]?.arquetipos || []).find(a => a.id === q.arquetipo);
+  return `<article class="item q" id="q-${esc(q.id)}">
+    <div class="meta"><span class="chip">${esc(q.id)}</span><span class="chip">${esc(TIPO[q.tipo])}</span><span class="chip">${esc(SECAO[q.secao])}</span>${q.trilha === "aprofundamento" ? `<span class="chip">Aprofundamento</span>` : ""}<span class="chip ${st === "aprovado" ? "ok" : st === "revisar" ? "alerta" : ""}">${st === "aprovado" ? "Aprovada" : st === "revisar" ? "Revisar" : "Rascunho"}</span>${arq ? `<span>${esc(arq.titulo)}</span>` : ""}</div>
+    <div class="fisica">${enun ? `<p>${enun}</p>` : ""}${rico(q.enunciado)}</div>${fig}<div class="fisica">${itens}${alts}</div>
+    <details class="res" data-q="${esc(q.id)}"><summary>Gabarito e resolução</summary><div>${resolucao}</div></details>
+    <p class="meta" style="margin-top:10px">${esc(q.origem)}${q.historico ? " · " + esc(q.historico) : ""}</p>
+    <div class="acoes"><button data-acao="status" data-q="${esc(q.id)}" data-st="aprovado" aria-pressed="${st === "aprovado"}">Aprovar</button><button data-acao="status" data-q="${esc(q.id)}" data-st="revisar" aria-pressed="${st === "revisar"}">Revisar</button></div>
+    ${blocoPedido(q.id, "Ex.: troque os números; a alternativa C está estranha; quero esta como resolvido.")}
+  </article>`;
+}
+function desenharQuestoes(){
+  const inv = INV[capAtual], qs = QUESTOES.filter(q => q.capitulo === capAtual);
+  let html = topo("Questões do banco neste capítulo");
+  if (!qs.length){ $("conteudo").innerHTML = html + `<div class="vazio">Nenhuma questão neste capítulo ainda. Elas entram depois que o inventário for aprovado.</div>`; return; }
+  const cont = {aprovado:0, revisar:0, rascunho:0}; qs.forEach(q => cont[statusDe(q)]++);
+  const arqs = inv ? inv.arquetipos : [];
+  html += `<div class="resumo"><span><b>${qs.length}</b> questões</span><span>Aprovadas <b>${cont.aprovado}</b></span><span>Revisar <b>${cont.revisar}</b></span><span>Rascunho <b>${cont.rascunho}</b></span>
+    <span class="acao"><select class="filtro" id="filtroArq" aria-label="Tipo de problema"><option value="">Todos os tipos de problema</option>${arqs.filter(a => qs.some(q => q.arquetipo === a.id)).map(a => `<option value="${a.id}" ${filtroArq === a.id ? "selected" : ""}>${esc(a.titulo)}</option>`).join("")}</select>
+    <select class="filtro" id="filtroStatus" aria-label="Situação"><option value="">Todas</option><option value="rascunho" ${filtroStatus === "rascunho" ? "selected" : ""}>Rascunhos</option><option value="revisar" ${filtroStatus === "revisar" ? "selected" : ""}>Para revisar</option><option value="aprovado" ${filtroStatus === "aprovado" ? "selected" : ""}>Aprovadas</option></select></span></div>`;
+  const ordem = arqs.map(a => a.id);
+  const visiveis = qs.filter(q => (!filtroArq || q.arquetipo === filtroArq) && (!filtroStatus || statusDe(q) === filtroStatus))
+    .sort((a, b) => (ordem.indexOf(a.arquetipo) - ordem.indexOf(b.arquetipo)) || (a.status === "rascunho" ? -1 : 0) - (b.status === "rascunho" ? -1 : 0) || a.id.localeCompare(b.id));
+  let arqAtual = null;
+  for (const q of visiveis){
+    if (q.arquetipo !== arqAtual){ arqAtual = q.arquetipo; const a = arqs.find(x => x.id === arqAtual); html += `<h3 class="secao">${esc(a ? a.titulo : arqAtual)}</h3>`; }
+    html += cartaoQuestao(q);
+  }
+  if (!visiveis.length) html += `<div class="vazio">Nenhuma questão com esse filtro.</div>`;
+  $("conteudo").innerHTML = html;
+  tipografarAoAparecer();
+}
+
+/* ---------- teoria ---------- */
+function desenharTeoria(){
+  const t = TEORIA[capAtual];
+  let html = topo("Texto do livro e caderno de aula");
+  if (!t){ $("conteudo").innerHTML = html + `<div class="vazio">A teoria deste capítulo ainda não foi escrita.</div>`; return; }
+  html += `<div class="resumo"><span class="seg" role="group" aria-label="Versão"><button data-acao="modo" data-modo="livro" aria-pressed="${modoTeoria === "livro"}">Livro</button><button data-acao="modo" data-modo="caderno" aria-pressed="${modoTeoria === "caderno"}">Caderno de aula</button></span>
+    <span class="acao"><button class="btn ${editandoLac ? "forte" : ""}" data-acao="editar-lacunas" ${db ? "" : "disabled"}>${editandoLac ? "Terminar lacunas" : "Editar lacunas"}</button></span></div>
+    ${editandoLac ? `<p class="sug">Clique numa lacuna para ligar ou desligar. Para criar uma nova, selecione um trecho de texto (sem equação) e toque em "Fazer lacuna".</p>` : ""}
+    ${t.nota ? `<p class="sug">${esc(t.nota)}</p>` : ""}`;
+  let nsec = 0, corpo = "";
+  for (const b of t.blocos){
+    if (b.tipo === "secao") corpo += `<h3>${capAtual}.${++nsec} ${esc(b.texto)}</h3>`;
+    else if (b.tipo === "paragrafo") corpo += `<p data-bloco="${b.id}">${ricoLacunas(b.texto, b.id)}</p>`;
+    else if (b.tipo === "equacao"){
+      const id = "c" + capAtual + "-" + b.id + ":eq", off = lacunas[id] && lacunas[id].ativo === false;
+      corpo += `<div class="eq ${b.destaque ? "destaque" : ""} ${b.lacuna ? "lac" + (off ? " off" : "") : ""}" ${b.lacuna ? `data-lac="${id}"` : ""}><span class="corpo"><span class="m d" data-tex="${esc(b.tex)}"></span></span><span class="num">(${esc(b.numero)})</span></div>`;
+    }
+    else if (b.tipo === "atencao") corpo += `<div class="caixa-atencao" data-bloco="${b.id}"><b>Atenção</b>${ricoLacunas(b.texto, b.id)}</div>`;
+    else if (b.tipo === "questao"){ const q = QUESTOES.find(x => x.id === b.questao); if (q) corpo += cartaoQuestao(q, {resolvido: true}); }
+  }
+  html += `<div class="folha fisica ${modoTeoria === "caderno" ? "caderno" : ""} ${editandoLac ? "editando" : ""}">${corpo}</div>` + blocoPedido("teoria-c" + capAtual, "Ex.: o parágrafo sobre o sinal da velocidade ficou longo; quero uma figura da trajetória orientada.");
+  $("conteudo").innerHTML = html;
+  tipografar($("conteudo"));
+}
+
+/* ---------- pedidos ---------- */
+function desenharPedidos(){
+  const abertos = pedidos.filter(p => p.status !== "feito"), feitos = pedidos.filter(p => p.status === "feito");
+  const linha = p => `<article class="item"><div class="meta">${esc(p.alvo)} · ${esc(new Date(p.em).toLocaleString("pt-BR"))}${p.status === "feito" ? " · feito" : ""}</div><div>${esc(p.texto)}</div>${p.resposta ? `<div class="meta" style="margin-top:6px">Claude: ${esc(p.resposta)}</div>` : ""}</article>`;
+  $("conteudo").innerHTML = `<div class="topo"><h2>Pedidos</h2><p>O que você pediu e ainda não foi feito aparece primeiro. Eu leio esta lista no começo de cada sessão.</p></div>
+    ${abertos.length ? abertos.map(linha).join("") : `<div class="vazio">Nenhum pedido aberto.</div>`}
+    ${feitos.length ? `<h3 class="secao">Feitos</h3>` + feitos.map(linha).join("") : ""}`;
+}
+function desenhar(){
+  if (document.activeElement && document.activeElement.matches("textarea") && document.activeElement.value) return;
+  const y = window.scrollY;
+  document.querySelectorAll("nav.abas button").forEach(b => b.setAttribute("aria-selected", b.dataset.aba === aba));
+  $("indice").style.visibility = aba === "pedidos" ? "hidden" : "";
+  $("escolhaCap").style.display = aba === "pedidos" ? "none" : "";
+  montarIndice();
+  ({inventario: desenharInventario, questoes: desenharQuestoes, teoria: desenharTeoria, pedidos: desenharPedidos})[aba]();
+  if (aba !== "questoes") tipografar($("conteudo"));
+  window.scrollTo(0, y);
+}
+
+/* ---------- gravação ---------- */
+async function gravar(caminho, corpo){
+  if (!db) return;
+  salvando.add(caminho); estado("Salvando…");
+  try { await db.doc(caminho).set(corpo); estado("Salvo"); }
+  catch(e){ estado(e && e.code === "quota_exceeded" ? "Banco cheio: não salvou" : "Não salvou; tente de novo"); }
+  finally { salvando.delete(caminho); }
+}
+document.addEventListener("click", async e => {
+  const lac = editandoLac && e.target.closest(".folha [data-lac]");
+  if (lac){ const id = lac.dataset.lac, ativo = !(lacunas[id] ? lacunas[id].ativo : true); lacunas[id] = {ativo, em: Date.now()}; desenhar(); await gravar("lacunas/" + id, {id, ativo, em: Date.now()}); return; }
+  const t = e.target.closest("[data-acao],[data-cap],[data-aba]"); if (!t) return;
+  if (t.dataset.aba){ aba = t.dataset.aba; desenhar(); window.scrollTo(0,0); return; }
+  if (t.dataset.cap){ capAtual = +t.dataset.cap; filtroArq = ""; desenhar(); window.scrollTo(0,0); return; }
+  const inv = INV[capAtual], acao = t.dataset.acao;
+  if (acao === "decidir"){
+    const a = inv.arquetipos.find(x => x.id === t.dataset.arq), est = t.dataset.estado, k = chave(a);
+    const destino = est === "mover" ? (a.sugestao.startsWith("mover:") ? a.sugestao.slice(6) : "apendice") : null;
+    decisoes[k] = {cap: capAtual, arq: a.id, estado: est, destino, em: Date.now()};
+    desenhar(); await gravar("decisoes/" + k, decisoes[k]);
+  } else if (acao === "aceitar-sugestoes"){
+    const novos = inv.arquetipos.filter(a => !decisoes[chave(a)]);
+    for (const a of novos){ const [est, dest] = a.sugestao.split(":"); decisoes[chave(a)] = {cap: capAtual, arq: a.id, estado: est, destino: dest || null, em: Date.now()}; }
+    desenhar(); for (const a of novos) await gravar("decisoes/" + chave(a), decisoes[chave(a)]);
+  } else if (acao === "aprovar" || acao === "desaprovar"){
+    aprovacoes["c" + capAtual] = acao === "aprovar" ? {em: Date.now()} : null;
+    desenhar(); await gravar("capitulos/c" + capAtual, {inventarioAprovado: acao === "aprovar", em: Date.now()});
+  } else if (acao === "ver-questoes"){ aba = "questoes"; filtroArq = t.dataset.arq; filtroStatus = ""; desenhar(); window.scrollTo(0,0); }
+  else if (acao === "status"){
+    const id = t.dataset.q, st = statusDe(QUESTOES.find(q => q.id === id)) === t.dataset.st ? "rascunho" : t.dataset.st;
+    statusQ[id] = {status: st, em: Date.now()}; desenhar(); await gravar("questoes/" + id, statusQ[id]);
+  } else if (acao === "modo"){ modoTeoria = t.dataset.modo; desenhar(); }
+  else if (acao === "editar-lacunas"){ editandoLac = !editandoLac; desenhar(); }
+  else if (acao === "pedir"){
+    const alvo = t.dataset.alvo, ta = [...document.querySelectorAll("textarea[data-pedido]")].find(x => x.dataset.pedido === alvo), texto = ta.value.trim(); if (!texto) return;
+    ta.value = ""; estado("Enviando…");
+    try { await db.collection("pedidos").add({alvo, texto, em: Date.now(), status: "aberto"}); estado("Pedido enviado"); } catch(_){ estado("Não enviou; tente de novo"); ta.value = texto; }
+  }
+});
+document.addEventListener("change", async e => {
+  if (e.target.id === "escolhaCap"){ capAtual = +e.target.value; filtroArq = ""; desenhar(); return; }
+  if (e.target.id === "filtroArq"){ filtroArq = e.target.value; desenhar(); return; }
+  if (e.target.id === "filtroStatus"){ filtroStatus = e.target.value; desenhar(); return; }
+  if (e.target.dataset.acao === "destino"){
+    const k = "c" + capAtual + "-" + e.target.dataset.arq; if (!decisoes[k]) return;
+    decisoes[k] = {...decisoes[k], destino: e.target.value, em: Date.now()}; await gravar("decisoes/" + k, decisoes[k]);
+  }
+});
+document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("details.res") && e.target.open) tipografar(e.target); }, true);
+/* lacuna nova por seleção de texto */
+document.addEventListener("selectionchange", () => {
+  const b = $("fazerLacuna"), s = window.getSelection();
+  if (!editandoLac || !s || s.isCollapsed){ b.style.display = "none"; return; }
+  const p = s.anchorNode && s.anchorNode.parentElement && s.anchorNode.parentElement.closest("[data-bloco]");
+  if (!p || !s.toString().trim()){ b.style.display = "none"; return; }
+  const r = s.getRangeAt(0).getBoundingClientRect();
+  b.style.display = "block"; b.style.left = Math.max(8, r.left) + "px"; b.style.top = (r.bottom + 8) + "px";
+});
+$("fazerLacuna").addEventListener("mousedown", e => e.preventDefault());
+$("fazerLacuna").addEventListener("click", async () => {
+  const s = window.getSelection(), texto = s.toString().trim(), p = s.anchorNode.parentElement.closest("[data-bloco]");
+  $("fazerLacuna").style.display = "none";
+  const bloco = (TEORIA[capAtual].blocos.find(b => b.id === p.dataset.bloco) || {});
+  if (!bloco.texto || !bloco.texto.includes(texto)){ estado("Selecione só texto, sem equação. Para equações, deixe um pedido."); return; }
+  const id = "c" + capAtual + "-" + bloco.id + "-" + Date.now().toString(36);
+  lacunasNovas.push({id, bloco: bloco.id, cap: capAtual, texto}); s.removeAllRanges(); desenhar();
+  await gravar("lacunasNovas/" + id, {id, bloco: bloco.id, cap: capAtual, texto, em: Date.now()});
+});
 
 /* ---------- partida ---------- */
 async function iniciar(){
   try {
-    [CAPS, INV, QUESTOES] = await Promise.all(["capitulos","inventario","questoes"].map(n => fetch("data/" + n + ".json").then(r => r.json())));
+    [CAPS, INV, QUESTOES, TEORIA] = await Promise.all(["capitulos","inventario","questoes","teoria"].map(n => fetch("data/" + n + ".json").then(r => r.json())));
   } catch(_){ estado("Não consegui ler os dados do banco"); return; }
+  if (location.hash === "#mu"){ capAtual = 2; aba = "questoes"; }
   desenhar();
   db = await (window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null)).catch(() => null);
-  if (!db){ estado("Sem gravação nesta visualização: as decisões não serão salvas"); desenhar(); return; }
+  if (!db){ estado("Sem gravação nesta visualização: nada será salvo"); desenhar(); return; }
   let carregou = false;
-  const relogio = setTimeout(() => { if (!carregou) estado("Ainda não consegui ler suas decisões salvas"); }, 10000);
-  const pronto = () => { if (!carregou){ carregou = true; clearTimeout(relogio); estado("Tudo salvo"); } };
-  db.collection("decisoes").onSnapshot(s => { if (salvando.size) return; decisoes = {}; for (const d of s.docs) decisoes[d.id] = d.data(); if (!s.metadata.fromCache) pronto(); if (aba === "inventario" && !document.activeElement?.matches("textarea")) desenhar(); }, () => estado("Perdi a conexão com o banco"));
-  db.collection("pedidos").onSnapshot(s => { pedidos = s.docs.map(d => d.data()).sort((a, b) => b.em - a.em); if (!document.activeElement?.matches("textarea")) desenhar(); }, () => {});
-  db.collection("capitulos").onSnapshot(s => { aprovacoes = {}; for (const d of s.docs){ const v = d.data(); if (v.inventarioAprovado) aprovacoes[d.id] = v; } if (!document.activeElement?.matches("textarea")) desenhar(); }, () => {});
-  desenhar();
+  const relogio = setTimeout(() => { if (!carregou) estado("Ainda não consegui ler o que você salvou"); }, 10000);
+  const pronto = s => { if (!carregou && !s.metadata.fromCache){ carregou = true; clearTimeout(relogio); estado("Tudo salvo"); } };
+  const ouvir = (col, f) => db.collection(col).onSnapshot(s => { if (salvando.size) return; f(s); pronto(s); desenhar(); }, () => estado("Perdi a conexão com o banco"));
+  ouvir("decisoes", s => { decisoes = {}; for (const d of s.docs) decisoes[d.id] = d.data(); });
+  ouvir("pedidos", s => { pedidos = s.docs.map(d => d.data()).sort((a, b) => b.em - a.em); });
+  ouvir("capitulos", s => { aprovacoes = {}; for (const d of s.docs){ const v = d.data(); if (v.inventarioAprovado) aprovacoes[d.id] = v; } });
+  ouvir("questoes", s => { statusQ = {}; for (const d of s.docs) statusQ[d.id] = d.data(); });
+  ouvir("lacunas", s => { lacunas = {}; for (const d of s.docs){ const v = d.data(); lacunas[v.id] = v; } });
+  ouvir("lacunasNovas", s => { lacunasNovas = s.docs.map(d => d.data()); });
 }
 iniciar();
 }

@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc032",
+ "capitulo": 2,
+ "arquetipo": "a09",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 32",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Dois pontos materiais, $A$ e $B$, percorrem a mesma trajetória, no mesmo sentido, em movimentos uniformes. $A$ parte no instante $t = 0$ com velocidade escalar de $8{,}0\\,\\text{m/s}$; $B$ parte do mesmo ponto $3{,}0\\,\\text{s}$ depois, com velocidade escalar de $12\\,\\text{m/s}$. Depois de quanto tempo, a partir da partida de $A$, eles se encontram?",
+ "alternativas": [
+  {
+   "texto": "$15\\,\\text{s}$",
+   "comentario": "$B$ tira $4{,}0\\,\\text{m}$ por segundo da vantagem de $24\\,\\text{m}$: leva $6{,}0\\,\\text{s}$, o que dá $t = 9{,}0\\,\\text{s}$."
+  },
+  {
+   "texto": "$7{,}2\\,\\text{s}$",
+   "comentario": "A equação de $B$ é $s_B = 12(t - 3{,}0)$: $8{,}0t = 12t - 36$, $t = 9{,}0\\,\\text{s}$."
+  },
+  {
+   "texto": "$6{,}0\\,\\text{s}$",
+   "comentario": "Esse é o tempo contado a partir da partida de $B$."
+  },
+  {
+   "texto": "$9{,}0\\,\\text{s}$",
+   "comentario": null
+  },
+  {
+   "texto": "$3{,}0\\,\\text{s}$",
+   "comentario": "Em $t = 3{,}0\\,\\text{s}$, $B$ está apenas partindo; $A$ já está $24\\,\\text{m}$ à frente."
+  }
+ ],
+ "gabarito": "D",
+ "resolucao": "Origem no ponto de partida comum, orientada no sentido do movimento, com $t = 0$ na partida de $A$. Para $A$, pela equação horária do movimento uniforme $s = s_0 + v\\cdot t$:\n\n$$s_A = 8{,}0t$$\n\n$B$ só começa a se mover em $t = 3{,}0\\,\\text{s}$. Assim, o tempo que $B$ está em movimento é $(t - 3{,}0)$:\n\n$$s_B = 12\\cdot(t - 3{,}0) = 12t - 36 \\qquad (t \\geq 3{,}0\\,\\text{s})$$\n\nEncontro ($s_A = s_B$):\n\n$$8{,}0t = 12t - 36$$\n\n$$36 = 12t - 8{,}0t$$\n\n$$4{,}0t = 36 \\;\\Rightarrow\\; t = \\frac{36}{4{,}0} = 9{,}0\\,\\text{s}$$\n\nEsse instante é contado a partir da partida de $A$ (corresponde a $6{,}0\\,\\text{s}$ após a partida de $B$). Conferindo: $s_A = 8{,}0\\cdot9{,}0 = 72\\,\\text{m}$ e $s_B = 12\\cdot6{,}0 = 72\\,\\text{m}$.\n\nResposta: $9{,}0\\,\\text{s}$.",
+ "atencao": null
+}

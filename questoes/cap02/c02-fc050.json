@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc050",
+ "capitulo": 2,
+ "arquetipo": "a15",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "aprofundamento",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 50",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Numa corrida, um atleta está $30\\,\\text{m}$ atrás do líder quando reage e passa a correr com velocidade constante de $7{,}6\\,\\text{m/s}$, ultrapassando o líder e vencendo a prova com $70\\,\\text{m}$ de vantagem. O líder manteve velocidade constante de $5{,}6\\,\\text{m/s}$. Admitindo trajetórias retilíneas e paralelas, o intervalo de tempo desde a reação até a chegada do vencedor foi de",
+ "alternativas": [
+  {
+   "texto": "$15\\,\\text{s}$.",
+   "comentario": "$30/2{,}0 = 15\\,\\text{s}$ é só o tempo para alcançar o líder. Depois, ele ainda abre $70\\,\\text{m}$ de vantagem."
+  },
+  {
+   "texto": "$13\\,\\text{s}$.",
+   "comentario": "Esse seria o tempo do vencedor para correr $100\\,\\text{m}$ com o líder parado."
+  },
+  {
+   "texto": "$50\\,\\text{s}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$7{,}5\\,\\text{s}$.",
+   "comentario": "A velocidade relativa é a diferença, $2{,}0\\,\\text{m/s}$, e não a soma."
+  },
+  {
+   "texto": "$35\\,\\text{s}$.",
+   "comentario": "$70/2{,}0 = 35\\,\\text{s}$ é só o tempo para abrir a vantagem. Falta o tempo para alcançar o líder."
+  }
+ ],
+ "gabarito": "C",
+ "resolucao": "Analisa-se o movimento do vencedor em relação ao líder. Os dois correm no mesmo sentido, então:\n\n$$|v_{\\text{rel}}| = |v_V| - |v_L|$$\n\n$$|v_{\\text{rel}}| = 7{,}6 - 5{,}6 = 2{,}0\\,\\text{m/s}$$\n\nEm relação ao líder, o vencedor precisa primeiro eliminar os $30\\,\\text{m}$ de atraso e depois abrir $70\\,\\text{m}$ de vantagem:\n\n$$\\Delta s_{\\text{rel}} = 30 + 70 = 100\\,\\text{m}$$\n\nMovimento relativo uniforme:\n\n$$\\Delta t = \\frac{\\Delta s_{\\text{rel}}}{v_{\\text{rel}}}$$\n\n$$\\Delta t = \\frac{100\\,\\text{m}}{2{,}0\\,\\text{m/s}} = 50\\,\\text{s}$$\n\nResposta: $50\\,\\text{s}$.",
+ "atencao": null
+}

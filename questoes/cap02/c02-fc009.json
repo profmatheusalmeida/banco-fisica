@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc009",
+ "capitulo": 2,
+ "arquetipo": "a07",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 9",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Dois móveis, $A$ e $B$, percorrem a mesma trajetória, e suas posições são medidas a partir da mesma origem. Suas equações horárias são $s_A = 20 + 70t$ e $s_B = 200 - 20t$, com $t$ em horas e $s$ em quilômetros. O instante e a posição do encontro são, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$1{,}8\\,\\text{h}$ e $146\\,\\text{km}$.",
+   "comentario": "No encontro, $90t = 180$, e não $100t = 180$."
+  },
+  {
+   "texto": "$2{,}0\\,\\text{h}$ e $160\\,\\text{km}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$3{,}6\\,\\text{h}$ e $272\\,\\text{km}$.",
+   "comentario": "No encontro, $20 + 70t = 200 - 20t$: $90t = 180$, $t = 2{,}0\\,\\text{h}$."
+  },
+  {
+   "texto": "$2{,}0\\,\\text{h}$ e $140\\,\\text{km}$.",
+   "comentario": "Substituindo $t = 2{,}0\\,\\text{h}$: $s_A = 20 + 140 = 160\\,\\text{km}$."
+  },
+  {
+   "texto": "$2{,}0\\,\\text{h}$ e $180\\,\\text{km}$.",
+   "comentario": "$180\\,\\text{km}$ é a distância inicial entre eles. A posição do encontro é $s_A(2{,}0) = 160\\,\\text{km}$."
+  }
+ ],
+ "gabarito": "B",
+ "resolucao": "Os dois móveis se encontram quando ocupam a mesma posição no mesmo instante:\n\n$$s_A = s_B$$\n\nSubstituindo as equações horárias:\n\n$$20 + 70t = 200 - 20t$$\n\nPassando os termos em $t$ para um lado e os números para o outro:\n\n$$70t + 20t = 200 - 20$$\n\n$$90t = 180 \\;\\Rightarrow\\; t = \\frac{180}{90} = 2{,}0\\,\\text{h}$$\n\nA posição do encontro sai de qualquer uma das equações nesse instante:\n\n$$s_A = 20 + 70\\cdot2{,}0 = 20 + 140 = 160\\,\\text{km}$$\n\nConferindo com $B$: $s_B = 200 - 20\\cdot2{,}0 = 200 - 40 = 160\\,\\text{km}$.\n\nResposta: $2{,}0\\,\\text{h}$ e $160\\,\\text{km}$.",
+ "atencao": null
+}

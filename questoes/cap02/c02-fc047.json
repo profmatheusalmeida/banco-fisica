@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc047",
+ "capitulo": 2,
+ "arquetipo": "a17",
+ "tipo": "alternativas",
+ "secao": "vestibular",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 47",
+ "fonte_impressa": "F. M. Triângulo Mineiro-MG",
+ "figura": "fc1-04-graf47",
+ "figura_desc": "Gráfico de posição, em metros, por tempo, em segundos, de 0 a 5,0 s: a reta A desce de 600 m a 400 m; a reta B sobe de 0 a 100 m.",
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "(F. M. Triângulo Mineiro-MG) Na figura, estão representados, num plano cartesiano, os gráficos posição $\\times$ tempo do movimento de dois carros, $A$ e $B$, que percorrem uma mesma reta. Se esses carros se mantiverem em movimento com as mesmas características, durante o tempo suficiente, eles deverão cruzar-se no instante e na posição respectivamente iguais a:",
+ "alternativas": [
+  {
+   "texto": "$10\\,\\text{s}$; $200\\,\\text{m}$",
+   "comentario": null
+  },
+  {
+   "texto": "$10\\,\\text{s}$; $300\\,\\text{m}$",
+   "comentario": "Com $t = 10\\,\\text{s}$: $s_B = 20\\cdot10 = 200\\,\\text{m}$."
+  },
+  {
+   "texto": "$20\\,\\text{s}$; $400\\,\\text{m}$",
+   "comentario": "$s_A = 600 - 40t$ e $s_B = 20t$: $60t = 600$, $t = 10\\,\\text{s}$."
+  },
+  {
+   "texto": "$25\\,\\text{s}$; $400\\,\\text{m}$",
+   "comentario": "$s_A = 600 - 40t$ e $s_B = 20t$: $t = 10\\,\\text{s}$."
+  },
+  {
+   "texto": "$20\\,\\text{s}$; $200\\,\\text{m}$",
+   "comentario": "Em $20\\,\\text{s}$, $B$ estaria em $400\\,\\text{m}$. O encontro é em $t = 10\\,\\text{s}$."
+  }
+ ],
+ "gabarito": "A",
+ "resolucao": "Leitura do gráfico: $A$ vai de $600\\,\\text{m}$ a $400\\,\\text{m}$ em $5{,}0\\,\\text{s}$; $B$ vai de $0$ a $100\\,\\text{m}$ em $5{,}0\\,\\text{s}$.\n\nVelocidade de cada carro (inclinação da reta):\n\n$$v = \\frac{\\Delta s}{\\Delta t}$$\n\n$$v_A = \\frac{400 - 600}{5{,}0} = \\frac{-200}{5{,}0} = -40\\,\\text{m/s} \\qquad v_B = \\frac{100 - 0}{5{,}0} = 20\\,\\text{m/s}$$\n\nEquações horárias do movimento uniforme, $s = s_0 + v\\cdot t$:\n\n$$s_A = 600 - 40t \\qquad s_B = 20t$$\n\nEncontro ($s_A = s_B$):\n\n$$600 - 40t = 20t$$\n\n$$600 = 60t \\;\\Rightarrow\\; t = \\frac{600}{60} = 10\\,\\text{s}$$\n\nPosição do encontro:\n\n$$s_B = 20\\cdot10 = 200\\,\\text{m}$$\n\nConferindo: $s_A = 600 - 40\\cdot10 = 200\\,\\text{m}$.\n\nResposta: $10\\,\\text{s}$; $200\\,\\text{m}$.",
+ "atencao": null
+}

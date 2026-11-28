@@ -1,0 +1,14 @@
+% Cap. 2 (MU) — UFRGS: rodovia de São Paulo (km 0) a Camaquã (km 1300), com as cidades intermediárias
+\begin{tikzpicture}[x=0.0095cm,y=1cm]
+\draw[princ] (0,0) -- (1300,0);
+% cidades acima da rodovia
+\foreach \k/\c/\h/\a in {0/São Paulo/0.45/south west, 640/Camboriú/0.45/south, 740/Garopaba/1.45/south, 910/Araranguá/0.45/south, 1300/Camaquã/0.45/south east}{
+  \draw[princ] (\k,-0.12) -- (\k,0.12); \draw[sec] (\k,0.14) -- (\k,\h);
+  \node[anchor=\a,align=center,inner sep=2pt] at (\k,\h) {\c\\[-1pt]km \k};}
+% cidades abaixo da rodovia
+\foreach \k/\c in {800/Laguna, 960/Torres}{
+  \draw[princ] (\k,-0.12) -- (\k,0.12); \draw[sec] (\k,-0.14) -- (\k,-0.45);
+  \node[anchor=north,align=center,inner sep=2pt] at (\k,-0.45) {\c\\[-1pt]km \k};}
+\draw[vetor] (20,-0.6) -- (200,-0.6) node[right=1pt] {$A$};
+\draw[vetor] (1280,-0.6) -- (1100,-0.6) node[left=1pt] {$B$};
+\end{tikzpicture}

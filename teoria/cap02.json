@@ -1,0 +1,68 @@
+{
+ "capitulo": 2,
+ "titulo": "Movimento uniforme",
+ "status": "rascunho",
+ "nota": "Piloto: só as duas primeiras seções, para testar o formato de teoria, lacunas e exercício resolvido.",
+ "blocos": [
+  {
+   "id": "b01",
+   "tipo": "secao",
+   "texto": "O que caracteriza o movimento uniforme"
+  },
+  {
+   "id": "b02",
+   "tipo": "paragrafo",
+   "texto": "Um movimento é uniforme quando a velocidade escalar do móvel é \\lacuna{constante e diferente de zero}. Nesse caso, a velocidade escalar média calculada em qualquer intervalo de tempo coincide com a velocidade escalar em cada instante, e o móvel sofre \\lacuna{deslocamentos escalares iguais em intervalos de tempo iguais}."
+  },
+  {
+   "id": "b03",
+   "tipo": "paragrafo",
+   "texto": "O sinal da velocidade indica o sentido do movimento em relação à orientação da trajetória. Com $v > 0$, as posições aumentam com o passar do tempo, e o movimento é chamado \\lacuna{progressivo}; com $v < 0$, as posições diminuem, e o movimento é \\lacuna{retrógrado}."
+  },
+  {
+   "id": "b04",
+   "tipo": "secao",
+   "texto": "Função horária da posição"
+  },
+  {
+   "id": "b05",
+   "tipo": "paragrafo",
+   "texto": "Considere um móvel que, no instante $t = 0$, ocupa a posição $s_0$ e se move com velocidade escalar constante $v$. Num instante $t$ qualquer, ele está na posição $s$: desde o início, seu deslocamento escalar foi $\\Delta s = s - s_0$, num intervalo de tempo $\\Delta t = t$. Como a velocidade é constante, ela é igual à velocidade escalar média nesse intervalo:"
+  },
+  {
+   "id": "b06",
+   "tipo": "equacao",
+   "tex": "v = \\dfrac{s - s_0}{t}",
+   "numero": "2.1"
+  },
+  {
+   "id": "b07",
+   "tipo": "paragrafo",
+   "texto": "Isolando a posição, obtém-se a função horária da posição no movimento uniforme:"
+  },
+  {
+   "id": "b08",
+   "tipo": "equacao",
+   "tex": "s = s_0 + v\\cdot t",
+   "numero": "2.2",
+   "destaque": true,
+   "lacuna": true
+  },
+  {
+   "id": "b09",
+   "tipo": "paragrafo",
+   "texto": "A função horária é do primeiro grau em $t$: \\lacuna{a posição inicial $s_0$ é o termo independente, e a velocidade $v$ é o coeficiente de $t$}. Ela diz onde o móvel está sobre a trajetória em cada instante, medindo a posição a partir da origem, mas \\lacuna{não informa a forma da trajetória}, que pode ser reta ou curva."
+  },
+  {
+   "id": "b10",
+   "tipo": "atencao",
+   "texto": "Posição não é distância percorrida. A posição $s$ apenas localiza o móvel: se $s = -20\\,\\text{m}$, o móvel está a $20\\,\\text{m}$ da origem, do lado negativo da trajetória, e isso não diz nada sobre quanto ele já andou."
+  },
+  {
+   "id": "b11",
+   "tipo": "questao",
+   "questao": "c02-fc001",
+   "como": "resolvido"
+  }
+ ]
+}

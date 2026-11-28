@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc001",
+ "capitulo": 2,
+ "arquetipo": "a01",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 1",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "A equação horária de um móvel é $s = 12 - 3t$, com $s$ e $t$ em unidades do SI. Assinale a alternativa correta.",
+ "alternativas": [
+  {
+   "texto": "A posição inicial é $12\\,\\text{m}$, a velocidade é $-3\\,\\text{m/s}$, e a trajetória é retilínea.",
+   "comentario": "A equação horária não informa a forma da trajetória: só a posição sobre ela."
+  },
+  {
+   "texto": "A posição inicial é $12\\,\\text{m}$, a velocidade é $-3\\,\\text{m/s}$, o movimento é retrógrado e o móvel passa pela origem em $t = 4\\,\\text{s}$.",
+   "comentario": null
+  },
+  {
+   "texto": "A posição inicial é $12\\,\\text{m}$, a velocidade é $-3\\,\\text{m/s}$, e o móvel passa pela origem em $t = 36\\,\\text{s}$.",
+   "comentario": "Na origem, $s = 0$: $12 - 3t = 0$, e $t = 4\\,\\text{s}$."
+  },
+  {
+   "texto": "A posição inicial é $-3\\,\\text{m}$, a velocidade é $12\\,\\text{m/s}$, e o movimento é progressivo.",
+   "comentario": "Em $s = s_0 + vt$, o termo independente é a posição inicial, e o coeficiente de $t$ é a velocidade."
+  },
+  {
+   "texto": "A posição inicial é $12\\,\\text{m}$, a velocidade é $3\\,\\text{m/s}$, o movimento é progressivo e o móvel passa pela origem em $t = 4\\,\\text{s}$.",
+   "comentario": "Comparando com $s = s_0 + vt$, a velocidade é $-3\\,\\text{m/s}$: o movimento é retrógrado."
+  }
+ ],
+ "gabarito": "B",
+ "resolucao": "No movimento uniforme, a equação horária da posição tem a forma geral:\n\n$$s = s_0 + v\\cdot t$$\n\nem que $s_0$ é a posição inicial (termo independente) e $v$ é a velocidade escalar (coeficiente de $t$).\n\nComparando termo a termo com $s = 12 - 3t$:\n\n$$s_0 = 12\\,\\text{m} \\qquad v = -3\\,\\text{m/s}$$\n\nComo $v < 0$, a posição diminui com o tempo: o movimento é retrógrado.\n\nO móvel passa pela origem quando sua posição é nula, $s = 0$:\n\n$$0 = 12 - 3t$$\n\n$$3t = 12 \\;\\Rightarrow\\; t = \\frac{12}{3} = 4\\,\\text{s}$$\n\nPor fim, a equação horária apenas localiza o móvel sobre a trajetória, medindo a posição a partir da origem; ela não informa se a trajetória é reta ou curva. Por isso, nada se pode afirmar sobre a forma da trajetória.\n\nResposta: posição inicial $12\\,\\text{m}$, velocidade $-3\\,\\text{m/s}$, movimento retrógrado e passagem pela origem em $t = 4\\,\\text{s}$.",
+ "atencao": "A equação horária localiza o móvel sobre a trajetória, mas não informa se ela é reta ou curva."
+}

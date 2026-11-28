@@ -1,0 +1,54 @@
+{
+ "capitulo": 2,
+ "nivel": 2,
+ "perfil": "geral",
+ "status": "rascunho",
+ "historico": "escrita em 28/11/2026 (piloto)",
+ "figura": null,
+ "figura_desc": null,
+ "atencao": null,
+ "id": "c02-0004",
+ "arquetipo": "a10",
+ "tipo": "afirmativas",
+ "secao": "proposto",
+ "trilha": "nucleo",
+ "origem": "redação própria (situações de OFF1 R.19 e quadro de velocidade relativa)",
+ "fonte_impressa": null,
+ "enunciado": "Dois carros, $A$ e $B$, percorrem uma estrada retilínea com velocidades constantes de módulos $90\\,\\text{km/h}$ e $60\\,\\text{km/h}$, respectivamente. Considere as afirmações abaixo.",
+ "itens": [
+  {
+   "texto": "Se os dois andam no mesmo sentido, um passageiro de $B$ vê o carro $A$ mover-se com velocidade de módulo $30\\,\\text{km/h}$."
+  },
+  {
+   "texto": "Se os dois andam em sentidos opostos, aproximando-se, e estão a $3{,}0\\,\\text{km}$ um do outro, eles se cruzam após $1{,}2\\,\\text{min}$."
+  },
+  {
+   "texto": "Se os dois andam no mesmo sentido, com $A$ $1{,}5\\,\\text{km}$ atrás de $B$, o carro $A$ alcança $B$ após $1{,}5\\,\\text{min}$."
+  }
+ ],
+ "alternativas": [
+  {
+   "texto": "Apenas I.",
+   "comentario": "A afirmação II também está correta: em sentidos opostos as velocidades se somam, $150\\,\\text{km/h}$, e $3{,}0/150 = 0{,}02\\,\\text{h} = 1{,}2\\,\\text{min}$."
+  },
+  {
+   "texto": "Apenas II.",
+   "comentario": "A afirmação I também está correta: no mesmo sentido, a velocidade de um em relação ao outro é a diferença, $90 - 60 = 30\\,\\text{km/h}$."
+  },
+  {
+   "texto": "Apenas III.",
+   "comentario": "Na III, a velocidade relativa é $30\\,\\text{km/h}$, e o tempo é $1{,}5/30 = 0{,}05\\,\\text{h} = 3{,}0\\,\\text{min}$, e não $1{,}5\\,\\text{min}$."
+  },
+  {
+   "texto": "Apenas I e II.",
+   "comentario": null
+  },
+  {
+   "texto": "I, II e III.",
+   "comentario": "Na III, a velocidade relativa é $30\\,\\text{km/h}$ (diferença, pois andam no mesmo sentido), e o tempo é $3{,}0\\,\\text{min}$."
+  }
+ ],
+ "gabarito": "D",
+ "resolucao": "A velocidade de um carro em relação ao outro (velocidade relativa) tem módulo igual à diferença dos módulos quando os dois andam no mesmo sentido, e igual à soma quando andam em sentidos opostos.\n\nI. Correta. No mesmo sentido:\n\n$$v_{\\text{rel}} = |v_A| - |v_B| = 90 - 60 = 30\\,\\text{km/h}$$\n\nII. Correta. Em sentidos opostos:\n\n$$v_{\\text{rel}} = |v_A| + |v_B| = 90 + 60 = 150\\,\\text{km/h}$$\n\nPara um observador em um dos carros, o outro percorre a distância que os separa com a velocidade relativa:\n\n$$\\Delta t = \\dfrac{d}{v_{\\text{rel}}} = \\dfrac{3{,}0}{150} = 0{,}020\\,\\text{h}$$\n\nEm minutos: $0{,}020\\cdot 60 = 1{,}2\\,\\text{min}$.\n\nIII. Incorreta. No mesmo sentido, $v_{\\text{rel}} = 30\\,\\text{km/h}$:\n\n$$\\Delta t = \\dfrac{d}{v_{\\text{rel}}} = \\dfrac{1{,}5}{30} = 0{,}050\\,\\text{h} = 3{,}0\\,\\text{min}$$\n\nResposta: apenas I e II.",
+ "verificacao": "verificacao/c02-0004.py"
+}

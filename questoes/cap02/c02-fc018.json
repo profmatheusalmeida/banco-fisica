@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc018",
+ "capitulo": 2,
+ "arquetipo": "a10",
+ "tipo": "alternativas",
+ "secao": "vestibular",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 18",
+ "fonte_impressa": "Fuvest-SP",
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "(Fuvest-SP) Um automóvel que se desloca com uma velocidade escalar constante de $72\\,\\text{km/h}$ ultrapassa outro que se desloca com uma velocidade escalar constante de $54\\,\\text{km/h}$ numa mesma estrada reta. O primeiro encontra-se $200\\,\\text{m}$ atrás do segundo no instante $t = 0$. O primeiro estará ao lado do segundo no instante:",
+ "alternativas": [
+  {
+   "texto": "$t = 10\\,\\text{s}$",
+   "comentario": "A aproximação é $20 - 15 = 5\\,\\text{m/s}$; para $200\\,\\text{m}$, são $40\\,\\text{s}$."
+  },
+  {
+   "texto": "$t = 20\\,\\text{s}$",
+   "comentario": "A aproximação é $5\\,\\text{m/s}$, e não $10\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$t = 30\\,\\text{s}$",
+   "comentario": "A aproximação é $5\\,\\text{m/s}$: $200/5 = 40\\,\\text{s}$."
+  },
+  {
+   "texto": "$t = 40\\,\\text{s}$",
+   "comentario": null
+  },
+  {
+   "texto": "$t = 50\\,\\text{s}$",
+   "comentario": "A aproximação é $5\\,\\text{m/s}$: $200/5 = 40\\,\\text{s}$."
+  }
+ ],
+ "gabarito": "D",
+ "resolucao": "Como a distância está em metros, convertem-se as velocidades para $\\text{m/s}$ (dividindo por $3{,}6$):\n\n$$v_1 = \\frac{72}{3{,}6} = 20\\,\\text{m/s} \\qquad v_2 = \\frac{54}{3{,}6} = 15\\,\\text{m/s}$$\n\nOrigem na posição do primeiro carro em $t = 0$, orientada no sentido do movimento. Equação horária do movimento uniforme:\n\n$$s = s_0 + v\\cdot t$$\n\n$$s_1 = 20t \\qquad s_2 = 200 + 15t$$\n\nO primeiro estará ao lado do segundo quando $s_1 = s_2$:\n\n$$20t = 200 + 15t$$\n\n$$5t = 200 \\;\\Rightarrow\\; t = \\frac{200}{5} = 40\\,\\text{s}$$\n\nResposta: $t = 40\\,\\text{s}$.",
+ "atencao": null
+}

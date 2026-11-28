@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc045",
+ "capitulo": 2,
+ "arquetipo": "a16",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 45",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "O movimento de uma partícula se dá ao longo do eixo $x$. Num gráfico $x \\times t$, localizam-se os pontos $(30;\\,0)$, $(24;\\,1)$, $(18;\\,2)$, $(12;\\,3)$ e $(6;\\,4)$, com $x$ em metros e $t$ em segundos. A equação horária e a distância percorrida entre $0$ e $5\\,\\text{s}$ são, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$x = 6 - 30t$ e $30\\,\\text{m}$.",
+   "comentario": "A posição inicial e a velocidade foram trocadas."
+  },
+  {
+   "texto": "$x = 30 - 6t$ e $0$.",
+   "comentario": "Em $t = 5\\,\\text{s}$ a partícula está na origem, mas percorreu $30\\,\\text{m}$ para chegar lá."
+  },
+  {
+   "texto": "$x = 30 - 6t$ e $30\\,\\text{m}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$x = 30 - 6t$ e $24\\,\\text{m}$.",
+   "comentario": "$24\\,\\text{m}$ é a distância percorrida até $t = 4\\,\\text{s}$. Até $5\\,\\text{s}$, são $6\\cdot5 = 30\\,\\text{m}$."
+  },
+  {
+   "texto": "$x = 30 + 6t$ e $30\\,\\text{m}$.",
+   "comentario": "A posição diminui com o tempo: a velocidade é negativa."
+  }
+ ],
+ "gabarito": "C",
+ "resolucao": "Os pontos mostram que, a cada $1\\,\\text{s}$, a posição diminui sempre $6\\,\\text{m}$ ($30 \\to 24 \\to 18 \\to 12 \\to 6$): o movimento é uniforme.\n\nVelocidade escalar:\n\n$$v = \\frac{\\Delta x}{\\Delta t} = \\frac{x_2 - x_1}{t_2 - t_1}$$\n\n$$v = \\frac{24 - 30}{1 - 0} = -6\\,\\text{m/s}$$\n\nCom $x_0 = 30\\,\\text{m}$ (posição em $t = 0$), a equação horária do movimento uniforme,\n\n$$x = x_0 + v\\cdot t$$\n\nfica:\n\n$$x = 30 - 6t\\ \\text{(SI)}$$\n\nDistância percorrida de $0$ a $5\\,\\text{s}$: como o móvel não inverte o sentido, ela é o módulo do deslocamento.\n\n$$d = |v|\\cdot\\Delta t = 6\\cdot5 = 30\\,\\text{m}$$\n\n(Em $t = 5\\,\\text{s}$, $x = 30 - 30 = 0$: a partícula chega à origem depois de percorrer $30\\,\\text{m}$.)\n\nResposta: $x = 30 - 6t$ e $30\\,\\text{m}$.",
+ "atencao": null
+}

@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc025",
+ "capitulo": 2,
+ "arquetipo": "a10",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 25",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Um caminhão-guincho reboca um carro por um cabo de aço enrolado em um carretel. A trava do carretel se solta, e o cabo começa a se desenrolar, sempre esticado: o guincho mantém $15\\,\\text{m/s}$, e o carro passa a $12\\,\\text{m/s}$. No momento em que a trava se soltou, o carro estava a $5{,}0\\,\\text{m}$ do guincho. Desprezando a inclinação do cabo, a velocidade com que o cabo se desenrola e a distância entre o carro e o guincho $40\\,\\text{s}$ depois são, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$27\\,\\text{m/s}$ e $1\\,085\\,\\text{m}$.",
+   "comentario": "Os dois andam no mesmo sentido: a velocidade relativa é a diferença, $3{,}0\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$3{,}0\\,\\text{m/s}$ e $125\\,\\text{m}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$3{,}0\\,\\text{m/s}$ e $600\\,\\text{m}$.",
+   "comentario": "$600\\,\\text{m}$ é o que o guincho andou em $40\\,\\text{s}$."
+  },
+  {
+   "texto": "$3{,}0\\,\\text{m/s}$ e $120\\,\\text{m}$.",
+   "comentario": "Faltou somar os $5{,}0\\,\\text{m}$ que já separavam o carro do guincho."
+  },
+  {
+   "texto": "$12\\,\\text{m/s}$ e $485\\,\\text{m}$.",
+   "comentario": "O cabo se desenrola na rapidez com que o carro se afasta do guincho: $15 - 12 = 3{,}0\\,\\text{m/s}$."
+  }
+ ],
+ "gabarito": "B",
+ "resolucao": "O cabo se desenrola na mesma rapidez com que a distância entre o carro e o guincho aumenta, isto é, com a velocidade do carro em relação ao guincho. Os dois andam no mesmo sentido, então:\n\n$$|v_{\\text{rel}}| = |v_G| - |v_C|$$\n\n$$|v_{\\text{rel}}| = 15 - 12 = 3{,}0\\,\\text{m/s}$$\n\nA distância entre eles cresce uniformemente a partir de $5{,}0\\,\\text{m}$. Aplicando a equação horária do movimento uniforme ao movimento relativo:\n\n$$d = d_0 + v_{\\text{rel}}\\cdot t$$\n\n$$d = 5{,}0 + 3{,}0\\cdot40$$\n\n$$d = 5{,}0 + 120 = 125\\,\\text{m}$$\n\nResposta: $3{,}0\\,\\text{m/s}$ e $125\\,\\text{m}$.",
+ "atencao": null
+}

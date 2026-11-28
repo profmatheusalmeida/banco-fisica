@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc006",
+ "capitulo": 2,
+ "arquetipo": "a02",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 6",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Um carro em movimento uniforme numa trajetória retilínea orientada está na posição $180\\,\\text{m}$ no instante $5{,}0\\,\\text{s}$ e na posição $380\\,\\text{m}$ no instante $15\\,\\text{s}$. A velocidade escalar do carro, sua posição inicial e o tipo de movimento são, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$25\\,\\text{m/s}$; $55\\,\\text{m}$; progressivo.",
+   "comentario": "A velocidade é $\\dfrac{380 - 180}{15 - 5{,}0} = 20\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$20\\,\\text{m/s}$; $180\\,\\text{m}$; progressivo.",
+   "comentario": "$180\\,\\text{m}$ é a posição em $t = 5{,}0\\,\\text{s}$. Em $t = 0$: $180 - 20\\cdot5{,}0 = 80\\,\\text{m}$."
+  },
+  {
+   "texto": "$20\\,\\text{m/s}$; $80\\,\\text{m}$; retrógrado.",
+   "comentario": "A posição cresce com o tempo: o movimento é progressivo."
+  },
+  {
+   "texto": "$-20\\,\\text{m/s}$; $280\\,\\text{m}$; retrógrado.",
+   "comentario": "A posição cresce com o tempo: a velocidade é positiva."
+  },
+  {
+   "texto": "$20\\,\\text{m/s}$; $80\\,\\text{m}$; progressivo.",
+   "comentario": null
+  }
+ ],
+ "gabarito": "E",
+ "resolucao": "Como o movimento é uniforme, a velocidade escalar é a velocidade média entre os dois registros:\n\n$$v = \\frac{\\Delta s}{\\Delta t} = \\frac{s_2 - s_1}{t_2 - t_1}$$\n\n$$v = \\frac{380\\,\\text{m} - 180\\,\\text{m}}{15\\,\\text{s} - 5{,}0\\,\\text{s}} = \\frac{200\\,\\text{m}}{10\\,\\text{s}} = 20\\,\\text{m/s}$$\n\nA posição inicial sai da equação horária:\n\n$$s = s_0 + v\\cdot t$$\n\nusando $s = 180\\,\\text{m}$ em $t = 5{,}0\\,\\text{s}$:\n\n$$180 = s_0 + 20\\cdot5{,}0$$\n\n$$180 = s_0 + 100 \\;\\Rightarrow\\; s_0 = 80\\,\\text{m}$$\n\nComo $v > 0$ (a posição cresce com o tempo), o movimento é progressivo.\n\nResposta: $20\\,\\text{m/s}$; $80\\,\\text{m}$; progressivo.",
+ "atencao": null
+}

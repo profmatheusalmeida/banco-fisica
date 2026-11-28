@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc030",
+ "capitulo": 2,
+ "arquetipo": "a12",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 30",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Dois trens, de $120\\,\\text{m}$ e $180\\,\\text{m}$ de comprimento, correm em linhas paralelas com velocidades de $50\\,\\text{km/h}$ e $30\\,\\text{km/h}$. O tempo que um trem leva para passar pelo outro quando se deslocam no mesmo sentido e quando se deslocam em sentidos opostos é, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$54\\,\\text{s}$ e $13{,}5\\,\\text{s}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$13{,}5\\,\\text{s}$ e $54\\,\\text{s}$.",
+   "comentario": "Os casos foram trocados: no mesmo sentido a velocidade relativa é menor, e o tempo, maior."
+  },
+  {
+   "texto": "$21{,}6\\,\\text{s}$ e $5{,}4\\,\\text{s}$.",
+   "comentario": "Foi usado só o comprimento do trem maior. A distância relativa é a soma, $300\\,\\text{m}$."
+  },
+  {
+   "texto": "$54\\,\\text{s}$ e $27\\,\\text{s}$.",
+   "comentario": "Em sentidos opostos, a velocidade relativa é $80\\,\\text{km/h}$, quatro vezes a do mesmo sentido: o tempo é $13{,}5\\,\\text{s}$."
+  },
+  {
+   "texto": "$0{,}015\\,\\text{s}$ e $0{,}004\\,\\text{s}$.",
+   "comentario": "Esses são os tempos em horas, e não em segundos."
+  }
+ ],
+ "gabarito": "A",
+ "resolucao": "Em ambos os casos, para um trem passar pelo outro, um ponto de um deles deve avançar, em relação ao outro, a soma dos comprimentos:\n\n$$\\Delta s_{\\text{rel}} = 120 + 180 = 300\\,\\text{m} = 0{,}30\\,\\text{km}$$\n\nO tempo vem do movimento relativo uniforme:\n\n$$\\Delta t = \\frac{\\Delta s_{\\text{rel}}}{v_{\\text{rel}}}$$\n\nMesmo sentido (os módulos se subtraem):\n\n$$|v_{\\text{rel}}| = 50 - 30 = 20\\,\\text{km/h}$$\n\n$$\\Delta t = \\frac{0{,}30\\,\\text{km}}{20\\,\\text{km/h}} = 0{,}015\\,\\text{h} = 0{,}015\\cdot3\\,600\\,\\text{s} = 54\\,\\text{s}$$\n\nSentidos opostos (os módulos se somam):\n\n$$|v_{\\text{rel}}| = 50 + 30 = 80\\,\\text{km/h}$$\n\n$$\\Delta t = \\frac{0{,}30\\,\\text{km}}{80\\,\\text{km/h}} = 0{,}00375\\,\\text{h} = 0{,}00375\\cdot3\\,600\\,\\text{s} = 13{,}5\\,\\text{s}$$\n\nResposta: $54\\,\\text{s}$ e $13{,}5\\,\\text{s}$.",
+ "atencao": null
+}

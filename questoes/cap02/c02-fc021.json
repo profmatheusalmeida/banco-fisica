@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc021",
+ "capitulo": 2,
+ "arquetipo": "a08",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 21",
+ "fonte_impressa": null,
+ "figura": "fc1-04-tres",
+ "figura_desc": "Três carros na mesma estrada: o carro 1 à esquerda, indo para a direita a 5,0 m/s; o carro 2, 15 m adiante, indo para a esquerda a 10 m/s; o carro 3, 10 m além do carro 2, indo para a direita a 15 m/s.",
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Três automóveis percorrem uma estrada retilínea com velocidades de módulos constantes: $|v_1| = 5{,}0\\,\\text{m/s}$, $|v_2| = 10\\,\\text{m/s}$ e $|v_3| = 15\\,\\text{m/s}$. No instante $t = 0$, suas posições e sentidos são os da figura. No instante em que o carro 1 cruzar com o carro 2, a distância entre eles e o carro 3 será de",
+ "alternativas": [
+  {
+   "texto": "$10\\,\\text{m}$.",
+   "comentario": "$10\\,\\text{m}$ é a distância inicial entre os carros 2 e 3. Em $1{,}0\\,\\text{s}$, o carro 3 avança $15\\,\\text{m}$."
+  },
+  {
+   "texto": "$35\\,\\text{m}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$25\\,\\text{m}$.",
+   "comentario": "$25\\,\\text{m}$ é a distância inicial entre os carros 1 e 3. Em $1{,}0\\,\\text{s}$ o carro 3 avança $15\\,\\text{m}$."
+  },
+  {
+   "texto": "$20\\,\\text{m}$.",
+   "comentario": "O encontro de 1 e 2 ocorre em $x = 5{,}0\\,\\text{m}$, e o carro 3 está em $40\\,\\text{m}$: $35\\,\\text{m}$."
+  },
+  {
+   "texto": "$40\\,\\text{m}$.",
+   "comentario": "$40\\,\\text{m}$ é a posição do carro 3. O encontro de 1 e 2 é em $x = 5{,}0\\,\\text{m}$."
+  }
+ ],
+ "gabarito": "B",
+ "resolucao": "Origem na posição inicial do carro 1, trajetória orientada para a direita. Pela figura, o carro 2 está em $15\\,\\text{m}$ e o carro 3 em $15 + 10 = 25\\,\\text{m}$. Os carros 1 e 3 vão para a direita (velocidade positiva) e o carro 2 vai para a esquerda (velocidade negativa).\n\nEquação horária do movimento uniforme:\n\n$$x = x_0 + v\\cdot t$$\n\n$$x_1 = 5{,}0t \\qquad x_2 = 15 - 10t \\qquad x_3 = 25 + 15t$$\n\nEncontro de 1 e 2 ($x_1 = x_2$):\n\n$$5{,}0t = 15 - 10t$$\n\n$$15t = 15 \\;\\Rightarrow\\; t = 1{,}0\\,\\text{s}$$\n\nPosição do encontro:\n\n$$x_1 = 5{,}0\\cdot1{,}0 = 5{,}0\\,\\text{m}$$\n\nPosição do carro 3 nesse instante:\n\n$$x_3 = 25 + 15\\cdot1{,}0 = 40\\,\\text{m}$$\n\nDistância entre o carro 3 e os carros 1 e 2:\n\n$$d = x_3 - x_1 = 40 - 5{,}0 = 35\\,\\text{m}$$\n\nResposta: $35\\,\\text{m}$.",
+ "atencao": null
+}

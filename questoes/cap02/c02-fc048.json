@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc048",
+ "capitulo": 2,
+ "arquetipo": "a19",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 48",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Uma partícula com velocidade escalar constante de $4{,}0\\,\\text{m/s}$ percorre uma trajetória retilínea. Ela passa pela posição $A$ no instante $t_1 = 2{,}5\\,\\text{s}$ e pela posição $B$ no instante $t_2 = 8{,}0\\,\\text{s}$. Usando a área sob o gráfico velocidade $\\times$ tempo, a distância entre $A$ e $B$ é de",
+ "alternativas": [
+  {
+   "texto": "$10\\,\\text{m}$.",
+   "comentario": "$10\\,\\text{m}$ é a área de $0$ a $2{,}5\\,\\text{s}$."
+  },
+  {
+   "texto": "$32\\,\\text{m}$.",
+   "comentario": "$32\\,\\text{m}$ é a área de $0$ a $8{,}0\\,\\text{s}$. Entre $A$ e $B$, a base do retângulo é $5{,}5\\,\\text{s}$."
+  },
+  {
+   "texto": "$1{,}4\\,\\text{m}$.",
+   "comentario": "A área é o produto $v\\cdot\\Delta t$, e não o quociente."
+  },
+  {
+   "texto": "$22\\,\\text{m}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$11\\,\\text{m}$.",
+   "comentario": "A área do retângulo é base vezes altura, sem dividir por $2$: $5{,}5\\cdot4{,}0 = 22\\,\\text{m}$."
+  }
+ ],
+ "gabarito": "D",
+ "resolucao": "No gráfico velocidade $\\times$ tempo, a área entre a curva e o eixo dos tempos é numericamente igual ao deslocamento escalar:\n\n$$\\Delta s \\overset{N}{=} \\text{área}$$\n\nNo movimento uniforme, o gráfico $v \\times t$ é uma reta horizontal na altura $v = 4{,}0\\,\\text{m/s}$. Entre $t_1 = 2{,}5\\,\\text{s}$ e $t_2 = 8{,}0\\,\\text{s}$, a região é um retângulo de:\n\n$$\\text{base} = t_2 - t_1 = 8{,}0 - 2{,}5 = 5{,}5\\,\\text{s} \\qquad \\text{altura} = 4{,}0\\,\\text{m/s}$$\n\nÁrea do retângulo:\n\n$$\\text{área} = \\text{base}\\cdot\\text{altura}$$\n\n$$\\Delta s \\overset{N}{=} 5{,}5\\cdot4{,}0 = 22\\,\\text{m}$$\n\nComo a partícula não inverte o sentido, a distância entre $A$ e $B$ é $22\\,\\text{m}$.\n\nResposta: $22\\,\\text{m}$.",
+ "atencao": null
+}

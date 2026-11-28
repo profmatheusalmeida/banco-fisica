@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc027",
+ "capitulo": 2,
+ "arquetipo": "a12",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 27",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Dois trens, $A$ e $B$, de $150\\,\\text{m}$ de comprimento cada, correm em linhas paralelas, no mesmo sentido, com velocidades de $50\\,\\text{km/h}$ e $40\\,\\text{km/h}$. O trem $A$ começa a ultrapassar o trem $B$. A ultrapassagem termina depois de",
+ "alternativas": [
+  {
+   "texto": "$1{,}8\\,\\text{min}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$18\\,\\text{min}$.",
+   "comentario": "$0{,}03\\,\\text{h}$ equivale a $1{,}8\\,\\text{min}$, e não a $18\\,\\text{min}$."
+  },
+  {
+   "texto": "$54\\,\\text{s}$.",
+   "comentario": "Em relação a $B$, o trem $A$ precisa percorrer os dois comprimentos, $300\\,\\text{m}$, e não só o seu."
+  },
+  {
+   "texto": "$30\\,\\text{s}$.",
+   "comentario": "A velocidade relativa é $10\\,\\text{km/h} \\approx 2{,}8\\,\\text{m/s}$; para $300\\,\\text{m}$, são $108\\,\\text{s} = 1{,}8\\,\\text{min}$."
+  },
+  {
+   "texto": "$12\\,\\text{s}$.",
+   "comentario": "Esse seria o tempo se os trens andassem em sentidos opostos."
+  }
+ ],
+ "gabarito": "A",
+ "resolucao": "No mesmo sentido, a velocidade de $A$ em relação a $B$ é a diferença dos módulos:\n\n$$|v_{\\text{rel}}| = |v_A| - |v_B| = 50 - 40 = 10\\,\\text{km/h}$$\n\nDistância relativa: a ultrapassagem começa quando a frente de $A$ chega à traseira de $B$ e termina quando a traseira de $A$ passa a frente de $B$. Nesse intervalo, a traseira de $A$ (por exemplo) avança, em relação a $B$, o seu próprio comprimento mais o de $B$:\n\n$$\\Delta s_{\\text{rel}} = L_A + L_B = 150 + 150 = 300\\,\\text{m} = 0{,}30\\,\\text{km}$$\n\nNo movimento relativo uniforme:\n\n$$\\Delta t = \\frac{\\Delta s_{\\text{rel}}}{v_{\\text{rel}}}$$\n\n$$\\Delta t = \\frac{0{,}30\\,\\text{km}}{10\\,\\text{km/h}} = 0{,}030\\,\\text{h}$$\n\nConvertendo para minutos ($1\\,\\text{h} = 60\\,\\text{min}$):\n\n$$\\Delta t = 0{,}030\\cdot60 = 1{,}8\\,\\text{min}$$\n\nResposta: $1{,}8\\,\\text{min}$.",
+ "atencao": null
+}

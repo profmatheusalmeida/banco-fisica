@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc042",
+ "capitulo": 2,
+ "arquetipo": "a16",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 42",
+ "fonte_impressa": null,
+ "figura": "fc1-04-graf42",
+ "figura_desc": "Gráfico de posição s, em metros, por tempo t, em segundos: reta crescente de (0; 6) a (5; 21).",
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "O gráfico posição $\\times$ tempo de um móvel está representado na figura. A equação horária do movimento, em unidades do SI, é",
+ "alternativas": [
+  {
+   "texto": "$s = 21 + 3t$",
+   "comentario": "$21\\,\\text{m}$ é a posição em $t = 5\\,\\text{s}$; a posição inicial é $6\\,\\text{m}$."
+  },
+  {
+   "texto": "$s = 3 + 6t$",
+   "comentario": "A posição inicial e a velocidade foram trocadas."
+  },
+  {
+   "texto": "$s = 6 + 4{,}2t$",
+   "comentario": "A velocidade usa a variação de posição: $\\dfrac{21 - 6}{5} = 3\\,\\text{m/s}$, e não $\\dfrac{21}{5}$."
+  },
+  {
+   "texto": "$s = 6 + 3t$",
+   "comentario": null
+  },
+  {
+   "texto": "$s = 6 + 15t$",
+   "comentario": "$15\\,\\text{m}$ é o deslocamento em $5\\,\\text{s}$; a velocidade é $15/5 = 3\\,\\text{m/s}$."
+  }
+ ],
+ "gabarito": "D",
+ "resolucao": "Leitura do gráfico: em $t = 0$, a posição é $s_0 = 6\\,\\text{m}$; em $t = 5\\,\\text{s}$, a posição é $21\\,\\text{m}$.\n\nComo o gráfico é uma reta, o movimento é uniforme, e a velocidade é a inclinação da reta:\n\n$$v = \\frac{\\Delta s}{\\Delta t} = \\frac{s_2 - s_1}{t_2 - t_1}$$\n\n$$v = \\frac{21\\,\\text{m} - 6\\,\\text{m}}{5\\,\\text{s} - 0} = \\frac{15\\,\\text{m}}{5\\,\\text{s}} = 3\\,\\text{m/s}$$\n\nSubstituindo na equação horária do movimento uniforme:\n\n$$s = s_0 + v\\cdot t$$\n\n$$s = 6 + 3t\\ \\text{(SI)}$$",
+ "atencao": null
+}

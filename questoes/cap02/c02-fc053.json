@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc053",
+ "capitulo": 2,
+ "arquetipo": "a10",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 53",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Num teleférico, dois bondinhos presos a cabos paralelos andam em sentidos contrários, cada um com velocidade de $27\\,\\text{km/h}$, e se cruzam no meio do caminho. Cada bondinho tem $9{,}0\\,\\text{m}$ de comprimento. Um passageiro na janela de um deles vê o outro passar à sua frente durante ___; um turista parado no alto do morro assiste ao cruzamento completo dos dois bondinhos durante ___. Os valores que completam a frase são, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$1{,}2\\,\\text{s}$ e $1{,}2\\,\\text{s}$.",
+   "comentario": "O passageiro, praticamente um ponto, vê passar só o comprimento do outro bondinho ($9{,}0\\,\\text{m}$)."
+  },
+  {
+   "texto": "$0{,}6\\,\\text{s}$ e $1{,}2\\,\\text{s}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$0{,}33\\,\\text{s}$ e $0{,}67\\,\\text{s}$.",
+   "comentario": "A velocidade precisa estar em $\\text{m/s}$: $27\\,\\text{km/h} = 7{,}5\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$0{,}6\\,\\text{s}$ e $0{,}6\\,\\text{s}$.",
+   "comentario": "Para o turista, o cruzamento vai do encontro das frentes até a separação das traseiras: $18\\,\\text{m}$ de movimento relativo."
+  },
+  {
+   "texto": "$1{,}2\\,\\text{s}$ e $2{,}4\\,\\text{s}$.",
+   "comentario": "Em sentidos opostos, a velocidade relativa é a soma: $15\\,\\text{m/s}$, e não $7{,}5\\,\\text{m/s}$."
+  }
+ ],
+ "gabarito": "B",
+ "resolucao": "Conversão das velocidades para $\\text{m/s}$:\n\n$$27\\,\\text{km/h} = \\frac{27}{3{,}6}\\,\\text{m/s} = 7{,}5\\,\\text{m/s}$$\n\nEm sentidos contrários, o módulo da velocidade relativa é a soma dos módulos:\n\n$$|v_{\\text{rel}}| = 7{,}5 + 7{,}5 = 15\\,\\text{m/s}$$\n\nO tempo, em cada caso, vem do movimento relativo uniforme:\n\n$$\\Delta t = \\frac{\\Delta s_{\\text{rel}}}{v_{\\text{rel}}}$$\n\nPassageiro na janela (praticamente um ponto): vê passar à sua frente, da frente à traseira, apenas o outro bondinho, $9{,}0\\,\\text{m}$.\n\n$$\\Delta t_1 = \\frac{9{,}0\\,\\text{m}}{15\\,\\text{m/s}} = 0{,}6\\,\\text{s}$$\n\nTurista no morro: o cruzamento completo vai do encontro das frentes até a separação das traseiras; o movimento relativo é a soma dos comprimentos, $9{,}0 + 9{,}0 = 18\\,\\text{m}$.\n\n$$\\Delta t_2 = \\frac{18\\,\\text{m}}{15\\,\\text{m/s}} = 1{,}2\\,\\text{s}$$\n\nResposta: $0{,}6\\,\\text{s}$ e $1{,}2\\,\\text{s}$.",
+ "atencao": null
+}

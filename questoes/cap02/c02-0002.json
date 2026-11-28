@@ -1,0 +1,61 @@
+{
+ "capitulo": 2,
+ "nivel": 1,
+ "perfil": "geral",
+ "status": "rascunho",
+ "historico": "escrita em 28/11/2026 (piloto)",
+ "figura": null,
+ "figura_desc": null,
+ "atencao": "Movimento retrógrado não é o mesmo que se aproximar da origem: depende de que lado da origem o móvel está.",
+ "id": "c02-0002",
+ "arquetipo": "a03",
+ "tipo": "vf",
+ "secao": "proposto",
+ "trilha": "nucleo",
+ "origem": "redação própria (conceitos de OFF1 T.38, T.39 e FC1 ex. 15)",
+ "fonte_impressa": null,
+ "enunciado": "Um móvel descreve um movimento uniforme sobre uma trajetória orientada. Indique se são verdadeiras (V) ou falsas (F) as afirmações abaixo.",
+ "itens": [
+  {
+   "texto": "A velocidade escalar média do móvel é a mesma em qualquer intervalo de tempo que se considere.",
+   "valor": "V"
+  },
+  {
+   "texto": "Se a velocidade escalar do móvel é negativa, ele está se aproximando da origem das posições.",
+   "valor": "F"
+  },
+  {
+   "texto": "Em intervalos de tempo iguais, o móvel sofre deslocamentos escalares iguais.",
+   "valor": "V"
+  },
+  {
+   "texto": "Pela função horária da posição, conclui-se que a trajetória do móvel é retilínea.",
+   "valor": "F"
+  }
+ ],
+ "alternativas": [
+  {
+   "texto": "V – V – V – F",
+   "comentario": "Velocidade negativa indica que a posição diminui com o tempo (movimento retrógrado). Se o móvel estiver numa posição negativa, ele se afasta da origem."
+  },
+  {
+   "texto": "V – F – V – F",
+   "comentario": null
+  },
+  {
+   "texto": "F – F – V – V",
+   "comentario": "No movimento uniforme a velocidade é constante, e por isso a velocidade média coincide com ela em qualquer intervalo. E a função horária só localiza o móvel sobre a trajetória, sem dizer se ela é reta ou curva."
+  },
+  {
+   "texto": "V – F – F – F",
+   "comentario": "Com velocidade constante, $\\Delta s = v\\cdot\\Delta t$: intervalos de tempo iguais dão deslocamentos iguais."
+  },
+  {
+   "texto": "F – V – V – F",
+   "comentario": "A primeira afirmação é a própria definição de movimento uniforme; a segunda confunde movimento retrógrado com aproximação da origem."
+  }
+ ],
+ "gabarito": "B",
+ "resolucao": "Primeira afirmação: verdadeira. No movimento uniforme a velocidade escalar é constante, e a velocidade escalar média em qualquer intervalo é\n\n$$v_m = \\dfrac{\\Delta s}{\\Delta t} = v$$\n\nSegunda afirmação: falsa. Velocidade negativa significa que a posição diminui com o tempo (movimento retrógrado). Isso aproxima o móvel da origem apenas se ele estiver em posições positivas; em posições negativas, a posição diminuindo significa que ele se afasta da origem.\n\nTerceira afirmação: verdadeira. Da definição de velocidade escalar,\n\n$$\\Delta s = v\\cdot\\Delta t$$\n\ne, com $v$ constante, intervalos de tempo iguais produzem deslocamentos escalares iguais.\n\nQuarta afirmação: falsa. A função horária $s = s_0 + v\\cdot t$ informa a posição do móvel medida sobre a trajetória, a partir da origem; ela não informa a forma da trajetória, que pode ser reta ou curva.\n\nResposta: V – F – V – F.",
+ "verificacao": null
+}

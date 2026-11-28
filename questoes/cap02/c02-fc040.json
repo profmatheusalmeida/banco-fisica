@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc040",
+ "capitulo": 2,
+ "arquetipo": "a02",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 40",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Um móvel em movimento uniforme está na posição $4{,}0\\,\\text{m}$ no instante $2{,}0\\,\\text{s}$ e na posição $16\\,\\text{m}$ no instante $6{,}0\\,\\text{s}$. Sua equação horária, em unidades do SI, é",
+ "alternativas": [
+  {
+   "texto": "$s = -2{,}0 + 3{,}0t$",
+   "comentario": null
+  },
+  {
+   "texto": "$s = 4{,}0 + 3{,}0t$",
+   "comentario": "$4{,}0\\,\\text{m}$ é a posição em $t = 2{,}0\\,\\text{s}$, e não em $t = 0$."
+  },
+  {
+   "texto": "$s = -2{,}0 + 2{,}7t$",
+   "comentario": "A velocidade é $\\dfrac{12}{4{,}0} = 3{,}0\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$s = 2{,}0 + 3{,}0t$",
+   "comentario": "Recuando $2{,}0\\,\\text{s}$ a partir de $4{,}0\\,\\text{m}$: $4{,}0 - 6{,}0 = -2{,}0\\,\\text{m}$."
+  },
+  {
+   "texto": "$s = 3{,}0 - 2{,}0t$",
+   "comentario": "A posição inicial e a velocidade foram trocadas."
+  }
+ ],
+ "gabarito": "A",
+ "resolucao": "Velocidade escalar (constante no movimento uniforme):\n\n$$v = \\frac{\\Delta s}{\\Delta t} = \\frac{s_2 - s_1}{t_2 - t_1}$$\n\n$$v = \\frac{16\\,\\text{m} - 4{,}0\\,\\text{m}}{6{,}0\\,\\text{s} - 2{,}0\\,\\text{s}} = \\frac{12\\,\\text{m}}{4{,}0\\,\\text{s}} = 3{,}0\\,\\text{m/s}$$\n\nPosição inicial, pela equação horária:\n\n$$s = s_0 + v\\cdot t$$\n\ncom $s = 4{,}0\\,\\text{m}$ em $t = 2{,}0\\,\\text{s}$:\n\n$$4{,}0 = s_0 + 3{,}0\\cdot2{,}0$$\n\n$$4{,}0 = s_0 + 6{,}0 \\;\\Rightarrow\\; s_0 = 4{,}0 - 6{,}0 = -2{,}0\\,\\text{m}$$\n\nConferindo em $t = 6{,}0\\,\\text{s}$: $-2{,}0 + 3{,}0\\cdot6{,}0 = 16\\,\\text{m}$.\n\n$$s = -2{,}0 + 3{,}0t\\ \\text{(SI)}$$",
+ "atencao": null
+}

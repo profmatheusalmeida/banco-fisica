@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc029",
+ "capitulo": 2,
+ "arquetipo": "a12",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 29",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Um automóvel de $4{,}0\\,\\text{m}$ de comprimento ultrapassa um caminhão de $18\\,\\text{m}$ de comprimento. Os dois se movem no mesmo sentido, com velocidades constantes de $90\\,\\text{km/h}$ e $54\\,\\text{km/h}$. A ultrapassagem dura",
+ "alternativas": [
+  {
+   "texto": "$0{,}55\\,\\text{s}$.",
+   "comentario": "No mesmo sentido, a velocidade relativa é a diferença ($10\\,\\text{m/s}$), e não a soma."
+  },
+  {
+   "texto": "$0{,}88\\,\\text{s}$.",
+   "comentario": "Esse seria o tempo para percorrer $22\\,\\text{m}$ a $25\\,\\text{m/s}$, como se o caminhão estivesse parado."
+  },
+  {
+   "texto": "$2{,}2\\,\\text{s}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$1{,}8\\,\\text{s}$.",
+   "comentario": "Faltou o comprimento do automóvel: a distância relativa é $18 + 4{,}0 = 22\\,\\text{m}$."
+  },
+  {
+   "texto": "$0{,}61\\,\\text{s}$.",
+   "comentario": "Foi usada a velocidade relativa em $\\text{km/h}$ sem converter: $36\\,\\text{km/h} = 10\\,\\text{m/s}$."
+  }
+ ],
+ "gabarito": "C",
+ "resolucao": "Mesmo sentido: a velocidade do automóvel em relação ao caminhão é a diferença dos módulos.\n\n$$|v_{\\text{rel}}| = |v_A| - |v_C| = 90 - 54 = 36\\,\\text{km/h}$$\n\n$$|v_{\\text{rel}}| = \\frac{36}{3{,}6} = 10\\,\\text{m/s}$$\n\nA ultrapassagem começa quando a frente do automóvel alcança a traseira do caminhão e termina quando a traseira do automóvel passa a frente do caminhão. Em relação ao caminhão, o automóvel avança a soma dos comprimentos:\n\n$$\\Delta s_{\\text{rel}} = L_C + L_A = 18 + 4{,}0 = 22\\,\\text{m}$$\n\nMovimento relativo uniforme:\n\n$$\\Delta t = \\frac{\\Delta s_{\\text{rel}}}{v_{\\text{rel}}}$$\n\n$$\\Delta t = \\frac{22\\,\\text{m}}{10\\,\\text{m/s}} = 2{,}2\\,\\text{s}$$\n\nResposta: $2{,}2\\,\\text{s}$.",
+ "atencao": null
+}

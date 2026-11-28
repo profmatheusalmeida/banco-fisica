@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc057",
+ "capitulo": 2,
+ "arquetipo": "a17",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 57",
+ "fonte_impressa": null,
+ "figura": "fc1-04-graf57",
+ "figura_desc": "Gráfico de posição x, em metros, por tempo t, em segundos: a reta A parte de 6 m e a reta B parte de 18 m, ambas crescentes; A é mais inclinada, e as duas se cruzam em t = 3 s.",
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Dois móveis, $A$ e $B$, deslocam-se sobre uma mesma trajetória retilínea. Suas posições são dadas pelo gráfico da figura, e o encontro ocorre em $t = 3\\,\\text{s}$. O módulo da velocidade de $A$ em relação a $B$ é",
+ "alternativas": [
+  {
+   "texto": "$6{,}0\\,\\text{m/s}$",
+   "comentario": "A soma das velocidades só valeria para sentidos opostos; aqui ambas são positivas."
+  },
+  {
+   "texto": "$1{,}0\\,\\text{m/s}$",
+   "comentario": "Esse é o módulo da velocidade de $B$ em relação ao solo."
+  },
+  {
+   "texto": "$5{,}0\\,\\text{m/s}$",
+   "comentario": "Esse é o módulo da velocidade de $A$ em relação ao solo."
+  },
+  {
+   "texto": "$2{,}0\\,\\text{m/s}$",
+   "comentario": "Em $3\\,\\text{s}$, $A$ elimina os $12\\,\\text{m}$ que o separavam de $B$: $4{,}0\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$4{,}0\\,\\text{m/s}$",
+   "comentario": null
+  }
+ ],
+ "gabarito": "E",
+ "resolucao": "Leitura do gráfico: em $t = 0$, $A$ está em $6\\,\\text{m}$ e $B$ em $18\\,\\text{m}$; as duas retas sobem (ambos andam no sentido positivo) e se cruzam em $t = 3\\,\\text{s}$.\n\nA distância inicial entre eles é:\n\n$$d_0 = 18 - 6 = 12\\,\\text{m}$$\n\nEm relação a $B$, o móvel $A$ elimina essa distância em $3\\,\\text{s}$, com velocidade relativa constante:\n\n$$|v_{\\text{rel}}| = \\frac{\\Delta s_{\\text{rel}}}{\\Delta t}$$\n\n$$|v_{\\text{rel}}| = \\frac{12\\,\\text{m}}{3\\,\\text{s}} = 4{,}0\\,\\text{m/s}$$\n\nConferindo pelas velocidades lidas no gráfico ($A$ chega a $26\\,\\text{m}$ e $B$ a $22\\,\\text{m}$ em $t = 4\\,\\text{s}$): $v_A = \\dfrac{26 - 6}{4} = 5{,}0\\,\\text{m/s}$ e $v_B = \\dfrac{22 - 18}{4} = 1{,}0\\,\\text{m/s}$, e $v_A - v_B = 4{,}0\\,\\text{m/s}$.\n\nResposta: $4{,}0\\,\\text{m/s}$.",
+ "atencao": null
+}

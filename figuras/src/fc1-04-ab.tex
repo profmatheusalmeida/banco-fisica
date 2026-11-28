@@ -1,0 +1,9 @@
+% Vol. 1, cap. 4 — posições iniciais de A e B em duas trajetórias orientadas
+\begin{tikzpicture}[x=0.13cm,y=1cm]
+\foreach \yy/\px/\dir/\n in {1.3/10/1/A,0/40/-1/B}{
+  \draw[princ,-{Latex[length=6pt,width=3.6pt]}] (-3,\yy) -- (55,\yy) node[right=2pt] {$s$ (m)};
+  \foreach \x in {0,10,...,50}{\draw[princ] (\x,\yy-0.1) -- (\x,\yy+0.1); \node[below=3pt,font=\fontsize{10}{12}\selectfont] at (\x,\yy) {\x};}
+  \draw[princ,fill=\fundo] (\px,\yy+0.17) circle (0.17cm); \node[above=10pt] at (\px,\yy) {$\n$};
+  \draw[vetor] (\px+\dir*2.5,\yy+0.17) -- ++(\dir*9,0);
+}
+\end{tikzpicture}

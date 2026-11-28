@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc015",
+ "capitulo": 2,
+ "arquetipo": "a03",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 15",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Se a velocidade escalar média de um móvel for a mesma em qualquer intervalo de tempo que se considere, podemos afirmar que o movimento é",
+ "alternativas": [
+  {
+   "texto": "necessariamente progressivo.",
+   "comentario": "Uma velocidade escalar constante e negativa também é possível: movimento uniforme retrógrado."
+  },
+  {
+   "texto": "retardado.",
+   "comentario": "No movimento retardado, o módulo da velocidade diminui; aqui ela é constante."
+  },
+  {
+   "texto": "uniforme.",
+   "comentario": null
+  },
+  {
+   "texto": "retilíneo e uniforme.",
+   "comentario": "A velocidade escalar constante não informa a forma da trajetória, que pode ser curva."
+  },
+  {
+   "texto": "acelerado.",
+   "comentario": "No movimento acelerado, o módulo da velocidade aumenta; aqui ela é constante."
+  }
+ ],
+ "gabarito": "C",
+ "resolucao": "A velocidade escalar média num intervalo é:\n\n$$v_m = \\frac{\\Delta s}{\\Delta t}$$\n\nSe ela tem o mesmo valor em qualquer intervalo escolhido, inclusive em intervalos tão pequenos quanto se queira, então a velocidade escalar instantânea também tem esse mesmo valor em todos os instantes. Velocidade escalar constante (e não nula) é justamente a definição de movimento uniforme.\n\nO que essa informação não diz:\n\n• a forma da trajetória: a velocidade escalar descreve o movimento ao longo da trajetória, que pode ser reta ou curva;\n\n• o sinal da velocidade: ela pode ser constante e positiva (progressivo) ou constante e negativa (retrógrado).\n\nTambém não pode ser acelerado nem retardado, pois o módulo da velocidade não muda.\n\nResposta: o movimento é uniforme.",
+ "atencao": null
+}

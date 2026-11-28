@@ -1,0 +1,43 @@
+{
+ "capitulo": 2,
+ "nivel": 2,
+ "perfil": "geral",
+ "status": "rascunho",
+ "historico": "escrita em 28/11/2026 (piloto)",
+ "figura": "fig-c02-tunel",
+ "figura_desc": "Trem de 240 m de comprimento, com velocidade v, com a frente da locomotiva na entrada de um túnel de comprimento L.",
+ "atencao": "Num corpo extenso, a travessia termina quando a traseira sai: o trem percorre o túnel e mais o próprio comprimento.",
+ "id": "c02-0003",
+ "arquetipo": "a11",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "trilha": "nucleo",
+ "origem": "redação própria (situação de TF1 17 e 19)",
+ "fonte_impressa": null,
+ "enunciado": "Um trem de $240\\,\\text{m}$ de comprimento se move em linha reta com velocidade constante de $72\\,\\text{km/h}$. O maquinista dispara um cronômetro no instante em que a frente da locomotiva entra no túnel e o trava quando o último vagão sai dele: o cronômetro marca $30\\,\\text{s}$. O comprimento $L$ do túnel é",
+ "alternativas": [
+  {
+   "texto": "$600\\,\\text{m}$.",
+   "comentario": "$600\\,\\text{m}$ é o deslocamento total do trem durante a travessia, que inclui o próprio comprimento do trem: $L = 600 - 240$."
+  },
+  {
+   "texto": "$840\\,\\text{m}$.",
+   "comentario": "O comprimento do trem foi somado ao deslocamento, quando deveria ser descontado dele."
+  },
+  {
+   "texto": "$360\\,\\text{m}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$1\\,920\\,\\text{m}$.",
+   "comentario": "A velocidade foi usada em km/h com o tempo em segundos. Antes, é preciso converter: $72\\,\\text{km/h} = 20\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$120\\,\\text{m}$.",
+   "comentario": "O comprimento do trem foi descontado duas vezes. Durante a travessia, o trem percorre o túnel mais uma única vez o próprio comprimento: $L = 600 - 240$."
+  }
+ ],
+ "gabarito": "C",
+ "resolucao": "Primeiro, a velocidade é convertida para o SI, dividindo por $3{,}6$:\n\n$$v = \\dfrac{72}{3{,}6} = 20\\,\\text{m/s}$$\n\nO cronômetro mede o intervalo entre a frente entrar no túnel e a traseira sair dele. Nesse intervalo, um ponto qualquer do trem (por exemplo, a traseira) percorre o comprimento do túnel mais o comprimento do próprio trem:\n\n$$\\Delta s = L + L_{\\text{trem}}$$\n\nComo o movimento é uniforme, o deslocamento é dado por:\n\n$$\\Delta s = v\\cdot\\Delta t$$\n\nSubstituindo os valores:\n\n$$L + 240 = 20\\cdot 30$$\n\n$$L + 240 = 600 \\;\\Rightarrow\\; L = 600 - 240 = 360\\,\\text{m}$$\n\nResposta: $360\\,\\text{m}$.",
+ "verificacao": "verificacao/c02-0003.py"
+}

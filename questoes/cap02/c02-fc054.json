@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc054",
+ "capitulo": 2,
+ "arquetipo": "a12",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 54",
+ "fonte_impressa": null,
+ "figura": "fc1-04-trem",
+ "figura_desc": "Em trajetórias paralelas: um trem de comprimento 3L com velocidade v; abaixo dele, um homem na altura da traseira do trem, com velocidade 3v; e, mais abaixo, um carro de comprimento L, com a frente alinhada à traseira do trem, com velocidade vA.",
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Um viajante corre para alcançar um trem de comprimento $3L$, que se move com velocidade $v$. O homem corre com velocidade $3v$, e, numa estrada paralela, um carro de comprimento $L$ se move com velocidade $v_A$. No instante em que o homem alcança a traseira do trem, a frente do carro também está alinhada com ela, como na figura; e, no instante em que o homem ultrapassa a frente do trem, o carro também termina de ultrapassá-lo. Em relação ao solo, a distância percorrida pelo homem durante a ultrapassagem e a velocidade do carro são, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$4{,}5L$ e $3v$",
+   "comentario": "Considerou-se que o carro avança só $3L$ em relação ao trem, como o homem. Mas a traseira do carro parte $L$ atrás da traseira do trem e precisa chegar à frente dele: $4L$."
+  },
+  {
+   "texto": "$3L$ e $\\dfrac{11v}{3}$",
+   "comentario": "$3L$ é o que o homem anda em relação ao trem. Em relação ao solo, anda $3v\\cdot\\dfrac{3L}{2v} = 4{,}5L$."
+  },
+  {
+   "texto": "$4{,}5L$ e $\\dfrac{8v}{3}$",
+   "comentario": "$\\dfrac{8v}{3}$ é a velocidade do carro em relação ao trem. Em relação ao solo, soma-se $v$."
+  },
+  {
+   "texto": "$9L$ e $\\dfrac{11v}{3}$",
+   "comentario": "Foi usada a velocidade do trem ($v$) no lugar da velocidade relativa ($2v$), o que dá o tempo $\\dfrac{3L}{v}$ e $3v\\cdot\\dfrac{3L}{v} = 9L$. O tempo correto é $\\dfrac{3L}{2v}$."
+  },
+  {
+   "texto": "$4{,}5L$ e $\\dfrac{11v}{3}$",
+   "comentario": null
+  }
+ ],
+ "gabarito": "E",
+ "resolucao": "Homem: corre no mesmo sentido do trem, com velocidade relativa\n\n$$v_{\\text{rel}} = 3v - v = 2v$$\n\nDa traseira até a frente do trem, ele percorre, em relação ao trem, o comprimento $3L$. O tempo da ultrapassagem é:\n\n$$\\Delta t = \\frac{\\Delta s_{\\text{rel}}}{v_{\\text{rel}}} = \\frac{3L}{2v}$$\n\nDistância percorrida pelo homem em relação ao solo:\n\n$$d = v_H\\cdot\\Delta t$$\n\n$$d = 3v\\cdot\\frac{3L}{2v} = \\frac{9L}{2} = 4{,}5L$$\n\nCarro: no início, sua frente está alinhada com a traseira do trem, ou seja, sua traseira está $L$ atrás da traseira do trem. Ele termina de ultrapassar o trem quando sua traseira passa pela frente do trem. Logo, no mesmo intervalo $\\Delta t$, a traseira do carro avança, em relação ao trem, o comprimento do trem mais o comprimento do próprio carro:\n\n$$\\Delta s_{\\text{rel}} = 3L + L = 4L$$\n\nCom velocidade relativa $(v_A - v)$:\n\n$$(v_A - v)\\cdot\\Delta t = 4L$$\n\n$$(v_A - v)\\cdot\\frac{3L}{2v} = 4L$$\n\n$$v_A - v = 4L\\cdot\\frac{2v}{3L} = \\frac{8v}{3}$$\n\n$$v_A = v + \\frac{8v}{3} = \\frac{3v + 8v}{3} = \\frac{11v}{3}$$\n\nResposta: $4{,}5L$ e $\\dfrac{11v}{3}$.",
+ "atencao": null
+}

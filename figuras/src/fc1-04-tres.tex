@@ -1,0 +1,10 @@
+% Vol. 1, cap. 4 — três carros na mesma estrada no instante t = 0
+\begin{tikzpicture}[x=0.32cm,y=1cm]
+\draw[princ] (-4,0) -- (31,0);
+\foreach \x/\n/\d/\v in {0/1/1/5{,}0,15/2/-1/10,25/3/1/15}{
+  \draw[princ,fill=\fundo] (\x,0.17) circle (0.17cm); \node[above=10pt] at (\x,0) {(\n)};
+  \draw[vetor] (\x+\d*0.9,0.17) -- ++(\d*3.6,0) node[pos=0.5,below=2pt,font=\fontsize{9}{11}\selectfont] {$\v$ m/s};}
+\draw[cota] (0,-0.6) -- (15,-0.6) node[midway,below=1pt] {15 m};
+\draw[cota] (15,-0.6) -- (25,-0.6) node[midway,below=1pt] {10 m};
+\foreach \x in {0,15,25}{\draw[sec] (\x,-0.05) -- (\x,-0.8);}
+\end{tikzpicture}

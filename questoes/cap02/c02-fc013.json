@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc013",
+ "capitulo": 2,
+ "arquetipo": "a08",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 13",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "No instante $t = 0$, o móvel $A$ está $600\\,\\text{m}$ atrás do móvel $B$, e os dois se movem no mesmo sentido, com velocidades de módulos $90\\,\\text{km/h}$ e $72\\,\\text{km/h}$, respectivamente. O tempo para $A$ alcançar $B$ e a distância entre a posição inicial de $A$ e o ponto de encontro são, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$120\\,\\text{s}$ e $600\\,\\text{m}$.",
+   "comentario": "$600\\,\\text{m}$ é a distância inicial entre eles."
+  },
+  {
+   "texto": "$120\\,\\text{s}$ e $2\\,400\\,\\text{m}$.",
+   "comentario": "$2\\,400\\,\\text{m}$ é o que $B$ andou. $A$ andou $25\\cdot120 = 3\\,000\\,\\text{m}$."
+  },
+  {
+   "texto": "$13{,}3\\,\\text{s}$ e $333\\,\\text{m}$.",
+   "comentario": "No mesmo sentido, a aproximação é a diferença das velocidades: $5\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$33{,}3\\,\\text{s}$ e $833\\,\\text{m}$.",
+   "comentario": "As velocidades estão em $\\text{km/h}$ e precisam ir para $\\text{m/s}$: $25$ e $20\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$120\\,\\text{s}$ e $3\\,000\\,\\text{m}$.",
+   "comentario": null
+  }
+ ],
+ "gabarito": "E",
+ "resolucao": "As velocidades estão em $\\text{km/h}$ e a distância em metros; convertem-se as velocidades para $\\text{m/s}$ dividindo por $3{,}6$:\n\n$$v_A = \\frac{90}{3{,}6} = 25\\,\\text{m/s} \\qquad v_B = \\frac{72}{3{,}6} = 20\\,\\text{m/s}$$\n\nOrigem na posição inicial de $A$, orientada no sentido do movimento. Pela equação horária $s = s_0 + v\\cdot t$:\n\n$$s_A = 25t \\qquad s_B = 600 + 20t$$\n\nEncontro ($s_A = s_B$):\n\n$$25t = 600 + 20t$$\n\n$$5t = 600 \\;\\Rightarrow\\; t = \\frac{600}{5} = 120\\,\\text{s}$$\n\nA distância entre a posição inicial de $A$ (a origem) e o ponto de encontro é a posição de $A$ nesse instante:\n\n$$s_A = 25\\cdot120 = 3\\,000\\,\\text{m}$$\n\nConferindo: $s_B = 600 + 20\\cdot120 = 600 + 2\\,400 = 3\\,000\\,\\text{m}$.\n\nResposta: $120\\,\\text{s}$ e $3\\,000\\,\\text{m}$.",
+ "atencao": null
+}

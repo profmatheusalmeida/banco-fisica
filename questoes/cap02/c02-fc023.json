@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc023",
+ "capitulo": 2,
+ "arquetipo": "a10",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 23",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Determine o módulo da velocidade relativa entre os móveis $A$ e $B$, que se movem sobre uma mesma reta, em cada caso: (I) $A$ a $5{,}5\\,\\text{m/s}$ para a direita e $B$ a $3{,}5\\,\\text{m/s}$ para a esquerda, aproximando-se; (II) $A$ a $2{,}5\\,\\text{m/s}$ e $B$ a $4{,}0\\,\\text{m/s}$, ambos para a direita; (III) $A$ a $4{,}2\\,\\text{m/s}$ para a esquerda e $B$ a $2{,}8\\,\\text{m/s}$ para a direita, afastando-se. Os valores são, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$9{,}0$; $6{,}5$; $7{,}0\\,\\text{m/s}$.",
+   "comentario": "No caso II, os dois se movem no mesmo sentido: $4{,}0 - 2{,}5 = 1{,}5\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$9{,}0$; $1{,}5$; $1{,}4\\,\\text{m/s}$.",
+   "comentario": "No caso III, os móveis se movem em sentidos opostos: a velocidade relativa é a soma, mesmo afastando-se."
+  },
+  {
+   "texto": "$9{,}0$; $1{,}5$; $7{,}0\\,\\text{m/s}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$2{,}0$; $1{,}5$; $7{,}0\\,\\text{m/s}$.",
+   "comentario": "No caso I, os sentidos são opostos: $5{,}5 + 3{,}5 = 9{,}0\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$2{,}0$; $6{,}5$; $1{,}4\\,\\text{m/s}$.",
+   "comentario": "Os casos foram trocados: em sentidos opostos as velocidades se somam; no mesmo sentido, se subtraem."
+  }
+ ],
+ "gabarito": "C",
+ "resolucao": "A velocidade relativa entre dois móveis na mesma reta é:\n\n$$v_{\\text{rel}} = v_A - v_B$$\n\nOrientando a reta para a direita, uma velocidade para a esquerda entra com sinal negativo. Na prática: em sentidos opostos os módulos se somam; no mesmo sentido, se subtraem.\n\nCaso I ($A$ para a direita, $B$ para a esquerda):\n\n$$v_{\\text{rel}} = 5{,}5 - (-3{,}5) = 5{,}5 + 3{,}5 = 9{,}0\\,\\text{m/s}$$\n\nCaso II (ambos para a direita):\n\n$$|v_{\\text{rel}}| = |2{,}5 - 4{,}0| = |-1{,}5| = 1{,}5\\,\\text{m/s}$$\n\nCaso III ($A$ para a esquerda, $B$ para a direita):\n\n$$|v_{\\text{rel}}| = |-4{,}2 - 2{,}8| = |-7{,}0| = 7{,}0\\,\\text{m/s}$$\n\nObserve que no caso III os móveis se afastam, mas, por terem sentidos opostos, os módulos também se somam.\n\nResposta: $9{,}0$; $1{,}5$; $7{,}0\\,\\text{m/s}$.",
+ "atencao": null
+}

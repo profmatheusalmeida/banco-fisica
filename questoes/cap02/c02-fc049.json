@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc049",
+ "capitulo": 2,
+ "arquetipo": "a16",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 49",
+ "fonte_impressa": null,
+ "figura": "fc1-04-graf49",
+ "figura_desc": "Gráfico de posição s, em centímetros, por tempo t, em segundos: reta decrescente de (0; 12) a (8; 0).",
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "O gráfico posição $\\times$ tempo de um ponto material em movimento uniforme está na figura. Sua velocidade escalar, o deslocamento escalar entre $2\\,\\text{s}$ e $6\\,\\text{s}$ e a classificação do movimento são, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$-0{,}67\\,\\text{cm/s}$; $-2{,}7\\,\\text{cm}$; retrógrado.",
+   "comentario": "A razão foi invertida: $v = \\dfrac{\\Delta s}{\\Delta t} = \\dfrac{-12}{8} = -1{,}5\\,\\text{cm/s}$."
+  },
+  {
+   "texto": "$-1{,}5\\,\\text{cm/s}$; $-9\\,\\text{cm}$; retrógrado.",
+   "comentario": "Entre $2\\,\\text{s}$ e $6\\,\\text{s}$ ($4\\,\\text{s}$), o deslocamento é $-1{,}5\\cdot4 = -6\\,\\text{cm}$."
+  },
+  {
+   "texto": "$1{,}5\\,\\text{cm/s}$; $6\\,\\text{cm}$; progressivo.",
+   "comentario": "A posição diminui com o tempo: a velocidade e o deslocamento são negativos."
+  },
+  {
+   "texto": "$-1{,}5\\,\\text{cm/s}$; $-6\\,\\text{cm}$; progressivo.",
+   "comentario": "Com velocidade negativa, o movimento é retrógrado."
+  },
+  {
+   "texto": "$-1{,}5\\,\\text{cm/s}$; $-6\\,\\text{cm}$; retrógrado.",
+   "comentario": null
+  }
+ ],
+ "gabarito": "E",
+ "resolucao": "Leitura do gráfico: a posição vai de $12\\,\\text{cm}$ (em $t = 0$) a $0$ (em $t = 8\\,\\text{s}$), em linha reta.\n\nVelocidade escalar (inclinação da reta):\n\n$$v = \\frac{\\Delta s}{\\Delta t} = \\frac{s_2 - s_1}{t_2 - t_1}$$\n\n$$v = \\frac{0 - 12\\,\\text{cm}}{8\\,\\text{s} - 0} = \\frac{-12\\,\\text{cm}}{8\\,\\text{s}} = -1{,}5\\,\\text{cm/s}$$\n\nDeslocamento escalar entre $2\\,\\text{s}$ e $6\\,\\text{s}$: com velocidade constante,\n\n$$\\Delta s = v\\cdot\\Delta t$$\n\n$$\\Delta s = -1{,}5\\cdot(6 - 2) = -1{,}5\\cdot4 = -6\\,\\text{cm}$$\n\n(No gráfico $v \\times t$, é a área do retângulo abaixo do eixo, por isso negativa.)\n\nComo $v < 0$, a posição diminui com o tempo: o movimento é retrógrado.\n\nResposta: $-1{,}5\\,\\text{cm/s}$; $-6\\,\\text{cm}$; retrógrado.",
+ "atencao": null
+}

@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc004",
+ "capitulo": 2,
+ "arquetipo": "a02",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 4",
+ "fonte_impressa": null,
+ "figura": "fc1-04-ab",
+ "figura_desc": "Duas trajetórias orientadas, graduadas de 0 a 50 m: na de cima, A está em 10 m, com seta para a direita; na de baixo, B está em 40 m, com seta para a esquerda.",
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "As figuras mostram as posições, no instante $t = 0$, de duas partículas, $A$ e $B$, em movimento uniforme sobre trajetórias orientadas, e os sentidos de seus movimentos. Os módulos de suas velocidades são $15\\,\\text{m/s}$ e $25\\,\\text{m/s}$, respectivamente. As equações horárias de $A$ e $B$, em unidades do SI, são",
+ "alternativas": [
+  {
+   "texto": "$s_A = 10 + 15t$ e $s_B = 40 + 25t$",
+   "comentario": "$B$ se move contra a orientação da trajetória: sua velocidade é negativa."
+  },
+  {
+   "texto": "$s_A = -10 + 15t$ e $s_B = -40 - 25t$",
+   "comentario": "As posições iniciais de $A$ e $B$ são positivas: $10\\,\\text{m}$ e $40\\,\\text{m}$."
+  },
+  {
+   "texto": "$s_A = 10 - 15t$ e $s_B = 40 - 25t$",
+   "comentario": "$A$ se move no sentido da orientação: sua velocidade é positiva."
+  },
+  {
+   "texto": "$s_A = 15 + 10t$ e $s_B = 25 - 40t$",
+   "comentario": "A posição inicial e a velocidade foram trocadas."
+  },
+  {
+   "texto": "$s_A = 10 + 15t$ e $s_B = 40 - 25t$",
+   "comentario": null
+  }
+ ],
+ "gabarito": "E",
+ "resolucao": "Para cada partícula, usa-se a equação horária do movimento uniforme:\n\n$$s = s_0 + v\\cdot t$$\n\nO sinal da velocidade é dado pelo sentido do movimento: positivo quando o móvel anda no sentido da orientação da trajetória (progressivo) e negativo quando anda contra ela (retrógrado).\n\nPartícula $A$: pela figura, em $t = 0$ ela está em $s_0 = 10\\,\\text{m}$ e se move no sentido da orientação, logo $v_A = +15\\,\\text{m/s}$.\n\n$$s_A = 10 + 15t$$\n\nPartícula $B$: em $t = 0$ está em $s_0 = 40\\,\\text{m}$ e se move contra a orientação, logo $v_B = -25\\,\\text{m/s}$.\n\n$$s_B = 40 + (-25)\\cdot t = 40 - 25t$$\n\nResposta: $s_A = 10 + 15t$ e $s_B = 40 - 25t$ (SI).",
+ "atencao": null
+}

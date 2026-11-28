@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc024",
+ "capitulo": 2,
+ "arquetipo": "a08",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 24",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Dois móveis, $A$ e $B$, estão a $360\\,\\text{m}$ um do outro numa mesma trajetória retilínea e se aproximam em sentidos opostos, com velocidades de módulos $25\\,\\text{m/s}$ e $15\\,\\text{m/s}$. Usando a velocidade relativa, o instante do encontro é",
+ "alternativas": [
+  {
+   "texto": "$14{,}4\\,\\text{s}$.",
+   "comentario": "Esse é o tempo de $A$ sozinho. Como os dois se movem, a aproximação é de $40\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$36\\,\\text{s}$.",
+   "comentario": "Em sentidos opostos, a velocidade relativa é a soma ($40\\,\\text{m/s}$), e não a diferença."
+  },
+  {
+   "texto": "$9{,}0\\,\\text{s}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$4{,}5\\,\\text{s}$.",
+   "comentario": "Em $4{,}5\\,\\text{s}$, a $40\\,\\text{m/s}$, eles se aproximam só $180\\,\\text{m}$."
+  },
+  {
+   "texto": "$24\\,\\text{s}$.",
+   "comentario": "Esse é o tempo de $B$ sozinho. Como os dois se movem, a aproximação é de $40\\,\\text{m/s}$."
+  }
+ ],
+ "gabarito": "C",
+ "resolucao": "Em sentidos opostos, o módulo da velocidade relativa é a soma dos módulos:\n\n$$|v_{\\text{rel}}| = |v_A| + |v_B|$$\n\n$$|v_{\\text{rel}}| = 25 + 15 = 40\\,\\text{m/s}$$\n\nEm relação a $B$, tudo se passa como se $B$ estivesse parado e $A$ percorresse os $360\\,\\text{m}$ que os separam com a velocidade relativa. Como esse movimento relativo é uniforme:\n\n$$\\Delta t = \\frac{\\Delta s_{\\text{rel}}}{v_{\\text{rel}}}$$\n\n$$\\Delta t = \\frac{360\\,\\text{m}}{40\\,\\text{m/s}} = 9{,}0\\,\\text{s}$$\n\nResposta: $9{,}0\\,\\text{s}$.",
+ "atencao": null
+}

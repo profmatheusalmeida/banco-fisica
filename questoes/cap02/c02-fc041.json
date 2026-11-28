@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc041",
+ "capitulo": 2,
+ "arquetipo": "a16",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 41",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Para o movimento uniforme de equação $s = 9 - 3t$ (SI), o gráfico posição $\\times$ tempo corta o eixo dos tempos no instante ___, e o gráfico velocidade $\\times$ tempo é uma reta ___. Os termos que completam corretamente a frase são",
+ "alternativas": [
+  {
+   "texto": "$9\\,\\text{s}$; paralela ao eixo dos tempos, $3$ unidades abaixo dele",
+   "comentario": "A reta $s \\times t$ corta o eixo dos tempos quando $s = 0$: $9 - 3t = 0$, $t = 3\\,\\text{s}$."
+  },
+  {
+   "texto": "$3\\,\\text{s}$; paralela ao eixo dos tempos, $3$ unidades acima dele",
+   "comentario": "A velocidade é $-3\\,\\text{m/s}$: a reta fica abaixo do eixo dos tempos."
+  },
+  {
+   "texto": "$3\\,\\text{s}$; inclinada, descendo",
+   "comentario": "No movimento uniforme a velocidade é constante: o gráfico $v \\times t$ é paralelo ao eixo dos tempos."
+  },
+  {
+   "texto": "$-3\\,\\text{s}$; paralela ao eixo dos tempos, $3$ unidades abaixo dele",
+   "comentario": "Com $s = 0$: $t = 9/3 = +3\\,\\text{s}$."
+  },
+  {
+   "texto": "$3\\,\\text{s}$; paralela ao eixo dos tempos, $3$ unidades abaixo dele",
+   "comentario": null
+  }
+ ],
+ "gabarito": "E",
+ "resolucao": "Comparando $s = 9 - 3t$ com a forma geral do movimento uniforme,\n\n$$s = s_0 + v\\cdot t$$\n\nobtém-se $s_0 = 9\\,\\text{m}$ e $v = -3\\,\\text{m/s}$.\n\nGráfico $s \\times t$: é uma reta decrescente (velocidade negativa) que corta o eixo dos tempos quando $s = 0$:\n\n$$0 = 9 - 3t$$\n\n$$3t = 9 \\;\\Rightarrow\\; t = \\frac{9}{3} = 3\\,\\text{s}$$\n\nGráfico $v \\times t$: no movimento uniforme, a velocidade é a mesma em todos os instantes, $v = -3\\,\\text{m/s}$. O gráfico é, portanto, uma reta paralela ao eixo dos tempos; como o valor é negativo, ela fica $3$ unidades abaixo desse eixo.\n\nResposta: $3\\,\\text{s}$; paralela ao eixo dos tempos, $3$ unidades abaixo dele.",
+ "atencao": null
+}

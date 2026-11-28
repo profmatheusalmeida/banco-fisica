@@ -1,0 +1,7 @@
+% Vol. 1, cap. 4 — gráfico s × t: reta de (0; 12 cm) a (8 s; 0)
+\begin{tikzpicture}[x=0.55cm,y=0.22cm]
+\grafgrade{8}{12}{1}{3}{$t$ (s)}{$s$ (cm)}
+\foreach \x in {2,4,6,8}{\node[below=2pt] at (\x,0) {\x};}
+\foreach \y in {3,6,9,12}{\node[left=2pt] at (0,\y) {\y};}
+\draw[curva] (0,12) -- (8,0);
+\end{tikzpicture}

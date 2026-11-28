@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc033",
+ "capitulo": 2,
+ "arquetipo": "a08",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 33",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Duas localidades estão ligadas por trilhos retos de $6{,}0\\,\\text{km}$. De cada uma parte, ao mesmo tempo, um trem em direção ao outro, ambos com velocidade de módulo $4{,}0\\,\\text{km/h}$. No instante da partida, uma vespa pousada na frente de um dos trens sai voando em linha reta, a $10\\,\\text{km/h}$, até encontrar o outro trem; volta imediatamente até o primeiro, e assim por diante, mantendo o módulo da velocidade, até que os trens se encontram. A distância total percorrida pela vespa é de",
+ "alternativas": [
+  {
+   "texto": "$3{,}0\\,\\text{km}$.",
+   "comentario": "$3{,}0\\,\\text{km}$ é o que cada trem percorre. A vespa voa $10\\cdot0{,}75 = 7{,}5\\,\\text{km}$."
+  },
+  {
+   "texto": "$6{,}0\\,\\text{km}$.",
+   "comentario": "$6{,}0\\,\\text{km}$ é a distância inicial entre os trens. A vespa, mais rápida, voa mais que isso."
+  },
+  {
+   "texto": "É impossível calcular, pois a vespa faz infinitas idas e voltas.",
+   "comentario": "Não é preciso somar as idas e voltas: basta saber por quanto tempo a vespa voa."
+  },
+  {
+   "texto": "$7{,}5\\,\\text{km}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$15\\,\\text{km}$.",
+   "comentario": "Os trens se aproximam a $8{,}0\\,\\text{km/h}$ e se encontram em $0{,}75\\,\\text{h}$, e não em $1{,}5\\,\\text{h}$."
+  }
+ ],
+ "gabarito": "D",
+ "resolucao": "O segredo é perceber que a vespa voa, sem parar e com rapidez constante, durante todo o tempo que os trens levam para se encontrar. Basta, então, calcular esse tempo.\n\nOs trens se aproximam em sentidos opostos; o módulo da velocidade relativa é a soma dos módulos:\n\n$$|v_{\\text{rel}}| = 4{,}0 + 4{,}0 = 8{,}0\\,\\text{km/h}$$\n\nTempo até o encontro dos trens (movimento relativo uniforme):\n\n$$\\Delta t = \\frac{\\Delta s_{\\text{rel}}}{v_{\\text{rel}}}$$\n\n$$\\Delta t = \\frac{6{,}0\\,\\text{km}}{8{,}0\\,\\text{km/h}} = 0{,}75\\,\\text{h}$$\n\nDistância percorrida pela vespa, com rapidez constante de $10\\,\\text{km/h}$:\n\n$$d = v\\cdot\\Delta t$$\n\n$$d = 10\\cdot0{,}75 = 7{,}5\\,\\text{km}$$\n\nResposta: $7{,}5\\,\\text{km}$.",
+ "atencao": null
+}

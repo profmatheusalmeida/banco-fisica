@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc022",
+ "capitulo": 2,
+ "arquetipo": "a10",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 22",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Dois carros andam na mesma estrada retilínea, com velocidades de $110\\,\\text{km/h}$ e $70\\,\\text{km/h}$. O módulo da velocidade relativa entre eles quando se movem em sentidos opostos e quando se movem no mesmo sentido é, respectivamente,",
+ "alternativas": [
+  {
+   "texto": "$180\\,\\text{km/h}$ e $40\\,\\text{km/h}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$40\\,\\text{km/h}$ e $40\\,\\text{km/h}$.",
+   "comentario": "Em sentidos opostos, as velocidades se somam: $180\\,\\text{km/h}$."
+  },
+  {
+   "texto": "$90\\,\\text{km/h}$ e $40\\,\\text{km/h}$.",
+   "comentario": "Em sentidos opostos, a velocidade relativa é a soma, e não a média."
+  },
+  {
+   "texto": "$40\\,\\text{km/h}$ e $180\\,\\text{km/h}$.",
+   "comentario": "Os casos foram trocados: em sentidos opostos as velocidades se somam."
+  },
+  {
+   "texto": "$180\\,\\text{km/h}$ e $180\\,\\text{km/h}$.",
+   "comentario": "No mesmo sentido, o módulo da velocidade relativa é a diferença: $110 - 70 = 40\\,\\text{km/h}$."
+  }
+ ],
+ "gabarito": "A",
+ "resolucao": "A velocidade relativa entre dois móveis numa mesma reta é a diferença entre suas velocidades escalares:\n\n$$v_{\\text{rel}} = v_A - v_B$$\n\nSentidos opostos: tomando o sentido do primeiro carro como positivo, $v_A = +110\\,\\text{km/h}$ e $v_B = -70\\,\\text{km/h}$:\n\n$$v_{\\text{rel}} = 110 - (-70) = 110 + 70 = 180\\,\\text{km/h}$$\n\nOs módulos se somam: para quem está num carro, o outro parece vir a $180\\,\\text{km/h}$.\n\nMesmo sentido: $v_A = +110\\,\\text{km/h}$ e $v_B = +70\\,\\text{km/h}$:\n\n$$v_{\\text{rel}} = 110 - 70 = 40\\,\\text{km/h}$$\n\nOs módulos se subtraem.\n\nResposta: $180\\,\\text{km/h}$ e $40\\,\\text{km/h}$.",
+ "atencao": null
+}

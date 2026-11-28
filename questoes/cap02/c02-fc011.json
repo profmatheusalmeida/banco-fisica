@@ -1,0 +1,42 @@
+{
+ "id": "c02-fc011",
+ "capitulo": 2,
+ "arquetipo": "a08",
+ "tipo": "alternativas",
+ "secao": "proposto",
+ "nivel": null,
+ "trilha": "nucleo",
+ "perfil": "geral",
+ "origem": "FC1 cap. 4 ex. 11",
+ "fonte_impressa": null,
+ "figura": null,
+ "figura_desc": null,
+ "status": "aprovado",
+ "historico": "aprovada em out/2026 no banco antigo (Física Clássica)",
+ "enunciado": "Dois móveis, $A$ e $B$, estão separados por $360\\,\\text{m}$ no instante $t = 0$, com $A$ atrás de $B$. Eles se movem no mesmo sentido, em movimento uniforme, com velocidades de módulos $20\\,\\text{m/s}$ e $12\\,\\text{m/s}$, respectivamente. $A$ alcança $B$ depois de",
+ "alternativas": [
+  {
+   "texto": "$72\\,\\text{s}$.",
+   "comentario": "A aproximação é de $20 - 12 = 8\\,\\text{m/s}$, e não de $5\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$18\\,\\text{s}$.",
+   "comentario": "$18\\,\\text{s}$ é o tempo para $A$ percorrer $360\\,\\text{m}$, como se $B$ estivesse parado."
+  },
+  {
+   "texto": "$11{,}25\\,\\text{s}$.",
+   "comentario": "Esse seria o tempo se eles se movessem em sentidos opostos. No mesmo sentido, a aproximação é de $8\\,\\text{m/s}$."
+  },
+  {
+   "texto": "$45\\,\\text{s}$.",
+   "comentario": null
+  },
+  {
+   "texto": "$30\\,\\text{s}$.",
+   "comentario": "$30\\,\\text{s}$ é o tempo para $B$ percorrer $360\\,\\text{m}$, o que não responde à pergunta."
+  }
+ ],
+ "gabarito": "D",
+ "resolucao": "Escolhe-se a origem das posições na posição inicial de $A$, com a trajetória orientada no sentido do movimento. Cada móvel segue a equação horária do movimento uniforme:\n\n$$s = s_0 + v\\cdot t$$\n\n$$s_A = 0 + 20t = 20t \\qquad s_B = 360 + 12t$$\n\n$A$ alcança $B$ quando as posições se igualam:\n\n$$s_A = s_B$$\n\n$$20t = 360 + 12t$$\n\n$$20t - 12t = 360$$\n\n$$8t = 360 \\;\\Rightarrow\\; t = \\frac{360}{8} = 45\\,\\text{s}$$\n\nInterpretação: a cada segundo, $A$ tira $20 - 12 = 8\\,\\text{m}$ da distância de $360\\,\\text{m}$.\n\nResposta: $45\\,\\text{s}$.",
+ "atencao": null
+}
