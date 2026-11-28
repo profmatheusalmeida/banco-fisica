@@ -8,7 +8,7 @@ nomes="$@"; [ -z "$nomes" ] && nomes=$(cd "$R/figuras/src" && ls *.tex | sed 's/
 for n in $nomes; do
   cat > "_$n.tex" <<EOT
 \documentclass[border=3pt]{standalone}
-\input{../estilo.tex}
+\input{../estilo.tex}\input{../biblioteca.tex}\usepackage{etoolbox}\input{../estilo-flat.tex}\input{../biblioteca-flat.tex}
 \def\ink{black}\def\fundo{white}
 \begin{document}\color{\ink}\input{../src/$n.tex}\end{document}
 EOT

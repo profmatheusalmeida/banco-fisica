@@ -1,0 +1,44 @@
+% Estilo flat pintado (padrão da Mega Revisão ENEM, sem o grão): preenchimento claro, sombra chapada com borda dura,
+% faixa de brilho, contorno de 1,6 pt na cor escura do material; marcas técnicas em preto. Unidades em mm.
+\providecommand\versao{cor}
+\newcommand\paleta[5]{\definecolor{#1}{HTML}{#2}\definecolor{#1S}{HTML}{#3}\definecolor{#1L}{HTML}{#4}\definecolor{#1C}{HTML}{#5}}
+\ifdefstring{\versao}{cinza}{%
+  \paleta{pis}{EAEAEA}{DCDCDC}{F4F4F4}{777777}   % chão / concreto
+  \paleta{met}{E6E6E6}{D3D3D3}{F9F9F9}{555555}   % metal
+  \paleta{ter}{EDEDED}{DEDEDE}{F6F6F6}{6E6E6E}   % terra / rocha
+  \paleta{ter2}{F2F2F2}{E6E6E6}{F8F8F8}{7A7A7A}  % rocha ao fundo
+  \paleta{nev}{FFFFFF}{F0F0F0}{FFFFFF}{6E6E6E}   % neve
+  \paleta{gra}{E4E4E4}{D6D6D6}{F2F2F2}{666666}   % grama
+  \paleta{fai}{D9D9D9}{CACACA}{E8E8E8}{555555}   % faixa pintada do trem
+  \paleta{vid}{F1F3F4}{E2E5E7}{FFFFFF}{62676C}   % vidro
+  \paleta{bor}{CFCFCF}{BDBDBD}{E2E2E2}{444444}   % borracha / rodas
+  \paleta{tun}{DADADA}{CDCDCD}{E6E6E6}{6E6E6E}   % interior do túnel
+  \paleta{roc}{E2E2E2}{C9C9C9}{EFEFEF}{4D4D4D}   % rocha
+  \paleta{roc2}{EAEAEA}{D4D4D4}{F3F3F3}{4D4D4D}  % rocha ao fundo
+  \paleta{pinh}{D2D2D2}{BDBDBD}{E2E2E2}{454545}   % pinheiro
+  \paleta{tro}{C4C4C4}{B0B0B0}{D6D6D6}{454545}   % tronco
+}{%
+  \paleta{pis}{E6E2DA}{D6D1C7}{F2EFE9}{6F6A60}
+  \paleta{met}{DCE3EA}{C3CDD8}{F4F7FA}{4A5560}
+  \paleta{ter}{D9D2C6}{C3B9A9}{E8E3DA}{5E5548}
+  \paleta{ter2}{E4DFD6}{D3CCC0}{EEEAE4}{5E5548}
+  \paleta{nev}{FFFFFF}{DDE6EE}{FFFFFF}{4A3F37}
+  \paleta{gra}{BEDC8E}{A3C970}{D4E9B3}{3F6B2A}
+  \paleta{fai}{F2B4A6}{E39886}{F9D3C9}{8E3B2C}
+  \paleta{vid}{EEF3F6}{DCE5EB}{FFFFFF}{5A6A75}
+  \paleta{bor}{B9BEC4}{A2A8AF}{D3D7DB}{3A4048}
+  \paleta{tun}{B9B1A4}{A69D8F}{CCC5BA}{5E5548}
+  \paleta{roc}{D6C8B8}{A9978C}{E6DCD0}{4A3F37}
+  \paleta{roc2}{E0D5C8}{BCAEA3}{ECE5DC}{4A3F37}
+  \paleta{pinh}{9CC96E}{7BAE4E}{B8DB92}{35552A}
+  \paleta{tro}{B98A62}{9C6F4B}{CFA47F}{4E3424}
+}
+\tikzset{
+  ct/.style={line width=1.15pt,line join=round},          % contorno principal
+  ct2/.style={line width=0.6pt,line join=round},         % detalhe secundário
+  tec/.style={black,line width=0.8pt},                   % marcas técnicas
+  cotaf/.style={black,line width=0.6pt,{Stealth[length=1.6mm,width=1.2mm]}-{Stealth[length=1.6mm,width=1.2mm]}},
+  vetorf/.style={black,line width=1.3pt,-{Stealth[length=2.6mm,width=2.0mm]}},
+}
+% chão: faixa de x1 a x2, do nível 0 até -prof
+\newcommand\chao[3]{\fill[pis] (#1,-#3) rectangle (#2,0); \fill[pisS] (#1,-#3) rectangle (#2,-#3/2); \draw[pisC,ct] (#1,0) -- (#2,0);}

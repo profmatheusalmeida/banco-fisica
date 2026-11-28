@@ -1,0 +1,41 @@
+% Biblioteca de objetos das figuras (vista lateral, plana). Origem: traseira, no chão. dir = 1 (para a direita) ou -1.
+% Comprimentos: carro 1,7; caminhão 3,4; moto 1,0; vagão 1,25; locomotiva 1,35; pessoa 0,5 de largura.
+\newcommand\roda[2]{\draw[princ,fill=\fundo] (#1,#2) circle (0.13); \fill[\ink] (#1,#2) circle (0.035);}
+\newcommand\carro[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+  \draw[princ,fill=\fundo] (0,0.13) -- (0,0.42) -- (0.28,0.47) -- (0.5,0.74) -- (1.08,0.74) -- (1.3,0.47) -- (1.62,0.42) -- (1.7,0.3) -- (1.7,0.13) -- cycle;
+  \draw[sec] (0.56,0.47) -- (0.62,0.67) -- (0.83,0.67) -- (0.83,0.47) -- cycle; \draw[sec] (0.9,0.47) -- (0.9,0.67) -- (1.04,0.67) -- (1.2,0.47) -- cycle;
+  \draw[sec] (0.86,0.15) -- (0.86,0.45);
+  \roda{0.38}{0.13} \roda{1.32}{0.13}
+\end{scope}}
+\newcommand\caminhao[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+  \draw[princ,fill=\fundo] (0,0.24) rectangle (2.35,1.15);
+  \draw[princ,fill=\fundo] (2.45,0.24) -- (2.45,0.95) -- (2.95,0.95) -- (3.3,0.62) -- (3.4,0.62) -- (3.4,0.24) -- cycle;
+  \draw[sec] (2.6,0.62) -- (2.6,0.85) -- (2.92,0.85) -- (3.15,0.62) -- cycle;
+  \draw[sec] (0,0.24) -- (3.4,0.24); \draw[sec] (2.35,0.4) -- (2.45,0.4);
+  \roda{0.45}{0.13} \roda{0.78}{0.13} \roda{2.95}{0.13}
+\end{scope}}
+\newcommand\moto[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]   % comprimento 1,1
+  \draw[princ] (0.2,0.18) -- (0.42,0.36); \draw[princ] (0.9,0.18) -- (0.8,0.58) -- (0.72,0.7) -- (0.86,0.74);
+  \draw[princ,fill=\fundo] (0.3,0.36) -- (0.36,0.48) -- (0.52,0.5) -- (0.62,0.6) -- (0.8,0.58) -- (0.74,0.38) -- (0.6,0.26) -- (0.42,0.26) -- cycle;
+  \draw[princ,fill=\fundo] (0.12,0.46) -- (0.36,0.48) -- (0.3,0.4) -- (0.1,0.4) -- cycle;
+  \draw[sec] (0.42,0.26) -- (0.2,0.26);
+  \draw[princ,fill=\fundo] (0.2,0.18) circle (0.18); \draw[princ,fill=\fundo] (0.9,0.18) circle (0.18);
+  \fill[\ink] (0.2,0.18) circle (0.035); \fill[\ink] (0.9,0.18) circle (0.035);
+\end{scope}}
+\newcommand\vagao[2]{\draw[princ,fill=\fundo] (#1,0.18+#2) rectangle (#1+1.15,0.85+#2);
+  \foreach \j in {0.15,0.45,0.75}{\draw[sec] (#1+\j,0.5+#2) rectangle (#1+\j+0.25,0.72+#2);}
+  \draw[princ,fill=\fundo] (#1+0.22,0.12+#2) circle (0.09); \draw[princ,fill=\fundo] (#1+0.93,0.12+#2) circle (0.09);}
+\newcommand\trem[4]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+  \foreach \k in {1,...,#4}{\pgfmathsetmacro\xv{(\k-1)*1.25}\vagao{\xv}{0} \ifnum\k>1 \draw[sec] (\xv-0.1,0.4) -- (\xv,0.4); \fi}
+  \pgfmathsetmacro\xl{#4*1.25}
+  \draw[sec] (\xl-0.1,0.4) -- (\xl,0.4);
+  \draw[princ,fill=\fundo] (\xl,0.18) -- (\xl,0.95) -- (\xl+0.95,0.95) -- (\xl+1.35,0.6) -- (\xl+1.35,0.18) -- cycle;
+  \draw[sec] (\xl+0.55,0.6) -- (\xl+0.55,0.85) -- (\xl+0.95,0.85) -- (\xl+1.2,0.6) -- cycle;
+  \draw[princ,fill=\fundo] (\xl+0.25,0.12) circle (0.09); \draw[princ,fill=\fundo] (\xl+1.05,0.12) circle (0.09);
+\end{scope}}
+\newcommand\pessoa[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]   % correndo
+  \draw[princ,fill=\fundo] (0.3,1.12) circle (0.1);
+  \draw[princ] (0.27,1.0) -- (0.2,0.62);
+  \draw[princ] (0.2,0.62) -- (0.38,0.36) -- (0.36,0.02) -- (0.46,0.02); \draw[princ] (0.2,0.62) -- (0.08,0.34) -- (-0.1,0.2);
+  \draw[princ] (0.26,0.92) -- (0.42,0.76) -- (0.52,0.88); \draw[princ] (0.26,0.92) -- (0.1,0.8) -- (0.02,0.64);
+\end{scope}}
