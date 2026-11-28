@@ -234,6 +234,17 @@ function tipografar(raiz){
 const observador = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting){ tipografar(e.target); observador.unobserve(e.target); } }, {rootMargin: "800px"});
 function tipografarAoAparecer(){ document.querySelectorAll("#conteudo .item, #conteudo .folha").forEach(el => observador.observe(el)); }
 
+/* ---------- figuras: a página só aceita imagens blob:/data:, então o SVG é lido e virado em blob ---------- */
+const figs = {};
+function carregarFiguras(raiz){
+  for (const img of raiz.querySelectorAll("img[data-fig]:not([src])")){
+    const n = img.dataset.fig;
+    figs[n] = figs[n] || fetch("data/figs/" + encodeURIComponent(n) + ".svg").then(r => { if (!r.ok) throw 0; return r.blob(); })
+      .then(b => URL.createObjectURL(new Blob([b], {type: "image/svg+xml"})));
+    figs[n].then(u => { img.src = u; }, () => { img.alt = "Figura não encontrada: " + n; });
+  }
+}
+
 /* ---------- índice ---------- */
 function montarIndice(){
   let html = "", assunto = "";
@@ -301,7 +312,7 @@ function cartaoQuestao(q, opcoes = {}){
   const itens = q.itens ? `<ul class="itens">${q.itens.map((it, i) => `<li><span class="l">${q.tipo === "vf" ? "(&nbsp;&nbsp;&nbsp;)" : ROMANO[i] + "."}</span><span>${mat(it.texto)}</span></li>`).join("")}</ul>` : "";
   const alts = `<ol class="alts">${q.alternativas.map((a, i) => `<li data-i="${i}"><span class="l">${"ABCDE"[i]})</span><span>${mat(a.texto)}</span></li>`).join("")}</ol>`;
   const altsRes = `<ol class="alts">${q.alternativas.map((a, i) => `<li class="${i === certa ? "certa" : ""}"><span class="l">${"ABCDE"[i]})</span><span>${mat(a.texto)}${i === certa ? " ✓" : ""}</span>${a.comentario ? `<span class="com">${mat(a.comentario)}</span>` : ""}</li>`).join("")}</ol>`;
-  const fig = q.figura ? `<figure><img class="dark-inv" src="data/figs/${esc(q.figura)}.svg" alt="${esc(q.figura_desc || "Figura da questão")}" loading="lazy"></figure>` : "";
+  const fig = q.figura ? `<figure><img class="dark-inv" data-fig="${esc(q.figura)}" alt="${esc(q.figura_desc || "Figura da questão")}" loading="lazy"></figure>` : "";
   const enun = (q.fonte_impressa && !q.enunciado.trim().startsWith("(") ? `(${esc(q.fonte_impressa)}) ` : "");
   const resolucao = `<div class="gab">Gabarito: ${esc(q.gabarito)}${q.itens && q.tipo === "vf" ? " (" + q.itens.map(i => i.valor).join(" – ") + ")" : ""}</div><div class="fisica">${altsRes}</div><div class="fisica">${rico(q.resolucao)}</div>${q.atencao ? `<div class="caixa-atencao fisica"><b>Atenção</b>${mat(q.atencao)}</div>` : ""}`;
   if (opcoes.resolvido) return `<div class="resolvido fisica"><b>Exercício resolvido</b>${enun}${rico(q.enunciado)}${fig}${itens}${alts}<div class="resolucao-resolvido" style="margin-top:10px">${rico(q.resolucao)}</div></div>`;
@@ -379,6 +390,7 @@ function desenhar(){
   montarIndice();
   ({inventario: desenharInventario, questoes: desenharQuestoes, teoria: desenharTeoria, pedidos: desenharPedidos})[aba]();
   if (aba !== "questoes") tipografar($("conteudo"));
+  carregarFiguras($("conteudo"));
   window.scrollTo(0, y);
 }
 
