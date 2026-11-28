@@ -6,10 +6,10 @@ Questões simples e abstratas (gráficos, móveis como pontos, trajetórias orie
 
 ## Regras das imagens
 - Vista lateral estrita (perfil, sem perspectiva), objeto virado para a direita, inteiro e centralizado.
-- Fundo branco puro, sem chão, sem sombra projetada, sem texto, sem outros objetos (chão e sombra são desenhados por nós).
-- Mesmo estilo em todas: a primeira imagem aprovada vira referência para as seguintes.
+- Fundo verde puro #00FF00 (croma, como nos reels: branco comeria neve, vidros e brilhos), sem chão, sem sombra projetada, sem texto, sem outros objetos (chão e sombra são desenhados por nós).
+- Mesmo estilo dos reels (Newton): quadrinho, traço de nanquim, cores chapadas. Tudo na mesma conversa do Nano Banana, anexando a primeira imagem aprovada (ou o Newton) como referência de estilo.
 - Arquivos: `obj-<nome>.png` (objeto) ou `cen-<nome>.png` (cenário), PNG, pelo menos 2048 px no lado maior.
-- Tratamento aqui: fundo branco vira transparente, recorte justo, versão cinza gerada por código.
+- Tratamento aqui: recorte por croma (mesma fórmula dos reels), recorte justo, versão cinza gerada por código.
 
 ## Lote 1 — capítulo 2 (MU)
 | arquivo | objeto | questões |
